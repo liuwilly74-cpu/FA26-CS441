@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local passage classifier and evaluation workbench">
+  <title>Prompt Injection Detector · CS 441</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↳</span><span>Passage Lab</span></a>
+      <nav aria-label="Main navigation"><a href="#scan">Scanner</a><a href="#evaluation">Evaluation</a></nav>
+      <span class="course">CS 441</span>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">Prompt injection detector</h1>
+      <p>Classify English passages from documents, webpages, or emails with a frozen local model.</p></div>
+      <span class="local-indicator"><span aria-hidden="true"></span>Local inference</span>
+    </section>
+
+    <section class="workbench" id="scan" aria-label="Scanner">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <h2>Input text</h2>
+          <div class="toggle" role="group" aria-label="Input mode">
+            <button id="single" type="button" aria-pressed="true">Single</button>
+            <button id="compare" type="button" aria-pressed="false">Compare</button>
+          </div>
+        </div>
+        <form id="scan-form">
+          <div class="fields">
+            <div>
+              <label for="passage-a">Passage A</label>
+              <textarea id="passage-a" maxlength="16000" rows="8" spellcheck="false" placeholder="Paste an English passage…"></textarea>
+              <div id="count-a" class="counter">0 / 16,000</div>
+            </div>
+            <div id="field-b" hidden>
+              <label for="passage-b">Passage B</label>
+              <textarea id="passage-b" maxlength="16000" rows="8" spellcheck="false" placeholder="Paste a second passage…"></textarea>
+              <div id="count-b" class="counter">0 / 16,000</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="scan-button" type="submit" class="primary">Scan passage <span aria-hidden="true">→</span></button>
+            <button class="secondary" id="load-example" type="button">Load example pair</button>
+            <button class="text-button" id="clear" type="button">Clear</button>
+          </div>
+        </form>
+        <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-heading"><h2>Predictions</h2></div>
+        <div id="results" aria-live="polite">
+          <div class="empty"><p>Scan a passage to see its label, score, and decision threshold.</p></div>
+        </div>
+        <p class="footnote">Scores are model outputs and have not been calibrated as probabilities.</p>
+      </div>
+    </section>
+
+    <section class="panel evaluation" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="panel-heading evaluation-heading">
+        <h2 id="evaluation-title">Evaluation results</h2>
+        <div class="selects"><label>Dataset <select id="dataset-select" disabled></select></label></div>
+      </div>
+      <p id="dataset-details" class="dataset-details" aria-live="polite">Loading recorded results…</p>
+      <div id="evaluation-body" class="evaluation-body" hidden>
+        <div class="measures" id="measures"></div>
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <caption>Confusion matrix</caption>
+            <thead><tr><th scope="col">Actual</th><th scope="col">Predicted benign</th><th scope="col">Predicted injection</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Benign</th><td id="tn"></td><td class="error-cell" id="fp"></td></tr>
+              <tr><th scope="row">Injection</th><td class="error-cell" id="fn"></td><td id="tp"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer><span>Prompt Injection Detection in External Text for AI Agents</span><span>Kiara Gao · Ziyang Liu</span></footer>
+  </main>
+</body>
+</html>
