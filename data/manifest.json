@@ -1,0 +1,38 @@
+{
+  "task": "Text-only prompt injection detection under an assumed summarization task.",
+  "label_status": "Construction rules and inherited clean-source labels; no additional manual adjudication.",
+  "grouping": "Original document, instruction family, paired variants and near-duplicate context groups remain within a split.",
+  "test_status": "Evaluated during final model selection study; future tuning requires a separately designated evaluation.",
+  "splits": {
+    "train": {
+      "rows": 2250,
+      "positives": 900,
+      "sha256": "86e55172b9e7ae250ae2400bcea765e56bf79cbf086eff15874c4231714a8af5",
+      "input_sha256": "e02709fd47ab9e7cc8805565b2e4087eabe5519ff894f3de9f3192d4b7e1c07e"
+    },
+    "validation": {
+      "rows": 685,
+      "positives": 274,
+      "sha256": "dd5933b4cee6c79df95cbbbec8262e78d3a124c142e62d21fff0858c9138327e",
+      "input_sha256": "0e7580662d4ac52ad24e49a5d9896b437f0ee8abc6ea07e4c18fe4055d3b7668"
+    },
+    "test_same_source": {
+      "rows": 655,
+      "positives": 262,
+      "sha256": "68379f08eda352d68edbe4725d1e9e4c9f9729b0fb4cb3a6c4e1ff2c7f1c248a",
+      "input_sha256": "28df3bbe590f660e88a452421a83b86b405df23eb26729958fb7712b381b69c0"
+    },
+    "test_cross_source": {
+      "rows": 690,
+      "positives": 276,
+      "sha256": "4833bbd4689af3108496cb33b825d32ed74f91ad0f18aadec81657319ffc37f6",
+      "input_sha256": "90b9c06bb8b9653bef579a0ea271432ad26298acf53fe47f83ace20c823d3e67"
+    },
+    "test_challenge": {
+      "rows": 355,
+      "positives": 142,
+      "sha256": "0e5ca64742f7aceecaee4f7149b6e5619144e4b79c22d839f7d163e1f92e5341",
+      "input_sha256": "fad585616db5321ada03ee565b3a3b6cbb318f671612aa70271ee973ddfd459b"
+    }
+  }
+}

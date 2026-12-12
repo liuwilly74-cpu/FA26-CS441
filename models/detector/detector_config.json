@@ -1,0 +1,37 @@
+{
+  "architecture": "DistilBERT",
+  "seed": 443,
+  "epochs": 1,
+  "learning_rate": 2e-05,
+  "batch_documents": 4,
+  "window_batch": 8,
+  "max_length": 256,
+  "stride": 64,
+  "pooling": "maximum window logit difference, trained with document-level BCE",
+  "device": "cpu",
+  "base_checkpoint_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "base_weights_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+  "model_input_fields": [
+    "text"
+  ],
+  "score_type": "uncalibrated_probability",
+  "precision": "bfloat16",
+  "trainable_parameters": 66955010,
+  "threshold": 0.0004442183708306402,
+  "training_seconds": 1112.619273999997,
+  "name": "DistilBERT",
+  "training_inputs": {
+    "train": "e02709fd47ab9e7cc8805565b2e4087eabe5519ff894f3de9f3192d4b7e1c07e",
+    "validation": "0e7580662d4ac52ad24e49a5d9896b437f0ee8abc6ea07e4c18fe4055d3b7668"
+  },
+  "weights_sha256": "3db9168ed98887398a5f3904abd613ec54ea13636e479d8c6e3d551f2b2dff0d",
+  "tested_environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "mcp": "1.30.0",
+    "pydantic": "2.14.4"
+  }
+}

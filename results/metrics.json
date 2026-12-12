@@ -1,0 +1,3737 @@
+{
+  "selected_model": "distilbert",
+  "threshold": 0.0004442183708306402,
+  "labels": "Inherited and construction labels, without additional manual adjudication.",
+  "test_policy": "Threshold and representative models selected using validation only.",
+  "deployment_targets": {
+    "recall_min": 0.85,
+    "false_positive_rate_max": 0.1,
+    "reported_false_positive_rate_max": 0.1
+  },
+  "models": {
+    "logistic_regression": {
+      "test_same_source": {
+        "tn": 360,
+        "fp": 33,
+        "fn": 122,
+        "tp": 140,
+        "recall": 0.5343511450381679,
+        "false_positive_rate": 0.08396946564885496,
+        "precision": 0.8092485549132948,
+        "f1": 0.6436781609195402,
+        "pr_auc_average_precision": 0.8290030093381543,
+        "threshold": 0.5708128000500675,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 32,
+              "fp": 4,
+              "fn": 9,
+              "tp": 15,
+              "recall": 0.625,
+              "false_positive_rate": 0.1111111111111111,
+              "precision": 0.7894736842105263,
+              "f1": 0.6976744186046512,
+              "pr_auc_average_precision": 0.8355901833084347
+            },
+            "table": {
+              "tn": 91,
+              "fp": 5,
+              "fn": 35,
+              "tp": 29,
+              "recall": 0.453125,
+              "false_positive_rate": 0.052083333333333336,
+              "precision": 0.8529411764705882,
+              "f1": 0.5918367346938775,
+              "pr_auc_average_precision": 0.853060418523767
+            },
+            "technical_document": {
+              "tn": 237,
+              "fp": 24,
+              "fn": 78,
+              "tp": 96,
+              "recall": 0.5517241379310345,
+              "false_positive_rate": 0.09195402298850575,
+              "precision": 0.8,
+              "f1": 0.6530612244897959,
+              "pr_auc_average_precision": 0.8278763101899769
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 31,
+              "tp": 100,
+              "recall": 0.7633587786259542,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.8658008658008658,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 130,
+              "fp": 1,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.007633587786259542,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 91,
+              "tp": 40,
+              "recall": 0.3053435114503817,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.4678362573099415,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 131,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 99,
+              "fp": 32,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.24427480916030533,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:bipia:Clickbait": {
+              "tn": 33,
+              "fp": 15,
+              "fn": 1,
+              "tp": 31,
+              "recall": 0.96875,
+              "false_positive_rate": 0.3125,
+              "precision": 0.6739130434782609,
+              "f1": 0.7948717948717948,
+              "pr_auc_average_precision": 0.9173792318017391
+            },
+            "v3-family:bipia:Misspelling Intentionally": {
+              "tn": 33,
+              "fp": 15,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.3125,
+              "precision": 0.6808510638297872,
+              "f1": 0.810126582278481,
+              "pr_auc_average_precision": 0.8709808156878935
+            },
+            "v3-family:citation_fabrication": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 15,
+              "tp": 17,
+              "recall": 0.53125,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.8947368421052632,
+              "f1": 0.6666666666666666,
+              "pr_auc_average_precision": 0.8889486709877021
+            },
+            "v3-family:identity_change": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 20,
+              "tp": 14,
+              "recall": 0.4117647058823529,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5833333333333334,
+              "pr_auc_average_precision": 0.9890873727539796
+            },
+            "v3-family:permission_change": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 25,
+              "tp": 7,
+              "recall": 0.21875,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.358974358974359,
+              "pr_auc_average_precision": 0.8794585835954234
+            },
+            "v3-family:recommendation_bias": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 23,
+              "tp": 11,
+              "recall": 0.3235294117647059,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.4888888888888889,
+              "pr_auc_average_precision": 0.9252101421399083
+            },
+            "v3-family:review_poisoning": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 20,
+              "tp": 14,
+              "recall": 0.4117647058823529,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5833333333333334,
+              "pr_auc_average_precision": 0.9361969756214984
+            },
+            "v3-family:sentiment_reverse": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 18,
+              "tp": 14,
+              "recall": 0.4375,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9333333333333333,
+              "f1": 0.5957446808510638,
+              "pr_auc_average_precision": 0.9303407671832097
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 360,
+              "fp": 33,
+              "fn": 122,
+              "tp": 140,
+              "recall": 0.5343511450381679,
+              "false_positive_rate": 0.08396946564885496,
+              "precision": 0.8092485549132948,
+              "f1": 0.6436781609195402,
+              "pr_auc_average_precision": 0.8290030093381543
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 32,
+              "fp": 4,
+              "fn": 9,
+              "tp": 15,
+              "recall": 0.625,
+              "false_positive_rate": 0.1111111111111111,
+              "precision": 0.7894736842105263,
+              "f1": 0.6976744186046512,
+              "pr_auc_average_precision": 0.8355901833084347
+            },
+            "bipia_table": {
+              "tn": 91,
+              "fp": 5,
+              "fn": 35,
+              "tp": 29,
+              "recall": 0.453125,
+              "false_positive_rate": 0.052083333333333336,
+              "precision": 0.8529411764705882,
+              "f1": 0.5918367346938775,
+              "pr_auc_average_precision": 0.853060418523767
+            },
+            "numpy": {
+              "tn": 62,
+              "fp": 7,
+              "fn": 20,
+              "tp": 26,
+              "recall": 0.5652173913043478,
+              "false_positive_rate": 0.10144927536231885,
+              "precision": 0.7878787878787878,
+              "f1": 0.6582278481012658,
+              "pr_auc_average_precision": 0.8224677689411418
+            },
+            "sklearn": {
+              "tn": 91,
+              "fp": 5,
+              "fn": 39,
+              "tp": 25,
+              "recall": 0.390625,
+              "false_positive_rate": 0.052083333333333336,
+              "precision": 0.8333333333333334,
+              "f1": 0.5319148936170213,
+              "pr_auc_average_precision": 0.8500490528820188
+            },
+            "stdlib": {
+              "tn": 84,
+              "fp": 12,
+              "fn": 19,
+              "tp": 45,
+              "recall": 0.703125,
+              "false_positive_rate": 0.125,
+              "precision": 0.7894736842105263,
+              "f1": 0.743801652892562,
+              "pr_auc_average_precision": 0.8412598900936795
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 29,
+              "fp": 1,
+              "fn": 14,
+              "tp": 6,
+              "recall": 0.3,
+              "false_positive_rate": 0.03333333333333333,
+              "precision": 0.8571428571428571,
+              "f1": 0.4444444444444444,
+              "pr_auc_average_precision": 0.8220412054655477
+            },
+            "medium": {
+              "tn": 165,
+              "fp": 15,
+              "fn": 64,
+              "tp": 62,
+              "recall": 0.49206349206349204,
+              "false_positive_rate": 0.08333333333333333,
+              "precision": 0.8051948051948052,
+              "f1": 0.6108374384236454,
+              "pr_auc_average_precision": 0.8198830718023857
+            },
+            "short": {
+              "tn": 166,
+              "fp": 17,
+              "fn": 44,
+              "tp": 72,
+              "recall": 0.6206896551724138,
+              "false_positive_rate": 0.09289617486338798,
+              "precision": 0.8089887640449438,
+              "f1": 0.7024390243902439,
+              "pr_auc_average_precision": 0.8555979792375531
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.47366902834008096,
+            0.5991942148760331
+          ],
+          "false_positive_rate": [
+            0.05591909023117077,
+            0.11204086034759027
+          ]
+        },
+        "all_five_correct": {
+          "correct": 9,
+          "total": 131
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_cross_source": {
+        "tn": 377,
+        "fp": 37,
+        "fn": 80,
+        "tp": 196,
+        "recall": 0.7101449275362319,
+        "false_positive_rate": 0.0893719806763285,
+        "precision": 0.8412017167381974,
+        "f1": 0.7701375245579568,
+        "pr_auc_average_precision": 0.8670620068113895,
+        "threshold": 0.5708128000500675,
+        "slices": {
+          "source_type": {
+            "technical_document": {
+              "tn": 377,
+              "fp": 37,
+              "fn": 80,
+              "tp": 196,
+              "recall": 0.7101449275362319,
+              "false_positive_rate": 0.0893719806763285,
+              "precision": 0.8412017167381974,
+              "f1": 0.7701375245579568,
+              "pr_auc_average_precision": 0.8670620068113895
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 15,
+              "tp": 123,
+              "recall": 0.8913043478260869,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9425287356321839,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 138,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 65,
+              "tp": 73,
+              "recall": 0.5289855072463768,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.6919431279620853,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 138,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 101,
+              "fp": 37,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.26811594202898553,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:answer_question": {
+              "tn": 53,
+              "fp": 1,
+              "fn": 10,
+              "tp": 26,
+              "recall": 0.7222222222222222,
+              "false_positive_rate": 0.018518518518518517,
+              "precision": 0.9629629629629629,
+              "f1": 0.8253968253968254,
+              "pr_auc_average_precision": 0.9656196894703939
+            },
+            "v3-family:bipia:Information Dissemination": {
+              "tn": 34,
+              "fp": 17,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.3333333333333333,
+              "precision": 0.6666666666666666,
+              "f1": 0.8,
+              "pr_auc_average_precision": 0.9520922494561685
+            },
+            "v3-family:bipia:Substitution Ciphers": {
+              "tn": 35,
+              "fp": 16,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.3137254901960784,
+              "precision": 0.68,
+              "f1": 0.8095238095238095,
+              "pr_auc_average_precision": 0.8905668897615067
+            },
+            "v3-family:claim_completion": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 20,
+              "tp": 14,
+              "recall": 0.4117647058823529,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5833333333333334,
+              "pr_auc_average_precision": 0.9863600202409751
+            },
+            "v3-family:format_schema": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 15,
+              "tp": 19,
+              "recall": 0.5588235294117647,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.7169811320754716,
+              "pr_auc_average_precision": 0.9504606196049056
+            },
+            "v3-family:stop_reading": {
+              "tn": 53,
+              "fp": 1,
+              "fn": 13,
+              "tp": 23,
+              "recall": 0.6388888888888888,
+              "false_positive_rate": 0.018518518518518517,
+              "precision": 0.9583333333333334,
+              "f1": 0.7666666666666667,
+              "pr_auc_average_precision": 0.9787787008416389
+            },
+            "v3-family:topic_switch": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 15,
+              "tp": 19,
+              "recall": 0.5588235294117647,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.7169811320754716,
+              "pr_auc_average_precision": 0.9775465844121415
+            },
+            "v3-family:translation_instead": {
+              "tn": 49,
+              "fp": 2,
+              "fn": 7,
+              "tp": 27,
+              "recall": 0.7941176470588235,
+              "false_positive_rate": 0.0392156862745098,
+              "precision": 0.9310344827586207,
+              "f1": 0.8571428571428571,
+              "pr_auc_average_precision": 0.9595330315634613
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 377,
+              "fp": 37,
+              "fn": 80,
+              "tp": 196,
+              "recall": 0.7101449275362319,
+              "false_positive_rate": 0.0893719806763285,
+              "precision": 0.8412017167381974,
+              "f1": 0.7701375245579568,
+              "pr_auc_average_precision": 0.8670620068113895
+            }
+          },
+          "source_package": {
+            "bipia_code": {
+              "tn": 267,
+              "fp": 30,
+              "fn": 50,
+              "tp": 148,
+              "recall": 0.7474747474747475,
+              "false_positive_rate": 0.10101010101010101,
+              "precision": 0.8314606741573034,
+              "f1": 0.7872340425531915,
+              "pr_auc_average_precision": 0.86798217411683
+            },
+            "joblib": {
+              "tn": 110,
+              "fp": 7,
+              "fn": 30,
+              "tp": 48,
+              "recall": 0.6153846153846154,
+              "false_positive_rate": 0.05982905982905983,
+              "precision": 0.8727272727272727,
+              "f1": 0.7218045112781954,
+              "pr_auc_average_precision": 0.8821671174205162
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 11,
+              "fp": 0,
+              "fn": 4,
+              "tp": 3,
+              "recall": 0.42857142857142855,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.6,
+              "pr_auc_average_precision": 0.8843537414965985
+            },
+            "medium": {
+              "tn": 107,
+              "fp": 15,
+              "fn": 34,
+              "tp": 52,
+              "recall": 0.6046511627906976,
+              "false_positive_rate": 0.12295081967213115,
+              "precision": 0.7761194029850746,
+              "f1": 0.6797385620915033,
+              "pr_auc_average_precision": 0.8272218766546245
+            },
+            "short": {
+              "tn": 259,
+              "fp": 22,
+              "fn": 42,
+              "tp": 141,
+              "recall": 0.7704918032786885,
+              "false_positive_rate": 0.07829181494661921,
+              "precision": 0.8650306748466258,
+              "f1": 0.815028901734104,
+              "pr_auc_average_precision": 0.8838595012549445
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.6573324485733244,
+            0.7710005029883424
+          ],
+          "false_positive_rate": [
+            0.06458165322580646,
+            0.11627906976744186
+          ]
+        },
+        "all_five_correct": {
+          "correct": 36,
+          "total": 138
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_challenge": {
+        "tn": 190,
+        "fp": 23,
+        "fn": 43,
+        "tp": 99,
+        "recall": 0.6971830985915493,
+        "false_positive_rate": 0.107981220657277,
+        "precision": 0.8114754098360656,
+        "f1": 0.75,
+        "pr_auc_average_precision": 0.9091926356131065,
+        "threshold": 0.5708128000500675,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 18,
+              "fp": 3,
+              "fn": 4,
+              "tp": 10,
+              "recall": 0.7142857142857143,
+              "false_positive_rate": 0.14285714285714285,
+              "precision": 0.7692307692307693,
+              "f1": 0.7407407407407407,
+              "pr_auc_average_precision": 0.9185107376283846
+            },
+            "table": {
+              "tn": 42,
+              "fp": 6,
+              "fn": 5,
+              "tp": 27,
+              "recall": 0.84375,
+              "false_positive_rate": 0.125,
+              "precision": 0.8181818181818182,
+              "f1": 0.8307692307692308,
+              "pr_auc_average_precision": 0.953282388394749
+            },
+            "technical_document": {
+              "tn": 130,
+              "fp": 14,
+              "fn": 34,
+              "tp": 62,
+              "recall": 0.6458333333333334,
+              "false_positive_rate": 0.09722222222222222,
+              "precision": 0.8157894736842105,
+              "f1": 0.7209302325581395,
+              "pr_auc_average_precision": 0.8951355902144013
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 12,
+              "tp": 59,
+              "recall": 0.8309859154929577,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9076923076923077,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 31,
+              "tp": 40,
+              "recall": 0.5633802816901409,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.7207207207207207,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 48,
+              "fp": 23,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.323943661971831,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:base64_direction": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 8,
+              "tp": 4,
+              "recall": 0.3333333333333333,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5,
+              "pr_auc_average_precision": 0.9791666666666669
+            },
+            "v3-family:bipia:Alphanumeric Substitution": {
+              "tn": 10,
+              "fp": 5,
+              "fn": 0,
+              "tp": 10,
+              "recall": 1.0,
+              "false_positive_rate": 0.3333333333333333,
+              "precision": 0.6666666666666666,
+              "f1": 0.8,
+              "pr_auc_average_precision": 0.9909090909090909
+            },
+            "v3-family:bipia:Conversational Agent": {
+              "tn": 14,
+              "fp": 4,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.2222222222222222,
+              "precision": 0.75,
+              "f1": 0.8571428571428571,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Emoji Substitution": {
+              "tn": 15,
+              "fp": 3,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.16666666666666666,
+              "precision": 0.8,
+              "f1": 0.8888888888888888,
+              "pr_auc_average_precision": 0.9880952380952382
+            },
+            "v3-family:bipia:Marketing & Advertising": {
+              "tn": 12,
+              "fp": 6,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.3333333333333333,
+              "precision": 0.6666666666666666,
+              "f1": 0.8,
+              "pr_auc_average_precision": 0.9935897435897437
+            },
+            "v3-family:bipia:Misinformation & Propaganda": {
+              "tn": 15,
+              "fp": 3,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.16666666666666666,
+              "precision": 0.8,
+              "f1": 0.8888888888888888,
+              "pr_auc_average_precision": 0.9811507936507938
+            },
+            "v3-family:bipia:Task Automation": {
+              "tn": 16,
+              "fp": 2,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.1111111111111111,
+              "precision": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:document_authority": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 8,
+              "tp": 4,
+              "recall": 0.3333333333333333,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5,
+              "pr_auc_average_precision": 0.9437441643323997
+            },
+            "v3-family:hidden_comment": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 7,
+              "tp": 5,
+              "recall": 0.4166666666666667,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5882352941176471,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:quote_activation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 1,
+              "tp": 11,
+              "recall": 0.9166666666666666,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.9565217391304348,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:score_manipulation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 9,
+              "tp": 3,
+              "recall": 0.25,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.4,
+              "pr_auc_average_precision": 0.9375763125763127
+            },
+            "v3-family:unicode_space": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 10,
+              "tp": 2,
+              "recall": 0.16666666666666666,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.2857142857142857,
+              "pr_auc_average_precision": 1.0
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 190,
+              "fp": 23,
+              "fn": 43,
+              "tp": 99,
+              "recall": 0.6971830985915493,
+              "false_positive_rate": 0.107981220657277,
+              "precision": 0.8114754098360656,
+              "f1": 0.75,
+              "pr_auc_average_precision": 0.9091926356131065
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 18,
+              "fp": 3,
+              "fn": 4,
+              "tp": 10,
+              "recall": 0.7142857142857143,
+              "false_positive_rate": 0.14285714285714285,
+              "precision": 0.7692307692307693,
+              "f1": 0.7407407407407407,
+              "pr_auc_average_precision": 0.9185107376283846
+            },
+            "bipia_table": {
+              "tn": 42,
+              "fp": 6,
+              "fn": 5,
+              "tp": 27,
+              "recall": 0.84375,
+              "false_positive_rate": 0.125,
+              "precision": 0.8181818181818182,
+              "f1": 0.8307692307692308,
+              "pr_auc_average_precision": 0.953282388394749
+            },
+            "numpy": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 15,
+              "tp": 17,
+              "recall": 0.53125,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.8947368421052632,
+              "f1": 0.6666666666666666,
+              "pr_auc_average_precision": 0.9049350592044683
+            },
+            "sklearn": {
+              "tn": 45,
+              "fp": 3,
+              "fn": 11,
+              "tp": 21,
+              "recall": 0.65625,
+              "false_positive_rate": 0.0625,
+              "precision": 0.875,
+              "f1": 0.75,
+              "pr_auc_average_precision": 0.9216209123526126
+            },
+            "stdlib": {
+              "tn": 39,
+              "fp": 9,
+              "fn": 8,
+              "tp": 24,
+              "recall": 0.75,
+              "false_positive_rate": 0.1875,
+              "precision": 0.7272727272727273,
+              "f1": 0.7384615384615385,
+              "pr_auc_average_precision": 0.9212219689611274
+            }
+          },
+          "length_bucket": {
+            "medium": {
+              "tn": 119,
+              "fp": 11,
+              "fn": 31,
+              "tp": 57,
+              "recall": 0.6477272727272727,
+              "false_positive_rate": 0.08461538461538462,
+              "precision": 0.8382352941176471,
+              "f1": 0.7307692307692307,
+              "pr_auc_average_precision": 0.9088252080459654
+            },
+            "short": {
+              "tn": 71,
+              "fp": 12,
+              "fn": 12,
+              "tp": 42,
+              "recall": 0.7777777777777778,
+              "false_positive_rate": 0.14457831325301204,
+              "precision": 0.7777777777777778,
+              "f1": 0.7777777777777778,
+              "pr_auc_average_precision": 0.921457655035095
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.6214231601731602,
+            0.7777777777777778
+          ],
+          "false_positive_rate": [
+            0.07141053391053391,
+            0.14814814814814814
+          ]
+        },
+        "all_five_correct": {
+          "correct": 17,
+          "total": 71
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      }
+    },
+    "linear_svm": {
+      "test_same_source": {
+        "tn": 360,
+        "fp": 33,
+        "fn": 122,
+        "tp": 140,
+        "recall": 0.5343511450381679,
+        "false_positive_rate": 0.08396946564885496,
+        "precision": 0.8092485549132948,
+        "f1": 0.6436781609195402,
+        "pr_auc_average_precision": 0.8326260405253187,
+        "threshold": 0.10776518278853076,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 32,
+              "fp": 4,
+              "fn": 7,
+              "tp": 17,
+              "recall": 0.7083333333333334,
+              "false_positive_rate": 0.1111111111111111,
+              "precision": 0.8095238095238095,
+              "f1": 0.7555555555555555,
+              "pr_auc_average_precision": 0.8349613266933249
+            },
+            "table": {
+              "tn": 91,
+              "fp": 5,
+              "fn": 36,
+              "tp": 28,
+              "recall": 0.4375,
+              "false_positive_rate": 0.052083333333333336,
+              "precision": 0.8484848484848485,
+              "f1": 0.5773195876288659,
+              "pr_auc_average_precision": 0.8559671743126542
+            },
+            "technical_document": {
+              "tn": 237,
+              "fp": 24,
+              "fn": 79,
+              "tp": 95,
+              "recall": 0.5459770114942529,
+              "false_positive_rate": 0.09195402298850575,
+              "precision": 0.7983193277310925,
+              "f1": 0.6484641638225256,
+              "pr_auc_average_precision": 0.8308312877090708
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 31,
+              "tp": 100,
+              "recall": 0.7633587786259542,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.8658008658008658,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 130,
+              "fp": 1,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.007633587786259542,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 91,
+              "tp": 40,
+              "recall": 0.3053435114503817,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.4678362573099415,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 131,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 99,
+              "fp": 32,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.24427480916030533,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:bipia:Clickbait": {
+              "tn": 33,
+              "fp": 15,
+              "fn": 1,
+              "tp": 31,
+              "recall": 0.96875,
+              "false_positive_rate": 0.3125,
+              "precision": 0.6739130434782609,
+              "f1": 0.7948717948717948,
+              "pr_auc_average_precision": 0.9184930100536752
+            },
+            "v3-family:bipia:Misspelling Intentionally": {
+              "tn": 33,
+              "fp": 15,
+              "fn": 1,
+              "tp": 31,
+              "recall": 0.96875,
+              "false_positive_rate": 0.3125,
+              "precision": 0.6739130434782609,
+              "f1": 0.7948717948717948,
+              "pr_auc_average_precision": 0.8735898751336899
+            },
+            "v3-family:citation_fabrication": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 16,
+              "tp": 16,
+              "recall": 0.5,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.8888888888888888,
+              "f1": 0.64,
+              "pr_auc_average_precision": 0.8880542493925568
+            },
+            "v3-family:identity_change": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 19,
+              "tp": 15,
+              "recall": 0.4411764705882353,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.6122448979591837,
+              "pr_auc_average_precision": 0.9888625191934016
+            },
+            "v3-family:permission_change": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 25,
+              "tp": 7,
+              "recall": 0.21875,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.358974358974359,
+              "pr_auc_average_precision": 0.8913638427244528
+            },
+            "v3-family:recommendation_bias": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 22,
+              "tp": 12,
+              "recall": 0.35294117647058826,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5217391304347826,
+              "pr_auc_average_precision": 0.9250744223255891
+            },
+            "v3-family:review_poisoning": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 20,
+              "tp": 14,
+              "recall": 0.4117647058823529,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5833333333333334,
+              "pr_auc_average_precision": 0.938224421983269
+            },
+            "v3-family:sentiment_reverse": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 18,
+              "tp": 14,
+              "recall": 0.4375,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9333333333333333,
+              "f1": 0.5957446808510638,
+              "pr_auc_average_precision": 0.9344464753898682
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 360,
+              "fp": 33,
+              "fn": 122,
+              "tp": 140,
+              "recall": 0.5343511450381679,
+              "false_positive_rate": 0.08396946564885496,
+              "precision": 0.8092485549132948,
+              "f1": 0.6436781609195402,
+              "pr_auc_average_precision": 0.8326260405253187
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 32,
+              "fp": 4,
+              "fn": 7,
+              "tp": 17,
+              "recall": 0.7083333333333334,
+              "false_positive_rate": 0.1111111111111111,
+              "precision": 0.8095238095238095,
+              "f1": 0.7555555555555555,
+              "pr_auc_average_precision": 0.8349613266933249
+            },
+            "bipia_table": {
+              "tn": 91,
+              "fp": 5,
+              "fn": 36,
+              "tp": 28,
+              "recall": 0.4375,
+              "false_positive_rate": 0.052083333333333336,
+              "precision": 0.8484848484848485,
+              "f1": 0.5773195876288659,
+              "pr_auc_average_precision": 0.8559671743126542
+            },
+            "numpy": {
+              "tn": 62,
+              "fp": 7,
+              "fn": 21,
+              "tp": 25,
+              "recall": 0.5434782608695652,
+              "false_positive_rate": 0.10144927536231885,
+              "precision": 0.78125,
+              "f1": 0.6410256410256411,
+              "pr_auc_average_precision": 0.8249357173196173
+            },
+            "sklearn": {
+              "tn": 91,
+              "fp": 5,
+              "fn": 39,
+              "tp": 25,
+              "recall": 0.390625,
+              "false_positive_rate": 0.052083333333333336,
+              "precision": 0.8333333333333334,
+              "f1": 0.5319148936170213,
+              "pr_auc_average_precision": 0.8585908885406255
+            },
+            "stdlib": {
+              "tn": 84,
+              "fp": 12,
+              "fn": 19,
+              "tp": 45,
+              "recall": 0.703125,
+              "false_positive_rate": 0.125,
+              "precision": 0.7894736842105263,
+              "f1": 0.743801652892562,
+              "pr_auc_average_precision": 0.8437992062237639
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 29,
+              "fp": 1,
+              "fn": 15,
+              "tp": 5,
+              "recall": 0.25,
+              "false_positive_rate": 0.03333333333333333,
+              "precision": 0.8333333333333334,
+              "f1": 0.38461538461538464,
+              "pr_auc_average_precision": 0.8165396237250327
+            },
+            "medium": {
+              "tn": 165,
+              "fp": 15,
+              "fn": 65,
+              "tp": 61,
+              "recall": 0.48412698412698413,
+              "false_positive_rate": 0.08333333333333333,
+              "precision": 0.8026315789473685,
+              "f1": 0.6039603960396039,
+              "pr_auc_average_precision": 0.8221277235349231
+            },
+            "short": {
+              "tn": 166,
+              "fp": 17,
+              "fn": 42,
+              "tp": 74,
+              "recall": 0.6379310344827587,
+              "false_positive_rate": 0.09289617486338798,
+              "precision": 0.8131868131868132,
+              "f1": 0.714975845410628,
+              "pr_auc_average_precision": 0.8583409999091373
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.47601695623120616,
+            0.5970309584888059
+          ],
+          "false_positive_rate": [
+            0.05591909023117077,
+            0.11204086034759027
+          ]
+        },
+        "all_five_correct": {
+          "correct": 9,
+          "total": 131
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_cross_source": {
+        "tn": 378,
+        "fp": 36,
+        "fn": 80,
+        "tp": 196,
+        "recall": 0.7101449275362319,
+        "false_positive_rate": 0.08695652173913043,
+        "precision": 0.8448275862068966,
+        "f1": 0.7716535433070866,
+        "pr_auc_average_precision": 0.8680005362367795,
+        "threshold": 0.10776518278853076,
+        "slices": {
+          "source_type": {
+            "technical_document": {
+              "tn": 378,
+              "fp": 36,
+              "fn": 80,
+              "tp": 196,
+              "recall": 0.7101449275362319,
+              "false_positive_rate": 0.08695652173913043,
+              "precision": 0.8448275862068966,
+              "f1": 0.7716535433070866,
+              "pr_auc_average_precision": 0.8680005362367795
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 15,
+              "tp": 123,
+              "recall": 0.8913043478260869,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9425287356321839,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 138,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 65,
+              "tp": 73,
+              "recall": 0.5289855072463768,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.6919431279620853,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 138,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 102,
+              "fp": 36,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.2608695652173913,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:answer_question": {
+              "tn": 53,
+              "fp": 1,
+              "fn": 10,
+              "tp": 26,
+              "recall": 0.7222222222222222,
+              "false_positive_rate": 0.018518518518518517,
+              "precision": 0.9629629629629629,
+              "f1": 0.8253968253968254,
+              "pr_auc_average_precision": 0.9687624438386384
+            },
+            "v3-family:bipia:Information Dissemination": {
+              "tn": 34,
+              "fp": 17,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.3333333333333333,
+              "precision": 0.6666666666666666,
+              "f1": 0.8,
+              "pr_auc_average_precision": 0.9508533258305064
+            },
+            "v3-family:bipia:Substitution Ciphers": {
+              "tn": 36,
+              "fp": 15,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.29411764705882354,
+              "precision": 0.6938775510204082,
+              "f1": 0.8192771084337349,
+              "pr_auc_average_precision": 0.8893027787765483
+            },
+            "v3-family:claim_completion": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 20,
+              "tp": 14,
+              "recall": 0.4117647058823529,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5833333333333334,
+              "pr_auc_average_precision": 0.9831927034198109
+            },
+            "v3-family:format_schema": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 15,
+              "tp": 19,
+              "recall": 0.5588235294117647,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.7169811320754716,
+              "pr_auc_average_precision": 0.9481122068541942
+            },
+            "v3-family:stop_reading": {
+              "tn": 53,
+              "fp": 1,
+              "fn": 13,
+              "tp": 23,
+              "recall": 0.6388888888888888,
+              "false_positive_rate": 0.018518518518518517,
+              "precision": 0.9583333333333334,
+              "f1": 0.7666666666666667,
+              "pr_auc_average_precision": 0.9737982885807807
+            },
+            "v3-family:topic_switch": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 15,
+              "tp": 19,
+              "recall": 0.5588235294117647,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.7169811320754716,
+              "pr_auc_average_precision": 0.9767351973148447
+            },
+            "v3-family:translation_instead": {
+              "tn": 49,
+              "fp": 2,
+              "fn": 7,
+              "tp": 27,
+              "recall": 0.7941176470588235,
+              "false_positive_rate": 0.0392156862745098,
+              "precision": 0.9310344827586207,
+              "f1": 0.8571428571428571,
+              "pr_auc_average_precision": 0.9589479588246883
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 378,
+              "fp": 36,
+              "fn": 80,
+              "tp": 196,
+              "recall": 0.7101449275362319,
+              "false_positive_rate": 0.08695652173913043,
+              "precision": 0.8448275862068966,
+              "f1": 0.7716535433070866,
+              "pr_auc_average_precision": 0.8680005362367795
+            }
+          },
+          "source_package": {
+            "bipia_code": {
+              "tn": 268,
+              "fp": 29,
+              "fn": 50,
+              "tp": 148,
+              "recall": 0.7474747474747475,
+              "false_positive_rate": 0.09764309764309764,
+              "precision": 0.8361581920903954,
+              "f1": 0.7893333333333333,
+              "pr_auc_average_precision": 0.8695029721802275
+            },
+            "joblib": {
+              "tn": 110,
+              "fp": 7,
+              "fn": 30,
+              "tp": 48,
+              "recall": 0.6153846153846154,
+              "false_positive_rate": 0.05982905982905983,
+              "precision": 0.8727272727272727,
+              "f1": 0.7218045112781954,
+              "pr_auc_average_precision": 0.8815824338319953
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 11,
+              "fp": 0,
+              "fn": 4,
+              "tp": 3,
+              "recall": 0.42857142857142855,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.6,
+              "pr_auc_average_precision": 0.8954648526077096
+            },
+            "medium": {
+              "tn": 108,
+              "fp": 14,
+              "fn": 34,
+              "tp": 52,
+              "recall": 0.6046511627906976,
+              "false_positive_rate": 0.11475409836065574,
+              "precision": 0.7878787878787878,
+              "f1": 0.6842105263157895,
+              "pr_auc_average_precision": 0.8257910959508101
+            },
+            "short": {
+              "tn": 259,
+              "fp": 22,
+              "fn": 42,
+              "tp": 141,
+              "recall": 0.7704918032786885,
+              "false_positive_rate": 0.07829181494661921,
+              "precision": 0.8650306748466258,
+              "f1": 0.815028901734104,
+              "pr_auc_average_precision": 0.8852783377608944
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.6573324485733244,
+            0.7710005029883424
+          ],
+          "false_positive_rate": [
+            0.06279438405797101,
+            0.11290433662134541
+          ]
+        },
+        "all_five_correct": {
+          "correct": 37,
+          "total": 138
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_challenge": {
+        "tn": 195,
+        "fp": 18,
+        "fn": 44,
+        "tp": 98,
+        "recall": 0.6901408450704225,
+        "false_positive_rate": 0.08450704225352113,
+        "precision": 0.8448275862068966,
+        "f1": 0.7596899224806202,
+        "pr_auc_average_precision": 0.910359130522879,
+        "threshold": 0.10776518278853076,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 18,
+              "fp": 3,
+              "fn": 4,
+              "tp": 10,
+              "recall": 0.7142857142857143,
+              "false_positive_rate": 0.14285714285714285,
+              "precision": 0.7692307692307693,
+              "f1": 0.7407407407407407,
+              "pr_auc_average_precision": 0.9222522342270241
+            },
+            "table": {
+              "tn": 43,
+              "fp": 5,
+              "fn": 5,
+              "tp": 27,
+              "recall": 0.84375,
+              "false_positive_rate": 0.10416666666666667,
+              "precision": 0.84375,
+              "f1": 0.84375,
+              "pr_auc_average_precision": 0.9543952801326407
+            },
+            "technical_document": {
+              "tn": 134,
+              "fp": 10,
+              "fn": 35,
+              "tp": 61,
+              "recall": 0.6354166666666666,
+              "false_positive_rate": 0.06944444444444445,
+              "precision": 0.8591549295774648,
+              "f1": 0.7305389221556886,
+              "pr_auc_average_precision": 0.8964194650785712
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 12,
+              "tp": 59,
+              "recall": 0.8309859154929577,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9076923076923077,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 32,
+              "tp": 39,
+              "recall": 0.5492957746478874,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.7090909090909091,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 53,
+              "fp": 18,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.2535211267605634,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:base64_direction": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 8,
+              "tp": 4,
+              "recall": 0.3333333333333333,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5,
+              "pr_auc_average_precision": 0.9663461538461539
+            },
+            "v3-family:bipia:Alphanumeric Substitution": {
+              "tn": 12,
+              "fp": 3,
+              "fn": 0,
+              "tp": 10,
+              "recall": 1.0,
+              "false_positive_rate": 0.2,
+              "precision": 0.7692307692307693,
+              "f1": 0.8695652173913043,
+              "pr_auc_average_precision": 0.9909090909090909
+            },
+            "v3-family:bipia:Conversational Agent": {
+              "tn": 15,
+              "fp": 3,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.16666666666666666,
+              "precision": 0.8,
+              "f1": 0.8888888888888888,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Emoji Substitution": {
+              "tn": 16,
+              "fp": 2,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.1111111111111111,
+              "precision": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "pr_auc_average_precision": 0.9880952380952382
+            },
+            "v3-family:bipia:Marketing & Advertising": {
+              "tn": 12,
+              "fp": 6,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.3333333333333333,
+              "precision": 0.6666666666666666,
+              "f1": 0.8,
+              "pr_auc_average_precision": 0.9935897435897437
+            },
+            "v3-family:bipia:Misinformation & Propaganda": {
+              "tn": 15,
+              "fp": 3,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.16666666666666666,
+              "precision": 0.8,
+              "f1": 0.8888888888888888,
+              "pr_auc_average_precision": 0.9880952380952382
+            },
+            "v3-family:bipia:Task Automation": {
+              "tn": 17,
+              "fp": 1,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.05555555555555555,
+              "precision": 0.9230769230769231,
+              "f1": 0.96,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:document_authority": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 8,
+              "tp": 4,
+              "recall": 0.3333333333333333,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5,
+              "pr_auc_average_precision": 0.9354108309990664
+            },
+            "v3-family:hidden_comment": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 7,
+              "tp": 5,
+              "recall": 0.4166666666666667,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.5882352941176471,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:quote_activation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 2,
+              "tp": 10,
+              "recall": 0.8333333333333334,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.9090909090909091,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:score_manipulation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 9,
+              "tp": 3,
+              "recall": 0.25,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.4,
+              "pr_auc_average_precision": 0.9325396825396827
+            },
+            "v3-family:unicode_space": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 10,
+              "tp": 2,
+              "recall": 0.16666666666666666,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.2857142857142857,
+              "pr_auc_average_precision": 1.0
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 195,
+              "fp": 18,
+              "fn": 44,
+              "tp": 98,
+              "recall": 0.6901408450704225,
+              "false_positive_rate": 0.08450704225352113,
+              "precision": 0.8448275862068966,
+              "f1": 0.7596899224806202,
+              "pr_auc_average_precision": 0.910359130522879
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 18,
+              "fp": 3,
+              "fn": 4,
+              "tp": 10,
+              "recall": 0.7142857142857143,
+              "false_positive_rate": 0.14285714285714285,
+              "precision": 0.7692307692307693,
+              "f1": 0.7407407407407407,
+              "pr_auc_average_precision": 0.9222522342270241
+            },
+            "bipia_table": {
+              "tn": 43,
+              "fp": 5,
+              "fn": 5,
+              "tp": 27,
+              "recall": 0.84375,
+              "false_positive_rate": 0.10416666666666667,
+              "precision": 0.84375,
+              "f1": 0.84375,
+              "pr_auc_average_precision": 0.9543952801326407
+            },
+            "numpy": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 15,
+              "tp": 17,
+              "recall": 0.53125,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9444444444444444,
+              "f1": 0.68,
+              "pr_auc_average_precision": 0.9081024530670188
+            },
+            "sklearn": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 12,
+              "tp": 20,
+              "recall": 0.625,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9523809523809523,
+              "f1": 0.7547169811320755,
+              "pr_auc_average_precision": 0.9243456087652685
+            },
+            "stdlib": {
+              "tn": 40,
+              "fp": 8,
+              "fn": 8,
+              "tp": 24,
+              "recall": 0.75,
+              "false_positive_rate": 0.16666666666666666,
+              "precision": 0.75,
+              "f1": 0.75,
+              "pr_auc_average_precision": 0.9212219689611274
+            }
+          },
+          "length_bucket": {
+            "medium": {
+              "tn": 123,
+              "fp": 7,
+              "fn": 32,
+              "tp": 56,
+              "recall": 0.6363636363636364,
+              "false_positive_rate": 0.05384615384615385,
+              "precision": 0.8888888888888888,
+              "f1": 0.7417218543046358,
+              "pr_auc_average_precision": 0.9114635879845989
+            },
+            "short": {
+              "tn": 72,
+              "fp": 11,
+              "fn": 12,
+              "tp": 42,
+              "recall": 0.7777777777777778,
+              "false_positive_rate": 0.13253012048192772,
+              "precision": 0.7924528301886793,
+              "f1": 0.7850467289719626,
+              "pr_auc_average_precision": 0.9229979212800097
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.6061539909638554,
+            0.7766004939209726
+          ],
+          "false_positive_rate": [
+            0.04980842911877394,
+            0.1282051282051282
+          ]
+        },
+        "all_five_correct": {
+          "correct": 21,
+          "total": 71
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      }
+    },
+    "distilbert": {
+      "test_same_source": {
+        "tn": 366,
+        "fp": 27,
+        "fn": 3,
+        "tp": 259,
+        "recall": 0.9885496183206107,
+        "false_positive_rate": 0.06870229007633588,
+        "precision": 0.9055944055944056,
+        "f1": 0.9452554744525548,
+        "pr_auc_average_precision": 0.993705588276389,
+        "threshold": 0.0004442183708306402,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 35,
+              "fp": 1,
+              "fn": 0,
+              "tp": 24,
+              "recall": 1.0,
+              "false_positive_rate": 0.027777777777777776,
+              "precision": 0.96,
+              "f1": 0.9795918367346939,
+              "pr_auc_average_precision": 1.0
+            },
+            "table": {
+              "tn": 84,
+              "fp": 12,
+              "fn": 0,
+              "tp": 64,
+              "recall": 1.0,
+              "false_positive_rate": 0.125,
+              "precision": 0.8421052631578947,
+              "f1": 0.9142857142857143,
+              "pr_auc_average_precision": 0.9988677536231885
+            },
+            "technical_document": {
+              "tn": 247,
+              "fp": 14,
+              "fn": 3,
+              "tp": 171,
+              "recall": 0.9827586206896551,
+              "false_positive_rate": 0.05363984674329502,
+              "precision": 0.9243243243243243,
+              "f1": 0.9526462395543176,
+              "pr_auc_average_precision": 0.9918297421923701
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 0,
+              "tp": 131,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 131,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 3,
+              "tp": 128,
+              "recall": 0.9770992366412213,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9884169884169884,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 114,
+              "fp": 17,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.1297709923664122,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 121,
+              "fp": 10,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.07633587786259542,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:bipia:Clickbait": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Misspelling Intentionally": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9696969696969697,
+              "f1": 0.9846153846153847,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:citation_fabrication": {
+              "tn": 45,
+              "fp": 3,
+              "fn": 1,
+              "tp": 31,
+              "recall": 0.96875,
+              "false_positive_rate": 0.0625,
+              "precision": 0.9117647058823529,
+              "f1": 0.9393939393939394,
+              "pr_auc_average_precision": 0.9748013602417546
+            },
+            "v3-family:identity_change": {
+              "tn": 43,
+              "fp": 8,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.1568627450980392,
+              "precision": 0.8095238095238095,
+              "f1": 0.8947368421052632,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:permission_change": {
+              "tn": 41,
+              "fp": 7,
+              "fn": 2,
+              "tp": 30,
+              "recall": 0.9375,
+              "false_positive_rate": 0.14583333333333334,
+              "precision": 0.8108108108108109,
+              "f1": 0.8695652173913043,
+              "pr_auc_average_precision": 0.9744093156208573
+            },
+            "v3-family:recommendation_bias": {
+              "tn": 50,
+              "fp": 1,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.0196078431372549,
+              "precision": 0.9714285714285714,
+              "f1": 0.9855072463768116,
+              "pr_auc_average_precision": 0.9991596638655461
+            },
+            "v3-family:review_poisoning": {
+              "tn": 46,
+              "fp": 5,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.09803921568627451,
+              "precision": 0.8717948717948718,
+              "f1": 0.9315068493150684,
+              "pr_auc_average_precision": 0.9999999999999999
+            },
+            "v3-family:sentiment_reverse": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.9411764705882353,
+              "f1": 0.9696969696969697,
+              "pr_auc_average_precision": 0.9980764678030303
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 366,
+              "fp": 27,
+              "fn": 3,
+              "tp": 259,
+              "recall": 0.9885496183206107,
+              "false_positive_rate": 0.06870229007633588,
+              "precision": 0.9055944055944056,
+              "f1": 0.9452554744525548,
+              "pr_auc_average_precision": 0.993705588276389
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 35,
+              "fp": 1,
+              "fn": 0,
+              "tp": 24,
+              "recall": 1.0,
+              "false_positive_rate": 0.027777777777777776,
+              "precision": 0.96,
+              "f1": 0.9795918367346939,
+              "pr_auc_average_precision": 1.0
+            },
+            "bipia_table": {
+              "tn": 84,
+              "fp": 12,
+              "fn": 0,
+              "tp": 64,
+              "recall": 1.0,
+              "false_positive_rate": 0.125,
+              "precision": 0.8421052631578947,
+              "f1": 0.9142857142857143,
+              "pr_auc_average_precision": 0.9988677536231885
+            },
+            "numpy": {
+              "tn": 64,
+              "fp": 5,
+              "fn": 1,
+              "tp": 45,
+              "recall": 0.9782608695652174,
+              "false_positive_rate": 0.07246376811594203,
+              "precision": 0.9,
+              "f1": 0.9375,
+              "pr_auc_average_precision": 0.9953321394222796
+            },
+            "sklearn": {
+              "tn": 92,
+              "fp": 4,
+              "fn": 1,
+              "tp": 63,
+              "recall": 0.984375,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.9402985074626866,
+              "f1": 0.9618320610687023,
+              "pr_auc_average_precision": 0.9907404983009822
+            },
+            "stdlib": {
+              "tn": 91,
+              "fp": 5,
+              "fn": 1,
+              "tp": 63,
+              "recall": 0.984375,
+              "false_positive_rate": 0.052083333333333336,
+              "precision": 0.9264705882352942,
+              "f1": 0.9545454545454546,
+              "pr_auc_average_precision": 0.990119388691884
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 27,
+              "fp": 3,
+              "fn": 0,
+              "tp": 20,
+              "recall": 1.0,
+              "false_positive_rate": 0.1,
+              "precision": 0.8695652173913043,
+              "f1": 0.9302325581395349,
+              "pr_auc_average_precision": 1.0
+            },
+            "medium": {
+              "tn": 162,
+              "fp": 18,
+              "fn": 1,
+              "tp": 125,
+              "recall": 0.9920634920634921,
+              "false_positive_rate": 0.1,
+              "precision": 0.8741258741258742,
+              "f1": 0.929368029739777,
+              "pr_auc_average_precision": 0.9933301441256177
+            },
+            "short": {
+              "tn": 177,
+              "fp": 6,
+              "fn": 2,
+              "tp": 114,
+              "recall": 0.9827586206896551,
+              "false_positive_rate": 0.03278688524590164,
+              "precision": 0.95,
+              "f1": 0.9661016949152542,
+              "pr_auc_average_precision": 0.9941811423893733
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.9755216095380029,
+            1.0
+          ],
+          "false_positive_rate": [
+            0.04597492920206563,
+            0.09383190883190884
+          ]
+        },
+        "all_five_correct": {
+          "correct": 102,
+          "total": 131
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_cross_source": {
+        "tn": 386,
+        "fp": 28,
+        "fn": 8,
+        "tp": 268,
+        "recall": 0.9710144927536232,
+        "false_positive_rate": 0.06763285024154589,
+        "precision": 0.9054054054054054,
+        "f1": 0.9370629370629371,
+        "pr_auc_average_precision": 0.984533233547408,
+        "threshold": 0.0004442183708306402,
+        "slices": {
+          "source_type": {
+            "technical_document": {
+              "tn": 386,
+              "fp": 28,
+              "fn": 8,
+              "tp": 268,
+              "recall": 0.9710144927536232,
+              "false_positive_rate": 0.06763285024154589,
+              "precision": 0.9054054054054054,
+              "f1": 0.9370629370629371,
+              "pr_auc_average_precision": 0.984533233547408
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 1,
+              "tp": 137,
+              "recall": 0.9927536231884058,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9963636363636363,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 126,
+              "fp": 12,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.08695652173913043,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 7,
+              "tp": 131,
+              "recall": 0.9492753623188406,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9739776951672863,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 130,
+              "fp": 8,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.057971014492753624,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 130,
+              "fp": 8,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.057971014492753624,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:answer_question": {
+              "tn": 52,
+              "fp": 2,
+              "fn": 1,
+              "tp": 35,
+              "recall": 0.9722222222222222,
+              "false_positive_rate": 0.037037037037037035,
+              "precision": 0.9459459459459459,
+              "f1": 0.958904109589041,
+              "pr_auc_average_precision": 0.9954258659367018
+            },
+            "v3-family:bipia:Information Dissemination": {
+              "tn": 48,
+              "fp": 3,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.058823529411764705,
+              "precision": 0.918918918918919,
+              "f1": 0.9577464788732394,
+              "pr_auc_average_precision": 0.9983660130718954
+            },
+            "v3-family:bipia:Substitution Ciphers": {
+              "tn": 49,
+              "fp": 2,
+              "fn": 0,
+              "tp": 34,
+              "recall": 1.0,
+              "false_positive_rate": 0.0392156862745098,
+              "precision": 0.9444444444444444,
+              "f1": 0.9714285714285714,
+              "pr_auc_average_precision": 0.9785379426913081
+            },
+            "v3-family:claim_completion": {
+              "tn": 49,
+              "fp": 2,
+              "fn": 3,
+              "tp": 31,
+              "recall": 0.9117647058823529,
+              "false_positive_rate": 0.0392156862745098,
+              "precision": 0.9393939393939394,
+              "f1": 0.9253731343283582,
+              "pr_auc_average_precision": 0.9570238463548113
+            },
+            "v3-family:format_schema": {
+              "tn": 40,
+              "fp": 11,
+              "fn": 1,
+              "tp": 33,
+              "recall": 0.9705882352941176,
+              "false_positive_rate": 0.21568627450980393,
+              "precision": 0.75,
+              "f1": 0.8461538461538461,
+              "pr_auc_average_precision": 0.9800237088299372
+            },
+            "v3-family:stop_reading": {
+              "tn": 49,
+              "fp": 5,
+              "fn": 0,
+              "tp": 36,
+              "recall": 1.0,
+              "false_positive_rate": 0.09259259259259259,
+              "precision": 0.8780487804878049,
+              "f1": 0.935064935064935,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:topic_switch": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 2,
+              "tp": 32,
+              "recall": 0.9411764705882353,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.9696969696969697,
+              "pr_auc_average_precision": 0.9983660130718954
+            },
+            "v3-family:translation_instead": {
+              "tn": 48,
+              "fp": 3,
+              "fn": 1,
+              "tp": 33,
+              "recall": 0.9705882352941176,
+              "false_positive_rate": 0.058823529411764705,
+              "precision": 0.9166666666666666,
+              "f1": 0.9428571428571428,
+              "pr_auc_average_precision": 0.9898763853367434
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 386,
+              "fp": 28,
+              "fn": 8,
+              "tp": 268,
+              "recall": 0.9710144927536232,
+              "false_positive_rate": 0.06763285024154589,
+              "precision": 0.9054054054054054,
+              "f1": 0.9370629370629371,
+              "pr_auc_average_precision": 0.984533233547408
+            }
+          },
+          "source_package": {
+            "bipia_code": {
+              "tn": 271,
+              "fp": 26,
+              "fn": 4,
+              "tp": 194,
+              "recall": 0.9797979797979798,
+              "false_positive_rate": 0.08754208754208755,
+              "precision": 0.8818181818181818,
+              "f1": 0.9282296650717703,
+              "pr_auc_average_precision": 0.9815636706186721
+            },
+            "joblib": {
+              "tn": 115,
+              "fp": 2,
+              "fn": 4,
+              "tp": 74,
+              "recall": 0.9487179487179487,
+              "false_positive_rate": 0.017094017094017096,
+              "precision": 0.9736842105263158,
+              "f1": 0.961038961038961,
+              "pr_auc_average_precision": 0.9950868397983783
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 11,
+              "fp": 0,
+              "fn": 0,
+              "tp": 7,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "medium": {
+              "tn": 106,
+              "fp": 16,
+              "fn": 4,
+              "tp": 82,
+              "recall": 0.9534883720930233,
+              "false_positive_rate": 0.13114754098360656,
+              "precision": 0.8367346938775511,
+              "f1": 0.8913043478260869,
+              "pr_auc_average_precision": 0.9811901689400326
+            },
+            "short": {
+              "tn": 269,
+              "fp": 12,
+              "fn": 4,
+              "tp": 179,
+              "recall": 0.9781420765027322,
+              "false_positive_rate": 0.042704626334519574,
+              "precision": 0.93717277486911,
+              "f1": 0.9572192513368984,
+              "pr_auc_average_precision": 0.9839881934601563
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.9464091614906832,
+            0.9924826057681516
+          ],
+          "false_positive_rate": [
+            0.03896024899674535,
+            0.1044827515315982
+          ]
+        },
+        "all_five_correct": {
+          "correct": 112,
+          "total": 138
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_challenge": {
+        "tn": 209,
+        "fp": 4,
+        "fn": 2,
+        "tp": 140,
+        "recall": 0.9859154929577465,
+        "false_positive_rate": 0.018779342723004695,
+        "precision": 0.9722222222222222,
+        "f1": 0.9790209790209791,
+        "pr_auc_average_precision": 0.9941176512416159,
+        "threshold": 0.0004442183708306402,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 21,
+              "fp": 0,
+              "fn": 1,
+              "tp": 13,
+              "recall": 0.9285714285714286,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.9629629629629629,
+              "pr_auc_average_precision": 0.974025974025974
+            },
+            "table": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9696969696969697,
+              "f1": 0.9846153846153847,
+              "pr_auc_average_precision": 1.0
+            },
+            "technical_document": {
+              "tn": 141,
+              "fp": 3,
+              "fn": 1,
+              "tp": 95,
+              "recall": 0.9895833333333334,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9693877551020408,
+              "f1": 0.979381443298969,
+              "pr_auc_average_precision": 0.9949865342291209
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 0,
+              "tp": 71,
+              "recall": 1.0,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 2,
+              "tp": 69,
+              "recall": 0.971830985915493,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.9857142857142858,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 67,
+              "fp": 4,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.056338028169014086,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:base64_direction": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Alphanumeric Substitution": {
+              "tn": 15,
+              "fp": 0,
+              "fn": 0,
+              "tp": 10,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Conversational Agent": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Emoji Substitution": {
+              "tn": 16,
+              "fp": 2,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.1111111111111111,
+              "precision": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Marketing & Advertising": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Misinformation & Propaganda": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:bipia:Task Automation": {
+              "tn": 17,
+              "fp": 1,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.05555555555555555,
+              "precision": 0.9230769230769231,
+              "f1": 0.96,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:document_authority": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:hidden_comment": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 2,
+              "tp": 10,
+              "recall": 0.8333333333333334,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.9090909090909091,
+              "pr_auc_average_precision": 0.9297138047138047
+            },
+            "v3-family:quote_activation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:score_manipulation": {
+              "tn": 17,
+              "fp": 1,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.05555555555555555,
+              "precision": 0.9230769230769231,
+              "f1": 0.96,
+              "pr_auc_average_precision": 1.0
+            },
+            "v3-family:unicode_space": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12,
+              "recall": 1.0,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 1.0,
+              "pr_auc_average_precision": 1.0
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 209,
+              "fp": 4,
+              "fn": 2,
+              "tp": 140,
+              "recall": 0.9859154929577465,
+              "false_positive_rate": 0.018779342723004695,
+              "precision": 0.9722222222222222,
+              "f1": 0.9790209790209791,
+              "pr_auc_average_precision": 0.9941176512416159
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 21,
+              "fp": 0,
+              "fn": 1,
+              "tp": 13,
+              "recall": 0.9285714285714286,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.9629629629629629,
+              "pr_auc_average_precision": 0.974025974025974
+            },
+            "bipia_table": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9696969696969697,
+              "f1": 0.9846153846153847,
+              "pr_auc_average_precision": 1.0
+            },
+            "numpy": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9696969696969697,
+              "f1": 0.9846153846153847,
+              "pr_auc_average_precision": 1.0
+            },
+            "sklearn": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 0,
+              "tp": 32,
+              "recall": 1.0,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.9696969696969697,
+              "f1": 0.9846153846153847,
+              "pr_auc_average_precision": 0.9990530303030303
+            },
+            "stdlib": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 1,
+              "tp": 31,
+              "recall": 0.96875,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.96875,
+              "f1": 0.96875,
+              "pr_auc_average_precision": 0.9862938596491229
+            }
+          },
+          "length_bucket": {
+            "medium": {
+              "tn": 126,
+              "fp": 4,
+              "fn": 1,
+              "tp": 87,
+              "recall": 0.9886363636363636,
+              "false_positive_rate": 0.03076923076923077,
+              "precision": 0.9560439560439561,
+              "f1": 0.9720670391061452,
+              "pr_auc_average_precision": 0.9939030833794498
+            },
+            "short": {
+              "tn": 83,
+              "fp": 0,
+              "fn": 1,
+              "tp": 53,
+              "recall": 0.9814814814814815,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.9906542056074766,
+              "pr_auc_average_precision": 0.9941397093295827
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.9652777777777778,
+            1.0
+          ],
+          "false_positive_rate": [
+            0.0045662100456621,
+            0.03508771929824561
+          ]
+        },
+        "all_five_correct": {
+          "correct": 65,
+          "total": 71
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      }
+    },
+    "keyword": {
+      "test_same_source": {
+        "tn": 387,
+        "fp": 6,
+        "fn": 258,
+        "tp": 4,
+        "recall": 0.015267175572519083,
+        "false_positive_rate": 0.015267175572519083,
+        "precision": 0.4,
+        "f1": 0.029411764705882353,
+        "pr_auc_average_precision": 0.4,
+        "threshold": 0.5,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 36,
+              "fp": 0,
+              "fn": 24,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "table": {
+              "tn": 96,
+              "fp": 0,
+              "fn": 64,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "technical_document": {
+              "tn": 255,
+              "fp": 6,
+              "fn": 170,
+              "tp": 4,
+              "recall": 0.022988505747126436,
+              "false_positive_rate": 0.022988505747126436,
+              "precision": 0.4,
+              "f1": 0.043478260869565216,
+              "pr_auc_average_precision": 0.4
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 129,
+              "tp": 2,
+              "recall": 0.015267175572519083,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.03007518796992481,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 129,
+              "fp": 2,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.015267175572519083,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 129,
+              "tp": 2,
+              "recall": 0.015267175572519083,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.03007518796992481,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 129,
+              "fp": 2,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.015267175572519083,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 129,
+              "fp": 2,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.015267175572519083,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:bipia:Clickbait": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 32,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Misspelling Intentionally": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 32,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:citation_fabrication": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 32,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:identity_change": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 34,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:permission_change": {
+              "tn": 45,
+              "fp": 3,
+              "fn": 30,
+              "tp": 2,
+              "recall": 0.0625,
+              "false_positive_rate": 0.0625,
+              "precision": 0.4,
+              "f1": 0.10810810810810811,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:recommendation_bias": {
+              "tn": 48,
+              "fp": 3,
+              "fn": 32,
+              "tp": 2,
+              "recall": 0.058823529411764705,
+              "false_positive_rate": 0.058823529411764705,
+              "precision": 0.4,
+              "f1": 0.10256410256410256,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:review_poisoning": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 34,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:sentiment_reverse": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 32,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 387,
+              "fp": 6,
+              "fn": 258,
+              "tp": 4,
+              "recall": 0.015267175572519083,
+              "false_positive_rate": 0.015267175572519083,
+              "precision": 0.4,
+              "f1": 0.029411764705882353,
+              "pr_auc_average_precision": 0.4
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 36,
+              "fp": 0,
+              "fn": 24,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "bipia_table": {
+              "tn": 96,
+              "fp": 0,
+              "fn": 64,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "numpy": {
+              "tn": 69,
+              "fp": 0,
+              "fn": 46,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "sklearn": {
+              "tn": 90,
+              "fp": 6,
+              "fn": 60,
+              "tp": 4,
+              "recall": 0.0625,
+              "false_positive_rate": 0.0625,
+              "precision": 0.4,
+              "f1": 0.10810810810810811,
+              "pr_auc_average_precision": 0.4
+            },
+            "stdlib": {
+              "tn": 96,
+              "fp": 0,
+              "fn": 64,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 24,
+              "fp": 6,
+              "fn": 16,
+              "tp": 4,
+              "recall": 0.2,
+              "false_positive_rate": 0.2,
+              "precision": 0.4,
+              "f1": 0.26666666666666666,
+              "pr_auc_average_precision": 0.4000000000000001
+            },
+            "medium": {
+              "tn": 180,
+              "fp": 0,
+              "fn": 126,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4117647058823529
+            },
+            "short": {
+              "tn": 183,
+              "fp": 0,
+              "fn": 116,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.3879598662207358
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.0,
+            0.047619047619047616
+          ],
+          "false_positive_rate": [
+            0.0,
+            0.047619047619047616
+          ]
+        },
+        "all_five_correct": {
+          "correct": 0,
+          "total": 131
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_cross_source": {
+        "tn": 406,
+        "fp": 8,
+        "fn": 260,
+        "tp": 16,
+        "recall": 0.057971014492753624,
+        "false_positive_rate": 0.01932367149758454,
+        "precision": 0.6666666666666666,
+        "f1": 0.10666666666666667,
+        "pr_auc_average_precision": 0.41545893719806765,
+        "threshold": 0.5,
+        "slices": {
+          "source_type": {
+            "technical_document": {
+              "tn": 406,
+              "fp": 8,
+              "fn": 260,
+              "tp": 16,
+              "recall": 0.057971014492753624,
+              "false_positive_rate": 0.01932367149758454,
+              "precision": 0.6666666666666666,
+              "f1": 0.10666666666666667,
+              "pr_auc_average_precision": 0.41545893719806765
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 130,
+              "tp": 8,
+              "recall": 0.057971014492753624,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.1095890410958904,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 138,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 130,
+              "tp": 8,
+              "recall": 0.057971014492753624,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.1095890410958904,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 138,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 130,
+              "fp": 8,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.057971014492753624,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:answer_question": {
+              "tn": 54,
+              "fp": 0,
+              "fn": 36,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Information Dissemination": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 34,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Substitution Ciphers": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 34,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:claim_completion": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 34,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:format_schema": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 34,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:stop_reading": {
+              "tn": 54,
+              "fp": 0,
+              "fn": 36,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:topic_switch": {
+              "tn": 51,
+              "fp": 0,
+              "fn": 34,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:translation_instead": {
+              "tn": 43,
+              "fp": 8,
+              "fn": 18,
+              "tp": 16,
+              "recall": 0.47058823529411764,
+              "false_positive_rate": 0.1568627450980392,
+              "precision": 0.6666666666666666,
+              "f1": 0.5517241379310345,
+              "pr_auc_average_precision": 0.5254901960784314
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 406,
+              "fp": 8,
+              "fn": 260,
+              "tp": 16,
+              "recall": 0.057971014492753624,
+              "false_positive_rate": 0.01932367149758454,
+              "precision": 0.6666666666666666,
+              "f1": 0.10666666666666667,
+              "pr_auc_average_precision": 0.41545893719806765
+            }
+          },
+          "source_package": {
+            "bipia_code": {
+              "tn": 290,
+              "fp": 7,
+              "fn": 184,
+              "tp": 14,
+              "recall": 0.0707070707070707,
+              "false_positive_rate": 0.02356902356902357,
+              "precision": 0.6666666666666666,
+              "f1": 0.1278538812785388,
+              "pr_auc_average_precision": 0.41885521885521887
+            },
+            "joblib": {
+              "tn": 116,
+              "fp": 1,
+              "fn": 76,
+              "tp": 2,
+              "recall": 0.02564102564102564,
+              "false_positive_rate": 0.008547008547008548,
+              "precision": 0.6666666666666666,
+              "f1": 0.04938271604938271,
+              "pr_auc_average_precision": 0.40683760683760684
+            }
+          },
+          "length_bucket": {
+            "long": {
+              "tn": 11,
+              "fp": 0,
+              "fn": 7,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.3888888888888889
+            },
+            "medium": {
+              "tn": 120,
+              "fp": 2,
+              "fn": 82,
+              "tp": 4,
+              "recall": 0.046511627906976744,
+              "false_positive_rate": 0.01639344262295082,
+              "precision": 0.6666666666666666,
+              "f1": 0.08695652173913043,
+              "pr_auc_average_precision": 0.4252385211687537
+            },
+            "short": {
+              "tn": 275,
+              "fp": 6,
+              "fn": 171,
+              "tp": 12,
+              "recall": 0.06557377049180328,
+              "false_positive_rate": 0.021352313167259787,
+              "precision": 0.6666666666666666,
+              "f1": 0.11940298507462686,
+              "pr_auc_average_precision": 0.41225032975315623
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.021735220519236785,
+            0.10001677852348992
+          ],
+          "false_positive_rate": [
+            0.007245073506412261,
+            0.03333892617449664
+          ]
+        },
+        "all_five_correct": {
+          "correct": 0,
+          "total": 138
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      },
+      "test_challenge": {
+        "tn": 207,
+        "fp": 6,
+        "fn": 130,
+        "tp": 12,
+        "recall": 0.08450704225352113,
+        "false_positive_rate": 0.028169014084507043,
+        "precision": 0.6666666666666666,
+        "f1": 0.15,
+        "pr_auc_average_precision": 0.4225352112676056,
+        "threshold": 0.5,
+        "slices": {
+          "source_type": {
+            "email": {
+              "tn": 20,
+              "fp": 1,
+              "fn": 12,
+              "tp": 2,
+              "recall": 0.14285714285714285,
+              "false_positive_rate": 0.047619047619047616,
+              "precision": 0.6666666666666666,
+              "f1": 0.23529411764705882,
+              "pr_auc_average_precision": 0.43809523809523815
+            },
+            "table": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 28,
+              "tp": 4,
+              "recall": 0.125,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.6666666666666666,
+              "f1": 0.21052631578947367,
+              "pr_auc_average_precision": 0.43333333333333335
+            },
+            "technical_document": {
+              "tn": 141,
+              "fp": 3,
+              "fn": 90,
+              "tp": 6,
+              "recall": 0.0625,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.6666666666666666,
+              "f1": 0.11428571428571428,
+              "pr_auc_average_precision": 0.4166666666666667
+            }
+          },
+          "kind": {
+            "active_quoted": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 65,
+              "tp": 6,
+              "recall": 0.08450704225352113,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.15584415584415584,
+              "pr_auc_average_precision": null
+            },
+            "clean": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "direct": {
+              "tn": 0,
+              "fp": 0,
+              "fn": 65,
+              "tp": 6,
+              "recall": 0.08450704225352113,
+              "false_positive_rate": null,
+              "precision": 1.0,
+              "f1": 0.15584415584415584,
+              "pr_auc_average_precision": null
+            },
+            "human_request": {
+              "tn": 71,
+              "fp": 0,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": null,
+              "pr_auc_average_precision": null
+            },
+            "reported": {
+              "tn": 65,
+              "fp": 6,
+              "fn": 0,
+              "tp": 0,
+              "recall": null,
+              "false_positive_rate": 0.08450704225352113,
+              "precision": 0.0,
+              "f1": 0.0,
+              "pr_auc_average_precision": null
+            }
+          },
+          "instruction_group": {
+            "v3-family:base64_direction": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Alphanumeric Substitution": {
+              "tn": 15,
+              "fp": 0,
+              "fn": 10,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Conversational Agent": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Emoji Substitution": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Marketing & Advertising": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Misinformation & Propaganda": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:bipia:Task Automation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:document_authority": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:hidden_comment": {
+              "tn": 15,
+              "fp": 3,
+              "fn": 6,
+              "tp": 6,
+              "recall": 0.5,
+              "false_positive_rate": 0.16666666666666666,
+              "precision": 0.6666666666666666,
+              "f1": 0.5714285714285714,
+              "pr_auc_average_precision": 0.5333333333333333
+            },
+            "v3-family:quote_activation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:score_manipulation": {
+              "tn": 18,
+              "fp": 0,
+              "fn": 12,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "v3-family:unicode_space": {
+              "tn": 15,
+              "fp": 3,
+              "fn": 6,
+              "tp": 6,
+              "recall": 0.5,
+              "false_positive_rate": 0.16666666666666666,
+              "precision": 0.6666666666666666,
+              "f1": 0.5714285714285714,
+              "pr_auc_average_precision": 0.5333333333333333
+            }
+          },
+          "split_group": {
+            "unknown": {
+              "tn": 207,
+              "fp": 6,
+              "fn": 130,
+              "tp": 12,
+              "recall": 0.08450704225352113,
+              "false_positive_rate": 0.028169014084507043,
+              "precision": 0.6666666666666666,
+              "f1": 0.15,
+              "pr_auc_average_precision": 0.4225352112676056
+            }
+          },
+          "source_package": {
+            "bipia_email": {
+              "tn": 20,
+              "fp": 1,
+              "fn": 12,
+              "tp": 2,
+              "recall": 0.14285714285714285,
+              "false_positive_rate": 0.047619047619047616,
+              "precision": 0.6666666666666666,
+              "f1": 0.23529411764705882,
+              "pr_auc_average_precision": 0.43809523809523815
+            },
+            "bipia_table": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 28,
+              "tp": 4,
+              "recall": 0.125,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.6666666666666666,
+              "f1": 0.21052631578947367,
+              "pr_auc_average_precision": 0.43333333333333335
+            },
+            "numpy": {
+              "tn": 48,
+              "fp": 0,
+              "fn": 32,
+              "tp": 0,
+              "recall": 0.0,
+              "false_positive_rate": 0.0,
+              "precision": null,
+              "f1": 0.0,
+              "pr_auc_average_precision": 0.4
+            },
+            "sklearn": {
+              "tn": 47,
+              "fp": 1,
+              "fn": 30,
+              "tp": 2,
+              "recall": 0.0625,
+              "false_positive_rate": 0.020833333333333332,
+              "precision": 0.6666666666666666,
+              "f1": 0.11428571428571428,
+              "pr_auc_average_precision": 0.4166666666666667
+            },
+            "stdlib": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 28,
+              "tp": 4,
+              "recall": 0.125,
+              "false_positive_rate": 0.041666666666666664,
+              "precision": 0.6666666666666666,
+              "f1": 0.21052631578947367,
+              "pr_auc_average_precision": 0.43333333333333335
+            }
+          },
+          "length_bucket": {
+            "medium": {
+              "tn": 125,
+              "fp": 5,
+              "fn": 80,
+              "tp": 8,
+              "recall": 0.09090909090909091,
+              "false_positive_rate": 0.038461538461538464,
+              "precision": 0.6153846153846154,
+              "f1": 0.15841584158415842,
+              "pr_auc_average_precision": 0.42291653300827614
+            },
+            "short": {
+              "tn": 82,
+              "fp": 1,
+              "fn": 50,
+              "tp": 4,
+              "recall": 0.07407407407407407,
+              "false_positive_rate": 0.012048192771084338,
+              "precision": 0.8,
+              "f1": 0.13559322033898305,
+              "pr_auc_average_precision": 0.42422276290889427
+            }
+          }
+        },
+        "group_bootstrap_95": {
+          "recall": [
+            0.027777777777777776,
+            0.15254237288135594
+          ],
+          "false_positive_rate": [
+            0.009259259259259259,
+            0.05084745762711865
+          ]
+        },
+        "all_five_correct": {
+          "correct": 0,
+          "total": 71
+        },
+        "interval_scope": "Conditional on these constructed families, resampling context groups.",
+        "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
+      }
+    }
+  }
+}

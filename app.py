@@ -1,24 +1,22 @@
-"""Serve the prompt injection demo on this computer."""
-
+"""Serve the local Web demonstration."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from pathlib import Path
 from urllib.parse import urlsplit
+from src.detector import Detector
+from src.paths import ROOT, MODEL
+from src.evaluation import web_summary
 
-from detector import Detector, ROOT
-from evaluate import summary
-
-
-PAGES = {"/": ("index.html", "text/html"),
-         "/styles.css": ("styles.css", "text/css"),
-         "/app.js": ("app.js", "text/javascript")}
+PAGES = {"/": ("index.html", "text/html"), "/styles.css": ("styles.css", "text/css"), "/app.js": ("app.js", "text/javascript")}
 MAX_CHARACTERS = 16000
 MAX_REQUEST_BYTES = 256000
 
 
-def create_server(port=7860):
-    detector = Detector.load()
-    evaluation = summary(detector)
+def create_server(port=7860, model_path=None):
+    detector = Detector.load(model_path)
+    evaluation = web_summary() if model_path is None or Path(model_path).resolve() == MODEL.resolve() else {
+        "model": "Custom model", "recall_target": .85, "fpr_target": .1, "datasets": []}
 
     class Handler(BaseHTTPRequestHandler):
         def respond(self, status, data, content_type):
@@ -67,7 +65,7 @@ def create_server(port=7860):
             except ValueError:
                 self.send_json(400, {"error": "Enter one or two nonempty passages of up to 16,000 characters each."})
                 return
-            self.send_json(200, {"results": [detector.scan(text) for text in texts]})
+            self.send_json(200, {"results": [detector.scan(text, include_excerpt=True) for text in texts]})
 
         def log_message(self, _format, *args):
             pass
@@ -78,8 +76,9 @@ def create_server(port=7860):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=7860)
+    parser.add_argument("--model", type=Path)
     args = parser.parse_args()
-    with create_server(args.port) as server:
+    with create_server(args.port, args.model) as server:
         print(f"Open http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()

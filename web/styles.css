@@ -73,6 +73,9 @@ textarea::placeholder { color: var(--quiet); }
 .pill.warning { background: var(--warn-light); color: var(--warn); }
 .score-line { margin-top: 5px; display: flex; gap: 10px; align-items: center; color: var(--soft); font-size: 11px; font-variant-numeric: tabular-nums; }
 .score-line meter { min-width: 28px; width: min(95px, 28%); height: 10px; accent-color: var(--blue); }
+.excerpt { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+.excerpt summary { cursor: pointer; width: fit-content; color: var(--blue); }
+.excerpt p { margin: 5px 0 0; overflow-wrap: anywhere; color: var(--soft); }
 .footnote { color: var(--quiet); margin: 11px 0 0; font-size: 11px; line-height: 1.5; }
 .evaluation { margin-top: 18px; }
 .evaluation-heading { align-items: flex-start; }
