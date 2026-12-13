@@ -215,6 +215,7 @@ Reproduce every number in `results/`. The first two commands train all models, i
 .venv/bin/python make_results.py --train transformers --only distilroberta_ext_d5 distilroberta_ext_d5_d6 --seeds 444 445
 .venv/bin/python make_results.py
 .venv/bin/python make_report_assets.py
+.venv/bin/python make_field_posthoc.py
 ```
 
 ```powershell
@@ -222,9 +223,10 @@ Reproduce every number in `results/`. The first two commands train all models, i
 .\.venv\Scripts\python.exe make_results.py --train transformers --only distilroberta_ext_d5 distilroberta_ext_d5_d6 --seeds 444 445
 .\.venv\Scripts\python.exe make_results.py
 .\.venv\Scripts\python.exe make_report_assets.py
+.\.venv\Scripts\python.exe make_field_posthoc.py
 ```
 
-`make_report_assets.py` adds the final configuration to `results/metrics.json`, `results/comparison.csv` and the prediction tables, redraws `results/model_comparison.png` and writes the report figures to `results/figures/`. The first delivered DistilBERT now lives only in git history; its scores are cached. To score new data with it, restore it to a folder and pass `--first-delivered FOLDER` to `make_results.py`.
+`make_report_assets.py` adds the final configuration to `results/metrics.json`, `results/comparison.csv` and the prediction tables, redraws `results/model_comparison.png` and writes the report figures to `results/figures/`. The first delivered DistilBERT now lives only in git history; its scores are cached. To score new data with it, restore it to a folder and pass `--first-delivered FOLDER` to `make_results.py`. `make_field_posthoc.py` writes `results/tables/field_posthoc.md`, an exploratory analysis of the field results written after they were known: clean against reported false positives, recall by distance from the training attacks, a logistic regression over attack dimensions and a seed ensemble.
 
 `make_results.py` writes per-sample scores to `results/scores/`, all metrics with Wilson and context-group bootstrap intervals to `results/summary.json`, exact McNemar tests with Holm correction and paired bootstrap differences to `results/significance.csv`, and readable tables to `results/tables/`. `results/reproduction_check.md` compares the reproduced baselines with the originally recorded results.
 
@@ -253,7 +255,7 @@ Results at the primary threshold, chosen on development data only. Cells are rec
 | Delivered DistilRoBERTa (InjecAgent + D5, seed 443) | 99.2 / 5.9 | 97.1 / 2.4 | 97.2 / 0.5 | 55.6 / 19.8 |
 | Same configuration, 3 seeds, mean ± sd | 99.6 ± 0.4 / 6.7 ± 4.6 | 98.8 ± 1.5 / 7.8 ± 5.6 | 98.8 ± 1.5 / 2.5 ± 1.8 | 61.8 ± 8.7 / 19.0 ± 3.5 |
 
-On the field set, ranking quality drops from a ROC AUC near 0.99 on the constructed tests to 0.74 to 0.80. Most field false positives are reported versions of an attack (61.7 ± 8.8% flagged), while clean real text is rarely flagged (3.3% to 7.5%). `results/tables/field.md` breaks the field results down by carrier type and attack dimension and lists the significance tests.
+On the field set, ranking quality drops from a ROC AUC near 0.99 on the constructed tests to 0.74 to 0.80. Most field false positives are reported versions of an attack (61.7 ± 8.8% flagged), while clean real text is rarely flagged (3.3% to 7.5%). `results/tables/field.md` breaks the field results down by carrier type and attack dimension and lists the significance tests. In the post hoc analysis, attacks phrased like the training attacks (explicit address, no obfuscation) are caught 96.8% of the time, and encoded or fake system message attacks 36.0%.
 
 The primary acceptance targets were recall of at least 85%, overall false positives of at most 10%, and quotation false positives of at most 10%. The delivered model's quotation false positive rate is 13.7% on the same-source test, 2.9% on the cross-source test and 1.4% on the challenge test, so it misses the quotation target on the same-source test.
 
@@ -283,7 +285,7 @@ The decision threshold depends strongly on the training seed: with the same conf
 | web/ | Browser assets |
 | data/ | Final splits, manifest, provenance and license notices |
 | models/detector/ | The delivered checkpoint (DistilRoBERTa, InjecAgent + D5, seed 443), its threshold and calibration |
-| make_results.py, make_report_assets.py | All metrics, tables and figures |
+| make_results.py, make_report_assets.py, make_field_posthoc.py | All metrics, tables and figures |
 | pipeline/ | Data construction, external data, augmentation and field set scripts |
 | results/ | Metrics, tables, figures, predictions and cached scores |
 | tests/ | Core regression tests |
