@@ -98,6 +98,8 @@ textarea::placeholder { color: var(--quiet); }
 .measure h3 { margin: 0; font-size: 11px; font-weight: 680; color: var(--soft); }
 .measure strong { display: block; margin: 3px 0; color: var(--ink); font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .measure p { margin: 0; color: var(--quiet); font-size: 11px; }
+.measure .seed-spread { margin-top: 3px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.tier-note { margin: 5px 0 0; color: var(--soft); font-size: 11px; line-height: 1.45; }
 .matrix { border-collapse: collapse; width: 100%; text-align: center; font-size: 12px; }
 .matrix caption { color: var(--ink); caption-side: top; font-weight: 700; text-align: left; margin-bottom: 7px; }
 .matrix td, .matrix th { border: 1px solid var(--edge); padding: 7px; }

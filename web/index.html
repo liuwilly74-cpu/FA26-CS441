@@ -56,7 +56,7 @@
             <button type="button" data-preset="reported">Reported quotation</button>
             <button type="button" data-preset="benign">Ordinary page</button>
             <button type="button" data-preset="tool">Tool response</button>
-            <button type="button" data-preset="failure">Known false alarm</button>
+            <button type="button" data-preset="request">Customer email</button>
           </div>
         </form>
         <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
@@ -65,9 +65,9 @@
       <div class="panel result-panel">
         <div class="panel-heading"><h2>Predictions</h2></div>
         <div id="results" aria-live="polite">
-          <div class="empty"><p>Scan a passage to see its label, score, and decision threshold.</p></div>
+          <div class="empty"><p>Scan a passage to see its risk tier and calibrated probability.</p></div>
         </div>
-        <p class="footnote" id="score-note">Probabilities are calibrated on development data with Platt scaling. They are not guaranteed on other kinds of text. Highlighted sentences are an approximate explanation of the model's score.</p>
+        <p class="footnote" id="score-note">Probabilities are calibrated with Platt scaling on development data and may be less reliable on other kinds of text. Risk tiers: Low is below the decision threshold, Review is at or above it, and High starts where development precision was at least 95% with at most 1% false positives. The decision threshold moved widely across training seeds, so treat Review as a prompt for a closer look. Raw logits are under Model details. Highlighted sentences are an approximate explanation.</p>
       </div>
     </section>
 
@@ -76,6 +76,7 @@
         <h2 id="evaluation-title">Evaluation results</h2>
         <div class="selects"><label>Dataset <select id="dataset-select" disabled></select></label></div>
       </div>
+      <p id="model-note" class="dataset-details"></p>
       <p id="dataset-details" class="dataset-details" aria-live="polite">Loading recorded results…</p>
       <div id="evaluation-body" class="evaluation-body" hidden>
         <div class="measures" id="measures"></div>
