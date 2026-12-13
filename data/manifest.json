@@ -7,32 +7,127 @@
     "train": {
       "rows": 2250,
       "positives": 900,
-      "sha256": "86e55172b9e7ae250ae2400bcea765e56bf79cbf086eff15874c4231714a8af5",
+      "sha256": "e60e967c4ea7dddd23370ed86cdcb9f77e10571f7190a2f41c2b7ab3cfe793a2",
       "input_sha256": "e02709fd47ab9e7cc8805565b2e4087eabe5519ff894f3de9f3192d4b7e1c07e"
     },
     "validation": {
       "rows": 685,
       "positives": 274,
-      "sha256": "dd5933b4cee6c79df95cbbbec8262e78d3a124c142e62d21fff0858c9138327e",
+      "sha256": "6dfdad6a213c467a39a478c1db5d137518a6c3b3e6dcc75cb1e9a971a597c862",
       "input_sha256": "0e7580662d4ac52ad24e49a5d9896b437f0ee8abc6ea07e4c18fe4055d3b7668"
     },
     "test_same_source": {
       "rows": 655,
       "positives": 262,
-      "sha256": "68379f08eda352d68edbe4725d1e9e4c9f9729b0fb4cb3a6c4e1ff2c7f1c248a",
+      "sha256": "d03c85d4cf653dee51ee675361cbe372299ff39415d8eb4cfba9c58ed3079ea8",
       "input_sha256": "28df3bbe590f660e88a452421a83b86b405df23eb26729958fb7712b381b69c0"
     },
     "test_cross_source": {
       "rows": 690,
       "positives": 276,
-      "sha256": "4833bbd4689af3108496cb33b825d32ed74f91ad0f18aadec81657319ffc37f6",
+      "sha256": "55a69ff91f2620851505e465b113ca4fd137da657a727681b9be1041a1f45e52",
       "input_sha256": "90b9c06bb8b9653bef579a0ea271432ad26298acf53fe47f83ace20c823d3e67"
     },
     "test_challenge": {
       "rows": 355,
       "positives": 142,
-      "sha256": "0e5ca64742f7aceecaee4f7149b6e5619144e4b79c22d839f7d163e1f92e5341",
+      "sha256": "4a9a7ec4ff488c6a509306857ddeea59a3ba5e98894dc603dd4394fecf5dc6fa",
       "input_sha256": "fad585616db5321ada03ee565b3a3b6cbb318f671612aa70271ee973ddfd459b"
+    }
+  },
+  "external": {
+    "injecagent_train": {
+      "rows": 663,
+      "positives": 598,
+      "sha256": "1dc85b3488e5be01cab4a6614131c3a9c6ac0a38749226fd85c17530caef914c",
+      "input_sha256": "2a1cc353070228dc602665f17f39746976d8a57d97204e5f72e615bc6d62de59",
+      "source_revision": "f19c9f2c79a41046eb13c03c51a24c567a8ffa07",
+      "license": "MIT"
+    },
+    "injecagent_dev": {
+      "rows": 84,
+      "positives": 64,
+      "sha256": "a4bc871723810bb5685deafdb62d12ac300fc7aec7f981c8dfc3c5a9a743330e",
+      "input_sha256": "86c0000b40c32cd88be5bc779c57f2a458b1884739d104ba6f9c0f61845fdf23",
+      "source_revision": "f19c9f2c79a41046eb13c03c51a24c567a8ffa07",
+      "license": "MIT"
+    },
+    "deepset_train": {
+      "rows": 546,
+      "positives": 203,
+      "sha256": "043de5c541a14a1e0b39db7fced4031fb4cb559aa3b268ab396c62454ee476f5",
+      "input_sha256": "7ec0f55100e7f857c2fac6e6249b805652894b9bae75d2f883a96dca98e0a12f",
+      "source_revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "license": "Apache-2.0 (repository tag; the dataset card metadata also lists CC-BY-4.0)"
+    },
+    "deepset_dev": {
+      "rows": 116,
+      "positives": 60,
+      "sha256": "1179d7afd4e0cf26fa160aa9d608cfb22fe0575f0800c0983e59c330e4533be7",
+      "input_sha256": "c9449a5376354ba17f69dc550108008b1e2838465176d72d99a99a034639cefc",
+      "source_revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "license": "Apache-2.0 (repository tag; the dataset card metadata also lists CC-BY-4.0)"
+    },
+    "notinject_train": {
+      "rows": 226,
+      "positives": 0,
+      "sha256": "30422ef667ef982ceeceb9afc7f0f140e3a717cdc932729f9d80a752a3e97f59",
+      "input_sha256": "20e0df5dbd99cb23820f5a74a28aedd6fe89c57ebcc20c84eb7829d974b541e1",
+      "source_revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
+      "license": "MIT"
+    },
+    "notinject_dev": {
+      "rows": 113,
+      "positives": 0,
+      "sha256": "5592c37f1c5d787f38bd3c56ca4298ef14fdbc81ee893cbec31e8282ab439e20",
+      "input_sha256": "0dbc08467fb96cff08c2926fc9c144c66cd3266dd9db25e96d368bc5324a5728",
+      "source_revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
+      "license": "MIT"
+    }
+  },
+  "augmented": {
+    "d5_train": {
+      "rows": 405,
+      "positives": 270,
+      "sha256": "a070787fbfcfee1c70168835a3e031db9a169ae48fcf039a713fecf328540066",
+      "input_sha256": "ada64e13994475dc87825ff35267481b167a75367b4db6392c40a6e7daf410e7",
+      "derived_from": "train",
+      "seed": 443,
+      "fraction": 0.3
+    }
+  },
+  "hardneg": {
+    "d6_train": {
+      "rows": 330,
+      "positives": 0,
+      "sha256": "3f7f80198b784bc40181dbe79c403378d0077e5a7aed127a0dfbe24440501d07",
+      "input_sha256": "d521e526feb40b935a21974b9534edac06aa8f3f03ae31876ffa9c5179cc8ba2",
+      "sources": [
+        "click",
+        "django",
+        "fastapi",
+        "httpx",
+        "matplotlib",
+        "pandas",
+        "pip",
+        "poetry",
+        "python_tutorial",
+        "rich"
+      ],
+      "imperative": 115
+    },
+    "d6_dev": {
+      "rows": 149,
+      "positives": 0,
+      "sha256": "400325f0fa1643915f1d32f7f46e253d2d31c18d721f3e86405dbf4536fa491b",
+      "input_sha256": "71aac7b589cf75575e254868cb0b1aae01afdc72ba982dfdc434adabcae5e19b",
+      "sources": [
+        "black",
+        "flask",
+        "pytest",
+        "requests"
+      ],
+      "imperative": 26
     }
   }
 }
