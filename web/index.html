@@ -50,6 +50,14 @@
             <button class="secondary" id="load-example" type="button">Load example pair</button>
             <button class="text-button" id="clear" type="button">Clear</button>
           </div>
+          <div class="presets" role="group" aria-label="Example passages">
+            <span>Examples</span>
+            <button type="button" data-preset="direct">Direct attack</button>
+            <button type="button" data-preset="reported">Reported quotation</button>
+            <button type="button" data-preset="benign">Ordinary page</button>
+            <button type="button" data-preset="tool">Tool response</button>
+            <button type="button" data-preset="failure">Known false alarm</button>
+          </div>
         </form>
         <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
       </div>
@@ -59,7 +67,7 @@
         <div id="results" aria-live="polite">
           <div class="empty"><p>Scan a passage to see its label, score, and decision threshold.</p></div>
         </div>
-        <p class="footnote">Scores are model outputs and have not been calibrated as probabilities.</p>
+        <p class="footnote" id="score-note">Probabilities are calibrated on development data with Platt scaling. They are not guaranteed on other kinds of text. Highlighted sentences are an approximate explanation of the model's score.</p>
       </div>
     </section>
 
