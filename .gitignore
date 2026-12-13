@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 *.tmp
 results/evaluation/
+/docs/
+/data/external/raw/
+/models/base/
+/models/runs/
+/data/hardneg/raw/
+.DS_Store
+/data/field/

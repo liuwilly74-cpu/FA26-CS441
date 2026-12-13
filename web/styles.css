@@ -71,6 +71,15 @@ textarea::placeholder { color: var(--quiet); }
 .result-title { display: flex; justify-content: space-between; align-items: baseline; gap: 7px; font-size: 13px; font-weight: 730; }
 .pill { border-radius: 20px; padding: 4px 7px; font-size: 11px; background: var(--teal-light); color: var(--teal); white-space: nowrap; }
 .pill.warning { background: var(--warn-light); color: var(--warn); }
+.pill.review { background: #fff6dc; color: #7a5a00; }
+.presets { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--soft); }
+.presets span { font-weight: 670; margin-right: 2px; }
+.presets button { padding: 5px 8px; border: 1px solid var(--edge); border-radius: 99px; background: var(--paper); color: var(--blue); font-size: 12px; }
+.presets button:hover { background: var(--blue-light); }
+.evidence { margin-top: 8px; }
+.evidence h3 { margin: 0 0 4px; font-size: 12px; color: var(--soft); }
+.evidence-text { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+.evidence mark { background: #ffe2c6; color: var(--warn); border-radius: 3px; padding: 0 1px; }
 .score-line { margin-top: 5px; display: flex; gap: 10px; align-items: center; color: var(--soft); font-size: 11px; font-variant-numeric: tabular-nums; }
 .score-line meter { min-width: 28px; width: min(95px, 28%); height: 10px; accent-color: var(--blue); }
 .excerpt { margin-top: 8px; font-size: 12px; line-height: 1.45; }
@@ -89,6 +98,8 @@ textarea::placeholder { color: var(--quiet); }
 .measure h3 { margin: 0; font-size: 11px; font-weight: 680; color: var(--soft); }
 .measure strong { display: block; margin: 3px 0; color: var(--ink); font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .measure p { margin: 0; color: var(--quiet); font-size: 11px; }
+.measure .seed-spread { margin-top: 3px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.tier-note { margin: 5px 0 0; color: var(--soft); font-size: 11px; line-height: 1.45; }
 .matrix { border-collapse: collapse; width: 100%; text-align: center; font-size: 12px; }
 .matrix caption { color: var(--ink); caption-side: top; font-weight: 700; text-align: left; margin-bottom: 7px; }
 .matrix td, .matrix th { border: 1px solid var(--edge); padding: 7px; }

@@ -1,32 +1,146 @@
 {
-  "architecture": "DistilBERT",
+  "name": "DistilRoBERTa",
   "seed": 443,
-  "epochs": 1,
-  "learning_rate": 2e-05,
-  "batch_documents": 4,
-  "window_batch": 8,
-  "max_length": 256,
-  "stride": 64,
-  "pooling": "maximum window logit difference, trained with document-level BCE",
-  "device": "cpu",
-  "base_checkpoint_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
-  "base_weights_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
   "model_input_fields": [
     "text"
   ],
-  "score_type": "uncalibrated_probability",
-  "precision": "bfloat16",
-  "trainable_parameters": 66955010,
-  "threshold": 0.0004442183708306402,
-  "training_seconds": 1112.619273999997,
-  "name": "DistilBERT",
   "training_inputs": {
     "train": "e02709fd47ab9e7cc8805565b2e4087eabe5519ff894f3de9f3192d4b7e1c07e",
-    "validation": "0e7580662d4ac52ad24e49a5d9896b437f0ee8abc6ea07e4c18fe4055d3b7668"
+    "injecagent_train": "2a1cc353070228dc602665f17f39746976d8a57d97204e5f72e615bc6d62de59",
+    "d5_train": "ada64e13994475dc87825ff35267481b167a75367b4db6392c40a6e7daf410e7"
   },
-  "weights_sha256": "3db9168ed98887398a5f3904abd613ec54ea13636e479d8c6e3d551f2b2dff0d",
+  "development_inputs": {
+    "validation": "0e7580662d4ac52ad24e49a5d9896b437f0ee8abc6ea07e4c18fe4055d3b7668",
+    "injecagent_dev": "86c0000b40c32cd88be5bc779c57f2a458b1884739d104ba6f9c0f61845fdf23",
+    "d6_dev": "71aac7b589cf75575e254868cb0b1aae01afdc72ba982dfdc434adabcae5e19b"
+  },
+  "external": true,
+  "d5": true,
+  "d6": false,
+  "architecture": "RobertaForSequenceClassification",
+  "max_length": 256,
+  "stride": 64,
+  "precision": "float32",
+  "device": "mps",
+  "batch_documents": 4,
+  "learning_rate": 2e-05,
+  "checkpoint": "distilbert/distilroberta-base",
+  "trainable_parameters": 82119938,
+  "training_documents": 3318,
+  "training_windows": 9989,
+  "epochs": 1,
+  "epochs_trained": 3,
+  "epoch_selection": "development AP",
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "mean_loss": 0.17957275604178038,
+      "train_seconds": 316.302376750391,
+      "development_ap": 0.9939996469592645,
+      "validation_ap": 0.9992435841888835,
+      "threshold": 0.0010946764377877116
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 0.026065525106386336,
+      "train_seconds": 336.0469765421003,
+      "development_ap": 0.9939923196678072,
+      "validation_ap": 0.9983339183200084,
+      "threshold": 5.308894833433442e-05
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 0.017655151589212208,
+      "train_seconds": 330.0196271673776,
+      "development_ap": 0.9897769790527151,
+      "validation_ap": 0.9900321252329217,
+      "threshold": 0.9997650980949402
+    }
+  ],
+  "threshold": 0.009516038508911195,
+  "training_seconds": 982.3689804598689,
+  "threshold_rule": "dev_fpr5: maximum TP with FPR <= 5% on validation, injecagent_dev, d6_dev",
+  "calibration": {
+    "active": "platt",
+    "options": [
+      "raw",
+      "platt"
+    ],
+    "choice_rule": "Platt until the field data was frozen, then the option with the lower field ECE: platt",
+    "raw": {
+      "method": "sigmoid of the highest window logit"
+    },
+    "platt": {
+      "a": 0.4534612833299784,
+      "b": -0.10969239512290907
+    },
+    "high_logit": 4.905879020690918,
+    "fit_on": [
+      "validation",
+      "injecagent_dev",
+      "d6_dev"
+    ],
+    "rule": "Platt scaling on development logits; High tier at the lowest development logit with precision >= 0.95 and FPR <= 1%",
+    "development_ece": {
+      "raw": 0.02352767447609342,
+      "platt": 0.008312982714617506
+    },
+    "field_ece": {
+      "raw": 0.3000644919697688,
+      "platt": 0.26743146886279645
+    }
+  },
+  "seed_spread": {
+    "note": "Reference for the risk tiers. Same configuration and threshold rule with other seeds.",
+    "runs": [
+      "distilroberta_ext_d5_s443",
+      "distilroberta_ext_d5_s444",
+      "distilroberta_ext_d5_s445"
+    ],
+    "threshold_logits": [
+      -4.645215034484863,
+      -0.11393631249666214,
+      -8.332035064697266
+    ],
+    "test_false_positive_rate": {
+      "test_same_source": {
+        "min": 0.02544529262086514,
+        "max": 0.11704834605597965,
+        "by_seed": [
+          0.058524173027989825,
+          0.11704834605597965,
+          0.02544529262086514
+        ]
+      },
+      "test_cross_source": {
+        "min": 0.024154589371980676,
+        "max": 0.13526570048309178,
+        "by_seed": [
+          0.024154589371980676,
+          0.13526570048309178,
+          0.0748792270531401
+        ]
+      },
+      "test_challenge": {
+        "min": 0.004694835680751174,
+        "max": 0.03755868544600939,
+        "by_seed": [
+          0.004694835680751174,
+          0.03286384976525822,
+          0.03755868544600939
+        ]
+      }
+    }
+  },
+  "weights_sha256": "9af5e2ef9083ceeb8f52b9a1fcdc3b90eaa31aa259b4c24b7c9406a816ff9570",
+  "source_run": "models/runs/distilroberta_ext_d5_s443",
+  "configuration": "DistilRoBERTa with InjecAgent training data and D5 augmentation, seed 443, epoch 1 of 3",
+  "selection": "post-hoc: chosen after the original test results were seen and before the field data was frozen; the declared development AP rule chose the D6 variant",
+  "base_checkpoint": "distilbert/distilroberta-base",
+  "base_weights_sha256": "2b11ca9cf3d2cbb44cc1a93ad96aedc2894231ae6e33e2d2268c3d7b1ff97663",
+  "pooling": "maximum window logit difference, trained with document-level BCE",
   "tested_environment": {
-    "python": "3.12.14",
+    "python": "3.12.15",
     "torch": "2.15.0",
     "transformers": "4.57.6",
     "tokenizers": "0.22.2",

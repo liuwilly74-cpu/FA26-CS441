@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 from src.detector import Detector
+from src.device import add_arguments
 from src.paths import ROOT, MODEL
 from src.evaluation import web_summary
 
@@ -13,8 +14,8 @@ MAX_CHARACTERS = 16000
 MAX_REQUEST_BYTES = 256000
 
 
-def create_server(port=7860, model_path=None):
-    detector = Detector.load(model_path)
+def create_server(port=7860, model_path=None, device=None, precision=None):
+    detector = Detector.load(model_path, device, precision)
     evaluation = web_summary() if model_path is None or Path(model_path).resolve() == MODEL.resolve() else {
         "model": "Custom model", "recall_target": .85, "fpr_target": .1, "datasets": []}
 
@@ -77,8 +78,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=7860)
     parser.add_argument("--model", type=Path)
+    add_arguments(parser)
     args = parser.parse_args()
-    with create_server(args.port, args.model) as server:
+    with create_server(args.port, args.model, args.device, args.precision) as server:
         print(f"Open http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()

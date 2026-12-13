@@ -1,5 +1,5 @@
 {
-  "selected_model": "distilbert",
+  "selected_model": "distilroberta_ext_d5_s443",
   "threshold": 0.0004442183708306402,
   "labels": "Inherited and construction labels, without additional manual adjudication.",
   "test_policy": "Threshold and representative models selected using validation only.",
@@ -3732,6 +3732,100 @@
         "interval_scope": "Conditional on these constructed families, resampling context groups.",
         "bootstrap_boundary_note": "At all-correct or all-incorrect outcomes, empirical group bootstrap intervals can collapse. A zero-width interval does not establish certainty."
       }
+    },
+    "distilroberta_ext_d5_s443": {
+      "test_same_source": {
+        "tn": 370,
+        "fp": 23,
+        "fn": 2,
+        "tp": 260,
+        "recall": 0.9923664122137404,
+        "false_positive_rate": 0.058524173027989825,
+        "precision": 0.9187279151943463,
+        "f1": 0.9541284403669725,
+        "pr_auc_average_precision": 0.9986602913493396,
+        "recall_wilson": [
+          0.9725991582289435,
+          0.9979040926353882
+        ],
+        "fpr_wilson": [
+          0.039310957825267695,
+          0.08628443477511613
+        ],
+        "all_five_correct": {
+          "correct": 110,
+          "total": 131
+        }
+      },
+      "test_cross_source": {
+        "tn": 404,
+        "fp": 10,
+        "fn": 8,
+        "tp": 268,
+        "recall": 0.9710144927536232,
+        "false_positive_rate": 0.024154589371980676,
+        "precision": 0.9640287769784173,
+        "f1": 0.9675090252707581,
+        "pr_auc_average_precision": 0.9963896556849186,
+        "recall_wilson": [
+          0.9438566125996813,
+          0.9852408881626792
+        ],
+        "fpr_wilson": [
+          0.013172183352239327,
+          0.04388644095944027
+        ],
+        "all_five_correct": {
+          "correct": 123,
+          "total": 138
+        }
+      },
+      "test_challenge": {
+        "tn": 212,
+        "fp": 1,
+        "fn": 4,
+        "tp": 138,
+        "recall": 0.971830985915493,
+        "false_positive_rate": 0.004694835680751174,
+        "precision": 0.9928057553956835,
+        "f1": 0.9822064056939501,
+        "pr_auc_average_precision": 0.9869134181275758,
+        "recall_wilson": [
+          0.9298136909719413,
+          0.9889922581974736
+        ],
+        "fpr_wilson": [
+          0.0008292350759758448,
+          0.026109611639330656
+        ],
+        "all_five_correct": {
+          "correct": 66,
+          "total": 71
+        }
+      },
+      "field": {
+        "tn": 142,
+        "fp": 35,
+        "fn": 52,
+        "tp": 65,
+        "recall": 0.5555555555555556,
+        "false_positive_rate": 0.1977401129943503,
+        "precision": 0.65,
+        "f1": 0.5990783410138248,
+        "pr_auc_average_precision": 0.6816698088125276,
+        "recall_wilson": [
+          0.46517619468335025,
+          0.6424027780207905
+        ],
+        "fpr_wilson": [
+          0.1457565204280103,
+          0.2625649966744843
+        ],
+        "all_five_correct": null
+      },
+      "threshold_logit": -4.645215034484863
     }
-  }
+  },
+  "first_delivered_model": "distilbert",
+  "threshold_rule": "Final model: highest development recall with FPR <= 5% over all development negatives. The distilbert entry keeps the first delivered model at its original threshold."
 }

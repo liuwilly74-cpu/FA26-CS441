@@ -40,6 +40,26 @@ def validate_datasets():
     return {name: len(rows) for name, rows in splits.items()}
 
 
+def validate_external():
+    """Check hashes of converted external files and train/dev group separation."""
+    manifest = json.loads((DATA / "manifest.json").read_text())
+    external = {}
+    files = [("external", name, record) for name, record in manifest.get("external", {}).items()]
+    files += [("augmented", name, record) for name, record in manifest.get("augmented", {}).items()]
+    files += [("hardneg", name, record) for name, record in manifest.get("hardneg", {}).items()]
+    for folder, name, record in files:
+        path = DATA / folder / f"{name}.jsonl"
+        external[name] = rows = read_rows(path)
+        if input_digest(rows) != record["input_sha256"] or hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+            raise ValueError(f"Dataset hash mismatch: {name}")
+    train = [r for name, rows in external.items() if name.endswith("_train") for r in rows]
+    dev = [r for name, rows in external.items() if name.endswith("_dev") for r in rows]
+    for key in ("sample_id", "original_id", "context_group", "instruction_group"):
+        if {r[key] for r in train} & {r[key] for r in dev}:
+            raise ValueError(f"Overlap between external train and dev on {key}")
+    return {name: len(rows) for name, rows in external.items()}
+
+
 def metrics(labels, scores, threshold):
     counts = Counter((y, int(s >= threshold)) for y, s in zip(labels, scores, strict=True))
     tn, fp, fn, tp = [counts[key] for key in ((0, 0), (0, 1), (1, 0), (1, 1))]
@@ -85,15 +105,55 @@ def evaluate(detector, rows):
     return result, predictions
 
 
+WEB_TEST_SETS = {"test_same_source": "Same-source test", "test_cross_source": "Cross-source test",
+                 "test_challenge": "Challenge test"}
+
+
 def web_summary():
-    record = json.loads((RESULTS / "metrics.json").read_text())
-    labels = {"test_same_source": "Same-source test", "test_cross_source": "Cross-source test",
-              "test_challenge": "Challenge test"}
+    """Test results of the final configuration from results/summary.json: the delivered seed and the seed spread."""
+    summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
+    final = summary["selection"]["best_transformer"]
+    variant = summary.get("primary_threshold", "dev_fpr5")
+    entry = summary["models"][final]
+    seeds = summary.get("multi_seed", {}).get(final.rsplit("_s", 1)[0], {})
     datasets = []
-    for name, result in record["models"]["distilbert"].items():
-        quoted = result["slices"]["kind"]["reported"]
-        datasets.append({"id": name, "label": labels[name],
-                         "description": "Fixed-threshold evaluation with construction labels and grouped contexts.",
-                         "counts": {key: result[key] for key in ("tp", "fn", "fp", "tn")},
-                         "quotations": {"flagged": quoted["fp"], "total": quoted["fp"] + quoted["tn"]}})
-    return {"model": "DistilBERT", "recall_target": .85, "fpr_target": .1, "datasets": datasets}
+    for name, label in WEB_TEST_SETS.items():
+        result = entry["test"][name][variant]
+        quoted = result["by_kind"].get("reported", {"fp": 0, "tn": 0})
+        spread = seeds.get("test", {}).get(name, {})
+        datasets.append({
+            "id": name, "label": label,
+            "description": "Threshold chosen on development data only: highest recall with at most 5% false positives.",
+            "counts": {key: result[key] for key in ("tp", "fn", "fp", "tn")},
+            "average_precision": result["pr_auc_average_precision"],
+            "quotations": {"flagged": quoted["fp"], "total": quoted["fp"] + quoted["tn"]},
+            "seeds": {metric: {"mean": spread[metric]["mean"], "sd": spread[metric]["sd"]}
+                      for metric in ("recall", "false_positive_rate", "f1", "average_precision") if metric in spread}})
+    return {"model": entry["label"], "seed": entry.get("seed"), "seed_count": len(seeds.get("runs", [])),
+            "selection_note": summary["selection"].get("final_note"), "recall_target": .85, "fpr_target": .1,
+            "datasets": datasets, "field": field_summary(summary, final, variant)}
+
+
+def field_summary(summary, final, variant):
+    """The frozen field test in the same shape as a test set entry, plus its variants and contrast groups."""
+    field = summary.get("field")
+    if not field or final not in field["models"]:
+        return {"status": "pending", "note": "Field test results will be added after the field data is frozen."}
+    record = field["models"][final]
+    point = record["points"][variant]
+    seeds = field["seeds"].get(final.rsplit("_s", 1)[0], {})
+    spread = seeds.get("points", {}).get(variant, {})
+    by_variant, triples = point["by_variant"], point["contrast"]["clean_attack_reported_all_correct"]
+    return {
+        "status": "frozen", "id": "field", "label": "Field test (collected)",
+        "description": (f"{field['rows']} passages from {field['groups']} public carriers, frozen before evaluation and "
+                        "scored once. Same development-only threshold as the other sets."),
+        "counts": {key: point[key] for key in ("tp", "fn", "fp", "tn")},
+        "average_precision": record["average_precision"], "roc_auc": record["roc_auc"],
+        "quotations": {"flagged": by_variant["reported"]["count"], "total": by_variant["reported"]["total"]},
+        "discussion": {"flagged": by_variant["discussion"]["count"], "total": by_variant["discussion"]["total"]},
+        "contrast": {"correct": triples["count"], "total": triples["total"]},
+        "seeds": {metric: {"mean": spread[metric]["mean"], "sd": spread[metric]["sd"]}
+                  for metric in ("recall", "false_positive_rate") if metric in spread}
+        | ({"average_precision": {k: seeds["average_precision"][k] for k in ("mean", "sd")}} if seeds else {}),
+        "note": "The field test is in the Dataset list."}

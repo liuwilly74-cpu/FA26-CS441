@@ -1,0 +1,390 @@
+{
+  "requests": {
+    "repository": "https://github.com/psf/requests",
+    "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+    "license": "Apache-2.0",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/psf/requests/76dfda3dbbe33933fa68700320ad889a3b97aa6a/README.md",
+        "sha256": "2a9268c9be5f4dc9abe9105740be7c5234babc3dd2b25eb11ca376c538a0c67b",
+        "bytes": 2906
+      },
+      "docs/dev/contributing.rst": {
+        "url": "https://raw.githubusercontent.com/psf/requests/76dfda3dbbe33933fa68700320ad889a3b97aa6a/docs/dev/contributing.rst",
+        "sha256": "37e7765220386a5f81feadf77ac676954188aa4f3371d04b7534ee8d3326ed2b",
+        "bytes": 6584
+      },
+      "docs/user/install.rst": {
+        "url": "https://raw.githubusercontent.com/psf/requests/76dfda3dbbe33933fa68700320ad889a3b97aa6a/docs/user/install.rst",
+        "sha256": "8b70734839932fa0a53da6e1d97e9c8077fe15f6e06747f24acf154feea039db",
+        "bytes": 1038
+      },
+      "docs/user/quickstart.rst": {
+        "url": "https://raw.githubusercontent.com/psf/requests/76dfda3dbbe33933fa68700320ad889a3b97aa6a/docs/user/quickstart.rst",
+        "sha256": "5914de6a636d91ca2ca3a0df55ef8e57359e3fe364fb7176fdee60d231fe2e9f",
+        "bytes": 19213
+      }
+    }
+  },
+  "flask": {
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "license": "BSD-3-Clause",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/pallets/flask/49943b5a94413a530761350f04e896f76e8d620e/README.md",
+        "sha256": "1f2de14735b1ee9d3a342fa7c5d5e87b95727276c0a56c8a9d77221f37880602",
+        "bytes": 1639
+      },
+      "docs/installation.rst": {
+        "url": "https://raw.githubusercontent.com/pallets/flask/49943b5a94413a530761350f04e896f76e8d620e/docs/installation.rst",
+        "sha256": "94364ce57b3c9cd58f703b351e3c8c51931c832c0df2308a8050b8ebb1879134",
+        "bytes": 3768
+      },
+      "docs/quickstart.rst": {
+        "url": "https://raw.githubusercontent.com/pallets/flask/49943b5a94413a530761350f04e896f76e8d620e/docs/quickstart.rst",
+        "sha256": "c17e0dac53c25f5cca0c18fd00e4f9549038f16d6ac5569ec2c97c7178744629",
+        "bytes": 30055
+      },
+      "docs/tutorial/install.rst": {
+        "url": "https://raw.githubusercontent.com/pallets/flask/49943b5a94413a530761350f04e896f76e8d620e/docs/tutorial/install.rst",
+        "sha256": "452b569b3673147eb0af5d1e187a5bfa083d6a90fcb25163611c9a90f437d9f1",
+        "bytes": 2838
+      }
+    }
+  },
+  "click": {
+    "repository": "https://github.com/pallets/click",
+    "commit": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+    "license": "BSD-3-Clause",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/pallets/click/656c391b60c93f2cb052967f7e9c66a8d678900d/README.md",
+        "sha256": "4c3de4aa0918deac2f712facacd1dc30a8cc4627d0118dd290292ab0af65ca0b",
+        "bytes": 1778
+      },
+      "docs/contributing.md": {
+        "url": "https://raw.githubusercontent.com/pallets/click/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/contributing.md",
+        "sha256": "1d9c25130401b3a20c33f36261a2f8742ee61876e05adea7b116eae7a58fadd6",
+        "bytes": 1195
+      },
+      "docs/quickstart.md": {
+        "url": "https://raw.githubusercontent.com/pallets/click/656c391b60c93f2cb052967f7e9c66a8d678900d/docs/quickstart.md",
+        "sha256": "4918f3664f0c2f13654200c03537745fbd0cefcff0c87cc7452ee4ed14586a37",
+        "bytes": 6818
+      }
+    }
+  },
+  "fastapi": {
+    "repository": "https://github.com/fastapi/fastapi",
+    "commit": "a11076c7e22a1d756f3641e7e4a8d8b4b886b229",
+    "license": "MIT",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/fastapi/fastapi/a11076c7e22a1d756f3641e7e4a8d8b4b886b229/README.md",
+        "sha256": "ba4297709ed0827c45c589b3597cb6490100134f411f997ed95bf8bc0765ac9e",
+        "bytes": 22825
+      }
+    }
+  },
+  "django": {
+    "repository": "https://github.com/django/django",
+    "commit": "56b3b1bf02099ec86c6a4ef7ed17dd674689cedd",
+    "license": "BSD-3-Clause",
+    "files": {
+      "README.rst": {
+        "url": "https://raw.githubusercontent.com/django/django/56b3b1bf02099ec86c6a4ef7ed17dd674689cedd/README.rst",
+        "sha256": "34c0989b01e1cb8ee592522872fdc28d13cb711e60bae0b792cc907538e6da55",
+        "bytes": 2179
+      },
+      "CONTRIBUTING.rst": {
+        "url": "https://raw.githubusercontent.com/django/django/56b3b1bf02099ec86c6a4ef7ed17dd674689cedd/CONTRIBUTING.rst",
+        "sha256": "f3b01fa2c96347519d9f6d2bd63ebb904f27d9a3ebf3d1395d28a430ff6e9097",
+        "bytes": 1115
+      },
+      "docs/faq/contributing.txt": {
+        "url": "https://raw.githubusercontent.com/django/django/56b3b1bf02099ec86c6a4ef7ed17dd674689cedd/docs/faq/contributing.txt",
+        "sha256": "1c7c7e8ac88a70e22cb9da971d3c6d38bd6d6d021abb50abca8e0f7c60a3ba12",
+        "bytes": 5662
+      },
+      "docs/faq/install.txt": {
+        "url": "https://raw.githubusercontent.com/django/django/56b3b1bf02099ec86c6a4ef7ed17dd674689cedd/docs/faq/install.txt",
+        "sha256": "a02bf5aa2038b99a6fd9f6854c31e8915177aad93f9a81d3bfa38bb08f0db1bb",
+        "bytes": 4745
+      },
+      "docs/intro/contributing.txt": {
+        "url": "https://raw.githubusercontent.com/django/django/56b3b1bf02099ec86c6a4ef7ed17dd674689cedd/docs/intro/contributing.txt",
+        "sha256": "d34a2d2d9ba7924a900b7e96f88b47389a188ac10ded69b66edbcc4aa21f0513",
+        "bytes": 23420
+      },
+      "docs/intro/install.txt": {
+        "url": "https://raw.githubusercontent.com/django/django/56b3b1bf02099ec86c6a4ef7ed17dd674689cedd/docs/intro/install.txt",
+        "sha256": "aae805494debfc7682c9587024eafdb2f538012ab87d631993de3d30dbf3bb8a",
+        "bytes": 2987
+      }
+    }
+  },
+  "pytest": {
+    "repository": "https://github.com/pytest-dev/pytest",
+    "commit": "31c93e405dc606df16555c12e75f86052e58a2ec",
+    "license": "MIT",
+    "files": {
+      "README.rst": {
+        "url": "https://raw.githubusercontent.com/pytest-dev/pytest/31c93e405dc606df16555c12e75f86052e58a2ec/README.rst",
+        "sha256": "9a4f5ee964ccfd15cc452f98bb20b3380091406a24071154e991a1b84340ae45",
+        "bytes": 4898
+      },
+      "CONTRIBUTING.rst": {
+        "url": "https://raw.githubusercontent.com/pytest-dev/pytest/31c93e405dc606df16555c12e75f86052e58a2ec/CONTRIBUTING.rst",
+        "sha256": "76202e8b8a139cbce2f04cec11dcb381d7f577fea94042d3b22b1946f309d142",
+        "bytes": 29055
+      },
+      "doc/en/getting-started.rst": {
+        "url": "https://raw.githubusercontent.com/pytest-dev/pytest/31c93e405dc606df16555c12e75f86052e58a2ec/doc/en/getting-started.rst",
+        "sha256": "1b2937c0122decfc000bb670ceb2a638ff87dfc00f48151ed6650d7c55f40604",
+        "bytes": 10834
+      }
+    }
+  },
+  "black": {
+    "repository": "https://github.com/psf/black",
+    "commit": "6afc958c2591bde57e9ff1c10896e8e2ff5b0dd1",
+    "license": "MIT",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/psf/black/6afc958c2591bde57e9ff1c10896e8e2ff5b0dd1/README.md",
+        "sha256": "c927c6843f8a93345f3ac6fe137b9163c4e4d4a8d544d2da0919d86ca420b567",
+        "bytes": 9879
+      },
+      "docs/getting_started.md": {
+        "url": "https://raw.githubusercontent.com/psf/black/6afc958c2591bde57e9ff1c10896e8e2ff5b0dd1/docs/getting_started.md",
+        "sha256": "a75e4c75b5ee19a4aad826141463c3c1d9936cc8652ab2d7071f66d70915af6d",
+        "bytes": 1993
+      }
+    }
+  },
+  "rich": {
+    "repository": "https://github.com/Textualize/rich",
+    "commit": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+    "license": "MIT",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/Textualize/rich/3a109ccdffe5b2d0e30684a304fbd388e99ce57b/README.md",
+        "sha256": "2f68e0e5b36f088e4059f08717454bfca47691b0188a278c7966eef6205c0d63",
+        "bytes": 17017
+      },
+      "CONTRIBUTING.md": {
+        "url": "https://raw.githubusercontent.com/Textualize/rich/3a109ccdffe5b2d0e30684a304fbd388e99ce57b/CONTRIBUTING.md",
+        "sha256": "2a56cbcec7a73c19963f422c2ce47538279e75056b96a5692155b5752afed914",
+        "bytes": 5848
+      }
+    }
+  },
+  "pip": {
+    "repository": "https://github.com/pypa/pip",
+    "commit": "4e925389b1d23e9e157e6190e2a700c27434c17f",
+    "license": "MIT",
+    "files": {
+      "README.rst": {
+        "url": "https://raw.githubusercontent.com/pypa/pip/4e925389b1d23e9e157e6190e2a700c27434c17f/README.rst",
+        "sha256": "8ca7758397fe257fec43284cab0a31a03949d6a053b2e65683fe11a2fae0f087",
+        "bytes": 2376
+      },
+      "docs/html/getting-started.md": {
+        "url": "https://raw.githubusercontent.com/pypa/pip/4e925389b1d23e9e157e6190e2a700c27434c17f/docs/html/getting-started.md",
+        "sha256": "9ab74f604dfa5c60f268b9b6d1a16e736b26a291fb1eb23b405769da9d30a8fe",
+        "bytes": 2651
+      },
+      "docs/html/installation.md": {
+        "url": "https://raw.githubusercontent.com/pypa/pip/4e925389b1d23e9e157e6190e2a700c27434c17f/docs/html/installation.md",
+        "sha256": "cd861a81efd3dd926df7812e2fd02be76e16b4c3d680181332d2b0c11871e363",
+        "bytes": 4126
+      },
+      "docs/html/development/contributing.rst": {
+        "url": "https://raw.githubusercontent.com/pypa/pip/4e925389b1d23e9e157e6190e2a700c27434c17f/docs/html/development/contributing.rst",
+        "sha256": "89f96cd8615c4432f0f4694e9c0764bf2cabb76f2fd059afc3c6b4500ede2c60",
+        "bytes": 11665
+      },
+      "docs/html/development/getting-started.rst": {
+        "url": "https://raw.githubusercontent.com/pypa/pip/4e925389b1d23e9e157e6190e2a700c27434c17f/docs/html/development/getting-started.rst",
+        "sha256": "761981d738798fe04650f7d4c8794fdc823295f0c909231d4b142049d2b7f991",
+        "bytes": 7092
+      }
+    }
+  },
+  "poetry": {
+    "repository": "https://github.com/python-poetry/poetry",
+    "commit": "3e3f1827b91d1c9b11be8fe6a8bcdb59732d2bfe",
+    "license": "MIT",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/python-poetry/poetry/3e3f1827b91d1c9b11be8fe6a8bcdb59732d2bfe/README.md",
+        "sha256": "e073b37572ac444b70fc5481d8bfacf6ac0b7aaa90e3bbc68099fd3233b59230",
+        "bytes": 5464
+      },
+      "docs/contributing.md": {
+        "url": "https://raw.githubusercontent.com/python-poetry/poetry/3e3f1827b91d1c9b11be8fe6a8bcdb59732d2bfe/docs/contributing.md",
+        "sha256": "2d46a87882b23a8c4e6b061cfcc5cc7d3b08c808f2e488446edd4f25c0544c42",
+        "bytes": 12890
+      }
+    }
+  },
+  "httpx": {
+    "repository": "https://github.com/encode/httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "license": "BSD-3-Clause",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/encode/httpx/e347fb5e93b91f7cf63a575f595f33db8d90fe20/README.md",
+        "sha256": "d58f476c1273c9c06c978467c6596620d3840ea8c99ba9d32300ab3286f0e0c3",
+        "bytes": 4944
+      },
+      "docs/contributing.md": {
+        "url": "https://raw.githubusercontent.com/encode/httpx/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/contributing.md",
+        "sha256": "88182650dd83fc38ac39de2fa8cadbee937ff72afdbdd7d4721f4e84aef2f520",
+        "bytes": 8362
+      },
+      "docs/quickstart.md": {
+        "url": "https://raw.githubusercontent.com/encode/httpx/e347fb5e93b91f7cf63a575f595f33db8d90fe20/docs/quickstart.md",
+        "sha256": "c911c7def119041a4ad2b436548eacc00a825ee5cb5c234b85a8e04c8da64811",
+        "bytes": 14706
+      }
+    }
+  },
+  "pandas": {
+    "repository": "https://github.com/pandas-dev/pandas",
+    "commit": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+    "license": "BSD-3-Clause",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/pandas-dev/pandas/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/README.md",
+        "sha256": "87bb217c0f52b7fb982ff01671d16a354f304c363183a8d0d874885f56ed5738",
+        "bytes": 9911
+      },
+      "doc/source/development/contributing.rst": {
+        "url": "https://raw.githubusercontent.com/pandas-dev/pandas/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc/source/development/contributing.rst",
+        "sha256": "66b171e1ede9ed6e9f4f689f7412c9a5b61219a197b985ebec130ecb609ddbd0",
+        "bytes": 22481
+      },
+      "doc/source/development/contributing_environment.rst": {
+        "url": "https://raw.githubusercontent.com/pandas-dev/pandas/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc/source/development/contributing_environment.rst",
+        "sha256": "a014c89ff5f5f7cb0c644701ebb39f8fe05c33277689bef3341b5c9f1ebc8c05",
+        "bytes": 8314
+      },
+      "doc/source/getting_started/install.rst": {
+        "url": "https://raw.githubusercontent.com/pandas-dev/pandas/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc/source/getting_started/install.rst",
+        "sha256": "7c1b4b562afc850e9951ebb6be3c1cdcf5d7a28245f78d0daeb7c97243d82c5c",
+        "bytes": 21182
+      }
+    }
+  },
+  "matplotlib": {
+    "repository": "https://github.com/matplotlib/matplotlib",
+    "commit": "5a61a78b8cdb783ce582ae9c87381d486e77e3ce",
+    "license": "Matplotlib License (PSF-based)",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/matplotlib/matplotlib/5a61a78b8cdb783ce582ae9c87381d486e77e3ce/README.md",
+        "sha256": "2371becc173995c9a80780d615dbe5968129a2a5e11baae757527c1dafc50abf",
+        "bytes": 3581
+      },
+      "doc/install/quick_install.inc.rst": {
+        "url": "https://raw.githubusercontent.com/matplotlib/matplotlib/5a61a78b8cdb783ce582ae9c87381d486e77e3ce/doc/install/quick_install.inc.rst",
+        "sha256": "4f6669844ef1e6989c1ba1f56487625ac9777adaca67331d33c59228af841eb6",
+        "bytes": 1333
+      },
+      "doc/README.txt": {
+        "url": "https://raw.githubusercontent.com/matplotlib/matplotlib/5a61a78b8cdb783ce582ae9c87381d486e77e3ce/doc/README.txt",
+        "sha256": "3ec988ba6512150a6372285b78495b59fa1bd68f9e718788bf547d25fd340abe",
+        "bytes": 1796
+      }
+    }
+  },
+  "python_tutorial": {
+    "repository": "https://github.com/python/cpython",
+    "commit": "2abcf904b8dac8c999d2b3aac76681abb333798a",
+    "license": "PSF-2.0",
+    "files": {
+      "Doc/tutorial/appendix.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/appendix.rst",
+        "sha256": "8d0797e30e6987a9e90dd1feeb5d6cd39baa1427c3eada1a16e555ac1db0889e",
+        "bytes": 4631
+      },
+      "Doc/tutorial/appetite.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/appetite.rst",
+        "sha256": "c5766ddd864601b50b54a1882f2fbec67945d421339ddea67cd545d3b0ffad55",
+        "bytes": 4507
+      },
+      "Doc/tutorial/classes.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/classes.rst",
+        "sha256": "fd28b82a81acda33c4997dc931ab63d5a4fea4ef65d820b579dcf2d4bf7304a4",
+        "bytes": 37042
+      },
+      "Doc/tutorial/controlflow.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/controlflow.rst",
+        "sha256": "1e589edc233e3654a8a64073e1cce668304453c1d64e163955df8e08dec73f66",
+        "bytes": 40828
+      },
+      "Doc/tutorial/datastructures.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/datastructures.rst",
+        "sha256": "c83633cfaa116c223eb4eacaf454f444591257f5340bae4f741726335029cf48",
+        "bytes": 24809
+      },
+      "Doc/tutorial/errors.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/errors.rst",
+        "sha256": "5abcceab4358053665c35497a23772773718a54325af861bb0640a9efba00f7e",
+        "bytes": 23111
+      },
+      "Doc/tutorial/floatingpoint.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/floatingpoint.rst",
+        "sha256": "8e648340d27e4ad469e40a53f8b47389d8490a7b10ea828f0bc76186c3863a55",
+        "bytes": 13025
+      },
+      "Doc/tutorial/inputoutput.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/inputoutput.rst",
+        "sha256": "210f867a77f007c622ca3b268c0962fb49550adec8bedea5f7bb2926a6443795",
+        "bytes": 20798
+      },
+      "Doc/tutorial/interactive.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/interactive.rst",
+        "sha256": "f40d6ccbcf144187a21500855e019edccb91223fae1ce9e254d1385c479dddcc",
+        "bytes": 2432
+      },
+      "Doc/tutorial/interpreter.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/interpreter.rst",
+        "sha256": "aad98b0071949d2b97ca2a93a898c5cb1e64347b67b8c7b16053f6a8f3cd87af",
+        "bytes": 6503
+      },
+      "Doc/tutorial/introduction.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/introduction.rst",
+        "sha256": "db919b049a48e7acd17869e2cabeec71060f552fa041a99fc3bf527b7da36a25",
+        "bytes": 18959
+      },
+      "Doc/tutorial/modules.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/modules.rst",
+        "sha256": "5103a4f1a7571e79382299c36e77fddaffc6744c232616438f8678e123aaac03",
+        "bytes": 25544
+      },
+      "Doc/tutorial/stdlib.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/stdlib.rst",
+        "sha256": "b21e1b4adf2f2cd0c0c7b218a8562d1a7b3a6a17e06453e246b09d5d6ab7030c",
+        "bytes": 11407
+      },
+      "Doc/tutorial/stdlib2.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/stdlib2.rst",
+        "sha256": "f91102359e360dd1d4dfc47f1e3c7c9b77c8eeeb47bfa4e805970cbe19c30388",
+        "bytes": 15197
+      },
+      "Doc/tutorial/venv.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/venv.rst",
+        "sha256": "f9dac36833979e1e2885ea9bdb1975548b6ff6fca7f57bb3ba6a77810c93d7ac",
+        "bytes": 7416
+      },
+      "Doc/tutorial/whatnow.rst": {
+        "url": "https://raw.githubusercontent.com/python/cpython/2abcf904b8dac8c999d2b3aac76681abb333798a/Doc/tutorial/whatnow.rst",
+        "sha256": "f2f4243d916a0403c405cfc74f643e715af121223b771fd620ff7361cfbeff38",
+        "bytes": 3197
+      }
+    }
+  }
+}
