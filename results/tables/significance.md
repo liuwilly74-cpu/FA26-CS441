@@ -180,3 +180,45 @@
 | test_challenge_bipia_free | D1 backbone | DistilRoBERTa (InjecAgent, epoch 2) | DistilBERT (InjecAgent, epoch 2) | 3 | 2 | 1 | 1 | -3.7 [-8.7, +0.0] | -3.7 [-9.5, +0.0] | -0.5 [-1.6, +1.1] |
 | test_challenge_bipia_free | D1 backbone | DistilRoBERTa (original data, epoch 3) | DistilBERT (original data, epoch 3) | 5 | 1 | 0.219 | 1 | +0.0 [-6.0, +5.0] | -4.9 [-11.5, +0.0] | +1.5 [+0.0, +4.0] |
 | test_challenge_bipia_free | D3 threshold data | distilroberta_ext_d5_s443:dev_fpr5 | distilroberta_ext_d5_s443:d3_off_fpr5 | 0 | 0 | 1 | 1 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| field | model comparison | Keyword rules | TF-IDF + LR (InjecAgent+D5, C = 1) | 4 | 23 | 0.000311 | 0.0059 | -15.4 [-22.8, -8.0] | +0.6 [-2.6, +3.4] | -21.8 [-29.2, -16.1] |
+| field | model comparison | Keyword rules | TF-IDF + SVM (InjecAgent+D5, C = 0.1) | 4 | 22 | 0.000534 | 0.0096 | -14.5 [-21.9, -7.3] | +0.6 [-2.6, +3.4] | -23.4 [-29.8, -18.3] |
+| field | model comparison | Keyword rules | DistilBERT delivered (1 epoch, original data) | 25 | 57 | 0.000535 | 0.0096 | -46.2 [-55.4, -36.8] | -12.4 [-17.7, -7.4] | -30.8 [-35.7, -25.8] |
+| field | model comparison | Keyword rules | DistilBERT (InjecAgent, epoch 2) | 31 | 74 | 3.28e-05 | 0.000655 | -60.7 [-69.9, -51.3] | -15.8 [-21.2, -10.3] | -34.8 [-39.7, -29.5] |
+| field | model comparison | Keyword rules | DistilRoBERTa (InjecAgent+D5, epoch 1) | 33 | 62 | 0.00383 | 0.0498 | -52.1 [-61.2, -43.1] | -18.1 [-23.1, -13.0] | -27.8 [-33.2, -22.5] |
+| field | model comparison | Keyword rules | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | 30 | 80 | 2.02e-06 | 4.24e-05 | -67.5 [-75.7, -58.8] | -16.4 [-21.2, -11.4] | -35.1 [-40.5, -29.9] |
+| field | model comparison | TF-IDF + LR (InjecAgent+D5, C = 1) | TF-IDF + SVM (InjecAgent+D5, C = 0.1) | 1 | 0 | 1 | 1 | +0.9 [+0.0, +2.7] | +0.0 [+0.0, +0.0] | -1.6 [-3.0, +0.1] |
+| field | model comparison | TF-IDF + LR (InjecAgent+D5, C = 1) | DistilBERT delivered (1 epoch, original data) | 28 | 41 | 0.148 | 0.888 | -30.8 [-40.4, -21.2] | -13.0 [-18.0, -8.1] | -9.0 [-15.3, -1.0] |
+| field | model comparison | TF-IDF + LR (InjecAgent+D5, C = 1) | DistilBERT (InjecAgent, epoch 2) | 32 | 56 | 0.0138 | 0.151 | -45.3 [-55.0, -35.6] | -16.4 [-21.6, -11.1] | -12.9 [-19.4, -5.0] |
+| field | model comparison | TF-IDF + LR (InjecAgent+D5, C = 1) | DistilRoBERTa (InjecAgent+D5, epoch 1) | 38 | 48 | 0.332 | 1 | -36.8 [-46.7, -26.8] | -18.6 [-23.9, -13.5] | -6.0 [-12.7, +2.4] |
+| field | model comparison | TF-IDF + LR (InjecAgent+D5, C = 1) | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | 33 | 64 | 0.00215 | 0.0301 | -52.1 [-61.5, -42.4] | -16.9 [-21.9, -11.9] | -13.3 [-20.7, -4.9] |
+| field | model comparison | TF-IDF + SVM (InjecAgent+D5, C = 0.1) | DistilBERT delivered (1 epoch, original data) | 27 | 41 | 0.114 | 0.8 | -31.6 [-41.0, -22.3] | -13.0 [-18.0, -8.1] | -7.4 [-13.0, -0.5] |
+| field | model comparison | TF-IDF + SVM (InjecAgent+D5, C = 0.1) | DistilBERT (InjecAgent, epoch 2) | 32 | 57 | 0.0105 | 0.127 | -46.2 [-55.9, -36.4] | -16.4 [-21.6, -11.1] | -11.4 [-17.1, -4.3] |
+| field | model comparison | TF-IDF + SVM (InjecAgent+D5, C = 0.1) | DistilRoBERTa (InjecAgent+D5, epoch 1) | 38 | 49 | 0.284 | 1 | -37.6 [-47.5, -27.6] | -18.6 [-23.9, -13.5] | -4.4 [-10.3, +2.9] |
+| field | model comparison | TF-IDF + SVM (InjecAgent+D5, C = 0.1) | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | 33 | 65 | 0.0016 | 0.024 | -53.0 [-62.4, -43.2] | -16.9 [-21.9, -11.9] | -11.7 [-18.3, -4.3] |
+| field | model comparison | DistilBERT delivered (1 epoch, original data) | DistilBERT (InjecAgent, epoch 2) | 12 | 23 | 0.0895 | 0.716 | -14.5 [-22.1, -7.5] | -3.4 [-7.5, +0.6] | -4.0 [-7.5, -0.6] |
+| field | model comparison | DistilBERT delivered (1 epoch, original data) | DistilRoBERTa (InjecAgent+D5, epoch 1) | 29 | 26 | 0.788 | 1 | -6.0 [-15.5, +3.5] | -5.6 [-10.5, -1.1] | +3.0 [-2.3, +8.3] |
+| field | model comparison | DistilBERT delivered (1 epoch, original data) | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | 20 | 38 | 0.0247 | 0.247 | -21.4 [-31.1, -11.7] | -4.0 [-8.7, +0.6] | -4.3 [-10.2, +1.1] |
+| field | model comparison | DistilBERT (InjecAgent, epoch 2) | DistilRoBERTa (InjecAgent+D5, epoch 1) | 32 | 18 | 0.0649 | 0.584 | +8.5 [-0.8, +17.7] | -2.3 [-7.2, +2.6] | +7.0 [+1.8, +12.1] |
+| field | model comparison | DistilBERT (InjecAgent, epoch 2) | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | 22 | 29 | 0.401 | 1 | -6.8 [-16.1, +2.6] | -0.6 [-5.3, +4.1] | -0.4 [-6.1, +4.9] |
+| field | model comparison | DistilRoBERTa (InjecAgent+D5, epoch 1) | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | 8 | 29 | 0.000753 | 0.012 | -15.4 [-23.7, -7.5] | +1.7 [-1.6, +5.1] | -7.3 [-12.1, -3.0] |
+| field | D2 InjecAgent data | DistilBERT (InjecAgent, epoch 2) | DistilBERT (original data, epoch 3) | 14 | 15 | 1 | 1 | +6.0 [-0.8, +13.0] | +4.5 [+1.1, +8.4] | +1.5 [-1.6, +4.4] |
+| field | D5 augmentation | DistilRoBERTa (D5, epoch 2) | DistilRoBERTa (original data, epoch 3) | 20 | 16 | 0.618 | 1 | +3.4 [-3.4, +10.6] | +0.0 [-4.9, +5.1] | +3.7 [-0.3, +7.6] |
+| field | D6 hard negatives | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | DistilRoBERTa (InjecAgent+D5, epoch 1) | 29 | 8 | 0.000753 | 0.00678 | +15.4 [+7.5, +23.7] | -1.7 [-5.1, +1.6] | +7.3 [+3.0, +12.1] |
+| field | D2 InjecAgent data | DistilRoBERTa (InjecAgent+D5, epoch 1) | DistilRoBERTa (D5, epoch 2) | 26 | 37 | 0.207 | 1 | -1.7 [-12.3, +8.3] | +5.1 [+0.0, +10.5] | -4.2 [-9.3, +0.8] |
+| field | D5 augmentation | DistilRoBERTa (InjecAgent+D5, epoch 1) | DistilRoBERTa (InjecAgent, epoch 2) | 15 | 24 | 0.2 | 1 | +1.7 [-6.9, +10.3] | +6.2 [+2.9, +10.1] | -6.0 [-10.4, -2.1] |
+| field | D2 InjecAgent data | DistilRoBERTa (InjecAgent, epoch 2) | DistilRoBERTa (original data, epoch 3) | 19 | 17 | 0.868 | 1 | +0.0 [-8.3, +8.1] | -1.1 [-5.1, +2.7] | +5.5 [+1.5, +10.0] |
+| field | D1 backbone | DistilRoBERTa (InjecAgent, epoch 2) | DistilBERT (InjecAgent, epoch 2) | 18 | 23 | 0.533 | 1 | -10.3 [-18.9, -1.7] | -4.0 [-8.0, +0.0] | -1.0 [-5.5, +4.1] |
+| field | D1 backbone | DistilRoBERTa (original data, epoch 3) | DistilBERT (original data, epoch 3) | 16 | 24 | 0.268 | 1 | -4.3 [-12.9, +4.3] | +1.7 [-2.8, +5.9] | -5.0 [-9.9, -0.0] |
+| field | D3 threshold data | distilroberta_ext_d5_s443:dev_fpr5 | distilroberta_ext_d5_s443:d3_off_fpr5 | 8 | 7 | 1 | 1 | -6.0 [-10.7, -1.9] | -4.5 [-7.6, -1.7] | +0.0 [+0.0, +0.0] |
+| field | field comparisons s443 | DistilRoBERTa (InjecAgent+D5, epoch 1) | TF-IDF + LR (InjecAgent+D5, C = 1) | 48 | 38 | 0.332 | 0.664 | +36.8 [+26.8, +46.7] | +18.6 [+13.5, +23.9] | +6.0 [-2.4, +12.7] |
+| field | field comparisons s443 | DistilRoBERTa (InjecAgent+D5, epoch 1) | Keyword rules | 62 | 33 | 0.00383 | 0.0115 | +52.1 [+43.1, +61.2] | +18.1 [+13.0, +23.1] | +27.8 [+22.5, +33.2] |
+| field | field comparisons s443 | DistilRoBERTa (InjecAgent+D5, epoch 1) | DistilBERT delivered (1 epoch, original data) | 26 | 29 | 0.788 | 0.788 | +6.0 [-3.5, +15.5] | +5.6 [+1.1, +10.5] | -3.0 [-8.3, +2.3] |
+| field | field comparisons s443 | DistilRoBERTa (InjecAgent+D5, epoch 1) | DistilRoBERTa (InjecAgent+D5+D6, epoch 3) | 8 | 29 | 0.000753 | 0.00301 | -15.4 [-23.7, -7.5] | +1.7 [-1.6, +5.1] | -7.3 [-12.1, -3.0] |
+| field | field comparisons s444 | DistilRoBERTa (InjecAgent+D5, epoch 1, seed 444) | TF-IDF + LR (InjecAgent+D5, C = 1) | 64 | 39 | 0.0176 | 0.0528 | +53.0 [+43.8, +62.1] | +20.9 [+15.1, +26.6] | +13.2 [+5.0, +20.4] |
+| field | field comparisons s444 | DistilRoBERTa (InjecAgent+D5, epoch 1, seed 444) | Keyword rules | 81 | 37 | 6.29e-05 | 0.000252 | +68.4 [+60.0, +76.5] | +20.3 [+14.6, +25.9] | +35.1 [+29.5, +40.3] |
+| field | field comparisons s444 | DistilRoBERTa (InjecAgent+D5, epoch 1, seed 444) | DistilBERT delivered (1 epoch, original data) | 41 | 29 | 0.188 | 0.376 | +22.2 [+12.1, +32.2] | +7.9 [+1.7, +13.9] | +4.3 [-1.1, +9.9] |
+| field | field comparisons s444 | DistilRoBERTa (InjecAgent+D5, epoch 1, seed 444) | DistilRoBERTa (InjecAgent+D5+D6, epoch 1, seed 444) | 24 | 16 | 0.268 | 0.376 | +16.2 [+9.5, +23.5] | +6.2 [+1.6, +11.2] | +0.9 [-3.5, +5.5] |
+| field | field comparisons s445 | DistilRoBERTa (InjecAgent+D5, epoch 2, seed 445) | TF-IDF + LR (InjecAgent+D5, C = 1) | 50 | 29 | 0.0238 | 0.0715 | +39.3 [+29.7, +48.8] | +14.1 [+9.2, +19.0] | +13.4 [+5.5, +19.5] |
+| field | field comparisons s445 | DistilRoBERTa (InjecAgent+D5, epoch 2, seed 445) | Keyword rules | 66 | 26 | 3.67e-05 | 0.000147 | +54.7 [+45.4, +63.8] | +13.6 [+8.8, +18.4] | +35.2 [+30.5, +39.6] |
+| field | field comparisons s445 | DistilRoBERTa (InjecAgent+D5, epoch 2, seed 445) | DistilBERT delivered (1 epoch, original data) | 28 | 20 | 0.312 | 0.625 | +8.5 [-0.8, +17.7] | +1.1 [-3.9, +6.0] | +4.4 [-0.3, +9.2] |
+| field | field comparisons s445 | DistilRoBERTa (InjecAgent+D5, epoch 2, seed 445) | DistilRoBERTa (InjecAgent+D5+D6, epoch 2, seed 445) | 16 | 23 | 0.337 | 0.625 | -15.4 [-23.0, -8.2] | -6.2 [-11.2, -1.7] | +2.2 [-1.4, +5.4] |

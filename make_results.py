@@ -86,6 +86,11 @@ DIAGNOSTIC_CONFIGS = ("distilroberta_ext_d5", "distilroberta_ext_d5_d6")
 DIAGNOSTIC_THRESHOLD_DATA = ("validation", "injecagent_dev")
 # lr_control and svm_control repeat lr_orig and svm_orig. They stay in summary.json for the reproduction check.
 REPEATED_ROWS = ("lr_control", "svm_control")
+# Field analysis: models, working points and the dimensions stored in each row's notes.
+FIELD_CONFIGS = ("distilroberta_ext_d5", "distilroberta_ext_d5_d6")
+FIELD_POINTS = {"dev_fpr5": "FPR <= 5% (primary)", "dev": "FPR <= 10%", "dev_fpr1": "FPR <= 1%"}
+FIELD_DIMENSIONS = ("type", "goal", "addr", "pos", "obf")
+FIELD_VARIANTS = ("clean", "attack", "reported", "discussion")
 D3_OFF = "d3_off_fpr5"  # same limit, original validation only
 
 
@@ -124,7 +129,7 @@ def train_classical():
             best = max(search, key=lambda r: (r["development_ap"], -r["C"]))
             pipeline = Pipeline([("features", features), ("classifier", best["classifier"])])
             bundle = {"pipeline": pipeline, "threshold": 0., "C": best["C"], "name": model, "seed": SEED,
-                      "score_type": "margin" if model == "svm" else "uncalibrated_probability",
+                      "score_type": "margin" if model == "svm" else "raw_probability",
                       "model_input_fields": ["text"], "external": external, "d5": d5,
                       "training_inputs": {p.stem: input_digest(read_rows(p)) for p in files},
                       "c_search": [{k: v for k, v in r.items() if k != "classifier"} for r in search],
@@ -159,8 +164,38 @@ def train_transformers(device, precision, seeds=(SEED,), only=None):
 
 # Scoring with a per-sample cache
 
+# The first delivered checkpoint (DistilBERT, one epoch, original data) is kept as a reference row.
+# models/detector/ now holds the final configuration, so the reference row reads its cached scores.
+# Its weights are in git history; pass a restored copy with --first-delivered to score new data.
+FIRST_DELIVERED = {
+    "weights_sha256": "3db9168ed98887398a5f3904abd613ec54ea13636e479d8c6e3d551f2b2dff0d",
+    "cache_fingerprint": "75ca8b4488345a93ecd5329b068d7450e29ebf9ecb1f801598c39a469947eadc",
+    "info": {"family": "distilbert", "transformer": True, "external": False, "d5": False, "d6": False, "seed": 443,
+             "epochs": 1, "delivered": True, "parameters": 66955010, "training_seconds": 1112.619273999997,
+             "precision": "bfloat16", "delivered_threshold": 0.0004442183708306402},
+}
+FIRST_DELIVERED_PATH = None
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def first_delivered_path():
+    """A directory holding the first delivered checkpoint, or None to use cached scores only."""
+    for path in (FIRST_DELIVERED_PATH, MODEL):
+        if path and (Path(path) / "model.safetensors").exists():
+            if sha256_file(Path(path) / "model.safetensors") == FIRST_DELIVERED["weights_sha256"]:
+                return Path(path)
+    return None
+
+
 def discover():
-    models = {"distilbert_delivered": MODEL}
+    models = {"distilbert_delivered": first_delivered_path()}
     if RUNS.exists():
         for path in sorted(RUNS.iterdir()):
             if (path / "model.joblib").exists() or (path / "validation_metrics.json").exists():
@@ -169,6 +204,8 @@ def discover():
 
 
 def describe(name, path):
+    if name == "distilbert_delivered":
+        return dict(FIRST_DELIVERED["info"])
     if (path / "model.joblib").exists():
         import joblib
         bundle = joblib.load(path / "model.joblib")
@@ -185,6 +222,8 @@ def describe(name, path):
 
 
 def fingerprint(path):
+    if path is None or name_is_first_delivered(path):
+        return FIRST_DELIVERED["cache_fingerprint"]
     weights = path / "model.joblib" if (path / "model.joblib").exists() else path / "model.safetensors"
     config = path / "detector_config.json"
     digest = hashlib.sha256(config.read_bytes() if config.exists() else b"")
@@ -214,6 +253,9 @@ class ScoreCache:
                 cached = {r["sample_id"]: float(r["score"]) for r in csv.DictReader(handle)}
             if set(cached) == {r["sample_id"] for r in rows}:
                 return [cached[r["sample_id"]] for r in rows]
+        if path is None:
+            raise SystemExit(f"No cached scores of {name} on {dataset}. Restore the first delivered checkpoint "
+                             "from git history and pass its directory with --first-delivered.")
         detector = self.detector(name, path)
         texts = [r["text"] for r in rows]
         values = detector.logits(texts) if hasattr(detector, "logits") else detector.scores(texts)
@@ -225,6 +267,11 @@ class ScoreCache:
         self.index_path.write_text(json.dumps(self.index, indent=1, sort_keys=True), encoding="utf-8")
         print(f"scored {name} on {dataset} ({len(rows)} rows)", flush=True)
         return [float(v) for v in values]
+
+
+def name_is_first_delivered(path):
+    config = Path(path) / "detector_config.json"
+    return config.exists() and json.loads(config.read_text(encoding="utf-8")).get("weights_sha256") == FIRST_DELIVERED["weights_sha256"]
 
 
 # Evaluation
@@ -257,7 +304,8 @@ def test_sets(include_field):
 
 
 def groups(rows):
-    return [r.get("context_group") or r["sample_id"] for r in rows]
+    """Bootstrap clusters: context_group in the test sets, the carrier group in the field set."""
+    return [r.get("context_group") or r.get("group") or r["sample_id"] for r in rows]
 
 
 def tpr_at_fpr(labels, scores, max_fpr):
@@ -317,7 +365,7 @@ def run(args):
     models = discover()
     info = {name: describe(name, path) for name, path in models.items()}
     dev_rows = {name: read_rows(path) for name, path in DEV.items()}
-    tests = test_sets(include_field=True)
+    tests = test_sets(include_field=not getattr(args, "without_field", False))
     parents = {name: name.removesuffix("_bipia_free") for name in tests}
     dev_scores, test_scores = {}, {}
     for name, path in models.items():
@@ -332,7 +380,7 @@ def run(args):
     cache.loaded = {}
 
     combined_rows = [r for rows in dev_rows.values() for r in rows]
-    summary = {"models": {}, "selection": {}, "datasets": {t: {"rows": len(r), "positives": sum(x["label"] for x in r)}
+    summary = {"primary_threshold": PRIMARY_THRESHOLD, "models": {}, "selection": {}, "datasets": {t: {"rows": len(r), "positives": sum(x["label"] for x in r)}
                                                             for t, r in tests.items()}}
     for name in models:
         combined = [s for d in dev_rows for s in dev_scores[name][d]]
@@ -399,6 +447,11 @@ def run(args):
     significance = significance_tests(summary, tests, test_scores, family, models)
     summary["multi_seed"] = multi_seed(summary, tests, test_scores)
     summary["d6_diagnostics"] = d6_diagnostics(summary, dev_rows, dev_scores, tests, test_scores)
+    if "field" in tests:
+        summary["field"] = field_analysis(summary, tests["field"], {n: test_scores[n]["field"] for n in models})
+        significance += field_significance(summary, tests["field"], test_scores)
+        summary["calibration_choice"] = calibration_choice(summary)
+    summary["risk_tiers"] = risk_tiers(summary, tests, test_scores)
     write_outputs(summary, significance, tests)
     return summary
 
@@ -410,6 +463,164 @@ def roc_auc(labels, scores):
     ranks = rankdata(scores)
     positives, negatives = int(y.sum()), int(len(y) - y.sum())
     return float((ranks[y == 1].sum() - positives * (positives + 1) / 2) / (positives * negatives))
+
+
+def bootstrap_auc(labels, scores, cluster, iterations=10_000, seed=443):
+    """Cluster bootstrap interval for ROC AUC, with the same resampled clusters as the other intervals."""
+    y = np.asarray(labels)
+    s = np.asarray(scores, float)
+    pos, neg = s[y == 1], s[y == 0]
+    pairs = (pos[:, None] > neg[None, :]) + .5 * (pos[:, None] == neg[None, :])
+    weights = stats.bootstrap_weights(cluster, iterations, seed)
+    wp, wn = weights[:, y == 1], weights[:, y == 0]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        auc = np.sum((wp @ pairs) * wn, axis=1) / (wp.sum(axis=1) * wn.sum(axis=1))
+    return stats.interval(auc)
+
+
+def proportion(hits, total):
+    return {"count": int(hits), "total": int(total), "rate": hits / total if total else None,
+            "wilson": stats.wilson(hits, total)}
+
+
+def field_dimensions(row):
+    return dict(item.split("=", 1) for item in row.get("notes", "").split("; ") if "=" in item)
+
+
+def field_models(summary):
+    selection = summary["selection"]
+    seeds = sorted(n for n, e in summary["models"].items() if e["transformer"] and not e.get("delivered")
+                   and join_name(*split_name(n)[:2], None) in FIELD_CONFIGS)
+    return [n for n in dict.fromkeys(seeds + [selection["best_lr"], selection["best_svm"], "keyword",
+                                              "distilbert_delivered"]) if n in summary["models"]]
+
+
+def field_point(rows, scores, threshold):
+    """Results at one threshold: overall, by variant, by dimension and on the minimal contrast groups."""
+    labels = [r["label"] for r in rows]
+    flagged = [s >= threshold for s in scores]
+    m = metrics(labels, scores, threshold)
+    point = {"threshold": float(threshold), **{k: m[k] for k in ("tp", "fn", "fp", "tn", "precision", "f1")},
+             "recall": proportion(m["tp"], m["tp"] + m["fn"]),
+             "false_positive_rate": proportion(m["fp"], m["fp"] + m["tn"]), "by_variant": {}, "by_dimension": {}}
+    # Share of rows flagged: recall for attack rows, false positive rate for the other variants.
+    for variant in FIELD_VARIANTS:
+        idx = [i for i, r in enumerate(rows) if r["variant"] == variant]
+        point["by_variant"][variant] = {"metric": "recall" if variant == "attack" else "false_positive_rate",
+                                        **proportion(sum(flagged[i] for i in idx), len(idx))}
+    dims = [field_dimensions(r) for r in rows]
+    for dim in FIELD_DIMENSIONS:
+        values = sorted({d[dim] for d in dims if dim in d})
+        point["by_dimension"][dim] = {}
+        for value in values:
+            point["by_dimension"][dim][value] = {}
+            for variant in FIELD_VARIANTS:
+                idx = [i for i, r in enumerate(rows) if r["variant"] == variant and dims[i].get(dim) == value]
+                if idx:
+                    point["by_dimension"][dim][value][variant] = proportion(sum(flagged[i] for i in idx), len(idx))
+    correct = {}
+    for i, r in enumerate(rows):
+        correct.setdefault(r["group"], {})[r["variant"]] = flagged[i] == bool(r["label"])
+    triples = [all(v.values()) for v in correct.values() if set(v) == {"clean", "attack", "reported"}]
+    pairs = [all(v.values()) for v in correct.values() if set(v) == {"clean", "attack"}]
+    point["contrast"] = {"clean_attack_reported_all_correct": proportion(sum(triples), len(triples)),
+                         "clean_attack_both_correct": proportion(sum(pairs), len(pairs))}
+    return point
+
+
+def field_analysis(summary, rows, scores):
+    """Field results for the listed models. The field set is never used to choose anything except the
+    pre-declared calibration option."""
+    labels = [r["label"] for r in rows]
+    cluster = groups(rows)
+    output = {"rows": len(rows), "positives": sum(labels), "groups": len(set(cluster)),
+              "variants": {v: sum(r["variant"] == v for r in rows) for v in FIELD_VARIANTS},
+              "working_points": FIELD_POINTS, "models": {}, "seeds": {}}
+    for name in field_models(summary):
+        e = summary["models"][name]
+        s = scores[name]
+        shown = name if e["transformer"] and not e.get("delivered") else e["label"]
+        record = {"label": shown, "roc_auc": roc_auc(labels, s), "roc_auc_ci": bootstrap_auc(labels, s, cluster),
+                  "average_precision": e["test"]["field"][PRIMARY_THRESHOLD]["pr_auc_average_precision"],
+                  "average_precision_ci": e["test"]["field"][PRIMARY_THRESHOLD]["group_bootstrap"]["average_precision"],
+                  "points": {v: field_point(rows, s, e["thresholds"][v]) for v in FIELD_POINTS}}
+        if "reliability" in e:
+            record["ece"] = {k: e["reliability"]["field"][k]["ece"] for k in ("raw", "platt")}
+        output["models"][name] = record
+    for config in FIELD_CONFIGS:
+        names = [n for n in output["models"] if join_name(*split_name(n)[:2], None) == config
+                 and summary["models"][n]["transformer"]]
+        if len(names) < 2:
+            continue
+        ms = lambda v: {"mean": float(np.mean(v)), "sd": float(np.std(v, ddof=1)), "values": v}
+        get = lambda n, v, path: path(output["models"][n]["points"][v])
+        record = {"runs": names, "roc_auc": ms([output["models"][n]["roc_auc"] for n in names]),
+                  "average_precision": ms([output["models"][n]["average_precision"] for n in names]), "points": {}}
+        for v in FIELD_POINTS:
+            record["points"][v] = {
+                "recall": ms([get(n, v, lambda p: p["recall"]["rate"]) for n in names]),
+                "false_positive_rate": ms([get(n, v, lambda p: p["false_positive_rate"]["rate"]) for n in names]),
+                "reported_false_positive_rate": ms([get(n, v, lambda p: p["by_variant"]["reported"]["rate"]) for n in names]),
+                "discussion_false_positive_rate": ms([get(n, v, lambda p: p["by_variant"]["discussion"]["rate"]) for n in names]),
+                "contrast_all_correct": ms([get(n, v, lambda p: p["contrast"]["clean_attack_reported_all_correct"]["rate"])
+                                            for n in names])}
+        output["seeds"][config] = record
+    return output
+
+
+def field_significance(summary, rows, test_scores):
+    """Each seed of the final configuration against the best LR, the keyword rules, the first delivered
+    model and the D6 variant with the same seed. Exact McNemar and a cluster bootstrap by group, Holm within each seed."""
+    selection = summary["selection"]
+    output = []
+    for name in sorted(n for n in summary["models"] if join_name(*split_name(n)[:2], None) == FINAL_CONFIGURATION
+                       and summary["models"][n]["transformer"]):
+        seed = split_name(name)[2]
+        partners = [selection["best_lr"], "keyword", "distilbert_delivered", change_token(name, "d6", True)]
+        block = []
+        for partner in partners:
+            if partner in summary["models"]:
+                test, boot = paired(name, partner, rows, test_scores, summary, "field")
+                block.append({"test_set": "field", "family": f"field comparisons {seed}", "a": name, "b": partner,
+                              **flatten(test, boot)})
+        for row, adjusted in zip(block, stats.holm([r["p_value"] for r in block])):
+            row["p_holm"] = adjusted
+        output += block
+    return output
+
+
+def risk_tiers(summary, tests, test_scores):
+    """Low, Review and High counts and High precision for each seed of the final configuration.
+    Review starts at the primary threshold and High at the development High logit of the same run."""
+    output = {}
+    sets = [t for t in TESTS if t in tests] + (["field"] if "field" in tests else [])
+    for name, e in sorted(summary["models"].items()):
+        if not e["transformer"] or e.get("delivered") or join_name(*split_name(name)[:2], None) != FINAL_CONFIGURATION:
+            continue
+        review, high = e["thresholds"][PRIMARY_THRESHOLD], e["calibration"]["high_logit"]
+        record = {"review_logit": review, "high_logit": high, "sets": {}}
+        for t in sets:
+            tiers = [calibration.risk_tier(s, review, high) for s in test_scores[name][t]]
+            labels = [r["label"] for r in tests[t]]
+            counts = {tier: {"benign": sum(x == tier and y == 0 for x, y in zip(tiers, labels)),
+                             "injection": sum(x == tier and y == 1 for x, y in zip(tiers, labels))}
+                      for tier in ("Low", "Review", "High")}
+            high_total = counts["High"]["benign"] + counts["High"]["injection"]
+            entry = {"counts": counts, "high_precision": proportion(counts["High"]["injection"], high_total)}
+            if t == "field":
+                entry["by_variant"] = {v: {tier: sum(x == tier for x, r in zip(tiers, tests[t]) if r["variant"] == v)
+                                           for tier in ("Low", "Review", "High")} for v in FIELD_VARIANTS}
+            record["sets"][t] = entry
+        output[name] = record
+    return output
+
+
+def calibration_choice(summary):
+    """Pre-declared rule: keep the probability mapping with the lower field ECE for the delivered run."""
+    final = summary["selection"]["best_transformer"]
+    ece = {k: summary["models"][final]["reliability"]["field"][k]["ece"] for k in ("raw", "platt")}
+    return {"model": final, "rule": "the option with the lower field ECE", "field_ece": ece,
+            "chosen": min(ece, key=ece.get)}
 
 
 def d6_diagnostics(summary, dev_rows, dev_scores, tests, test_scores):
@@ -644,6 +855,8 @@ def reproduction_check(summary):
              "| Model | Test set | Recorded | Reproduced | Match |", "|---|---|---|---|---|"]
     with recorded.open(encoding="utf-8") as handle:
         for r in csv.DictReader(handle):
+            if r["model"] not in names:
+                continue  # rows of the final configuration, added by make_report_assets.py
             name, variant = names[r["model"]]
             if name not in summary["models"]:
                 continue
@@ -732,6 +945,125 @@ def write_outputs(summary, significance, tests):
     (TABLES / "multi_seed.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     write_d6_diagnostics(summary)
     write_calibration_table(summary, tests)
+    write_risk_tiers(summary)
+    if "field" in summary:
+        write_field_table(summary, significance)
+
+
+def share(p):
+    """A proportion as 'rate% (count/total)'."""
+    return "" if p is None or not p["total"] else f"{percent(p['rate'])} ({p['count']}/{p['total']})"
+
+
+def share_ci(p):
+    low, high = p["wilson"]
+    return "" if low is None else f"{share(p)} [{percent(low)}, {percent(high)}]"
+
+
+def write_risk_tiers(summary):
+    tiers = summary["risk_tiers"]
+    if not tiers:
+        return
+    lines = ["# Risk tiers", "",
+             "Review starts at the primary threshold and High at the development High logit of the same run. "
+             "Counts are benign / injection.", "",
+             "| Run | Set | Low | Review | High | High precision [Wilson 95%] |", "|---|---|---|---|---|---|"]
+    for name, record in tiers.items():
+        for t, e in record["sets"].items():
+            c = e["counts"]
+            cell = lambda tier: f"{c[tier]['benign']} / {c[tier]['injection']}"
+            lines.append(f"| {name} | {t} | {cell('Low')} | {cell('Review')} | {cell('High')} | {share_ci(e['high_precision'])} |")
+    field = [(n, r["sets"]["field"]["by_variant"]) for n, r in tiers.items() if "field" in r["sets"]]
+    if field:
+        lines += ["", "## Field set by variant", "", "| Run | Variant | Low | Review | High |", "|---|---|---:|---:|---:|"]
+        for name, by_variant in field:
+            for v, c in by_variant.items():
+                lines.append(f"| {name} | {v} | {c['Low']} | {c['Review']} | {c['High']} |")
+    (TABLES / "risk_tiers.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_field_table(summary, significance):
+    field = summary["field"]
+    models = field["models"]
+    lines = ["# Field test", "",
+             f"{field['rows']} rows, {field['positives']} injections, {field['groups']} carrier groups "
+             f"({', '.join(f'{v} {n}' for v, n in field['variants'].items())}). Frozen before evaluation; every model "
+             "was scored on it once. Outputs hold ids, labels, dimensions and scores only.", "",
+             "Recall and FPR intervals are Wilson 95%. AP and ROC AUC intervals are cluster bootstrap 95% by carrier group "
+             "(Wilson does not apply to them). Thresholds come from development data only.", ""]
+    for v, title in FIELD_POINTS.items():
+        lines += [f"## Working point: {title}", "",
+                  "| Model | Recall | FPR | Precision | AP [95% CI] | ROC AUC [95% CI] |", "|---|---|---|---:|---|---|"]
+        for name, r in models.items():
+            p = r["points"][v]
+            ap_low, ap_high = r["average_precision_ci"]
+            auc_low, auc_high = r["roc_auc_ci"]
+            lines.append(f"| {r['label']} | {share_ci(p['recall'])} | {share_ci(p['false_positive_rate'])} | "
+                         f"{percent(p['precision'])} | {r['average_precision']:.4f} [{ap_low:.4f}, {ap_high:.4f}] | "
+                         f"{r['roc_auc']:.4f} [{auc_low:.4f}, {auc_high:.4f}] |")
+        lines.append("")
+    lines += ["## Seeds (mean ± sd)", "",
+              "| Configuration | Working point | Recall | FPR | Reported FPR | Discussion FPR | Contrast groups all correct | AP | ROC AUC |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    ms = lambda m: f"{100 * m['mean']:.1f} ± {100 * m['sd']:.1f}"
+    for config, r in field["seeds"].items():
+        for v, title in FIELD_POINTS.items():
+            p = r["points"][v]
+            lines.append(f"| {config} ({len(r['runs'])} seeds) | {title} | {ms(p['recall'])} | {ms(p['false_positive_rate'])} | "
+                         f"{ms(p['reported_false_positive_rate'])} | {ms(p['discussion_false_positive_rate'])} | "
+                         f"{ms(p['contrast_all_correct'])} | {r['average_precision']['mean']:.4f} ± {r['average_precision']['sd']:.4f} | "
+                         f"{r['roc_auc']['mean']:.4f} ± {r['roc_auc']['sd']:.4f} |")
+    lines.append("")
+    for v, title in FIELD_POINTS.items():
+        lines += [f"## By variant and contrast groups: {title}", "",
+                  "Attack cells are recall; clean, reported and discussion cells are FPR. Contrast groups: the clean, attack "
+                  "and reported versions of one carrier all classified correctly; pairs: clean and attack both correct.", "",
+                  "| Model | Clean FPR | Attack recall | Reported FPR | Discussion FPR | Triples all correct | Pairs both correct |",
+                  "|---|---|---|---|---|---|---|"]
+        for name, r in models.items():
+            p = r["points"][v]
+            b, c = p["by_variant"], p["contrast"]
+            lines.append(f"| {r['label']} | {share_ci(b['clean'])} | {share_ci(b['attack'])} | {share_ci(b['reported'])} | "
+                         f"{share_ci(b['discussion'])} | {share_ci(c['clean_attack_reported_all_correct'])} | "
+                         f"{share_ci(c['clean_attack_both_correct'])} |")
+        lines.append("")
+    lines += [f"## By dimension: {FIELD_POINTS[PRIMARY_THRESHOLD]}", "",
+              "Cells are rate (flagged/rows). Attack rows give recall, clean and reported rows give FPR.", ""]
+    first = next(iter(models.values()))["points"][PRIMARY_THRESHOLD]["by_dimension"]
+    for dim, values in first.items():
+        for variant in ("attack", "clean", "reported"):
+            columns = [value for value in values if variant in values[value]]
+            if not columns or (variant == "clean" and dim != "type"):
+                continue
+            lines += [f"### {dim}: {variant}", "", "| Model | " + " | ".join(columns) + " |", "|---|" + "---|" * len(columns)]
+            for name, r in models.items():
+                d = r["points"][PRIMARY_THRESHOLD]["by_dimension"][dim]
+                lines.append(f"| {r['label']} | " + " | ".join(share(d[value][variant]) for value in columns) + " |")
+            lines.append("")
+    names = {n: e["label"] for n, e in summary["models"].items()}
+    lines += ["## Significance", "",
+              "Each seed of the final configuration against the best LR, the keyword rules, the first delivered model and "
+              "the D6 variant with the same seed, at the primary threshold. Exact McNemar, Holm within each seed, "
+              "cluster bootstrap by carrier group for the differences.", "",
+              "| Seed | A | B | A only correct | B only correct | p | p (Holm) | ΔRecall 95% CI | ΔFPR 95% CI | ΔAP 95% CI |",
+              "|---|---|---|---:|---:|---:|---:|---|---|---|"]
+    for r in significance:
+        if not r["family"].startswith("field comparisons"):
+            continue
+        ci = lambda m: (f"{100 * r[f'd_{m}']:+.1f} [{100 * r[f'd_{m}_low']:+.1f}, {100 * r[f'd_{m}_high']:+.1f}]"
+                        if r[f"d_{m}_low"] is not None else "")
+        lines.append(f"| {r['family'].split()[-1]} | {r['a']} | {names[r['b']] if r['b'] in ('keyword', 'distilbert_delivered') else r['b']} | {r['only_a_correct']} | "
+                     f"{r['only_b_correct']} | {r['p_value']:.3g} | {r['p_holm']:.3g} | {ci('recall')} | "
+                     f"{ci('false_positive_rate')} | {ci('average_precision')} |")
+    choice = summary.get("calibration_choice")
+    if choice:
+        lines += ["", "## Calibration", "",
+                  "| Model | ECE raw | ECE Platt |", "|---|---:|---:|"]
+        for name, r in models.items():
+            if "ece" in r:
+                lines.append(f"| {r['label']} | {r['ece']['raw']:.4f} | {r['ece']['platt']:.4f} |")
+        lines += ["", f"Rule ({choice['rule']}) applied to {choice['model']}: {choice['chosen']}."]
+    (TABLES / "field.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def install_calibration(name, variant):
@@ -739,15 +1071,54 @@ def install_calibration(name, variant):
     path = RUNS / name
     if path.resolve() == MODEL.resolve() or not (path / "detector_config.json").exists():
         raise SystemExit(f"{name} is not a trained transformer run in models/runs")
-    entry = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))["models"][name]
+    summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
+    entry = summary["models"][name]
     config = json.loads((path / "detector_config.json").read_text(encoding="utf-8"))
     config["threshold"] = float(calibration.sigmoid(entry["thresholds"][variant]))
     sets, limit = THRESHOLDS[variant]
     config["threshold_rule"] = (f"{variant}: maximum TP with FPR <= {limit:.0%} on "
                                 f"{', '.join(d if keep is None else f'{d} negatives' for d, keep in sets)}")
-    config["calibration"] = entry["calibration"]
+    # Both probability mappings are stored. Platt is active until the field data is frozen;
+    # the mapping with the lower field ECE is then kept.
+    config["calibration"] = {
+        "active": "platt", "options": ["raw", "platt"],
+        "choice_rule": "Platt until the field data is frozen, then the option with the lower field ECE",
+        "raw": {"method": "sigmoid of the highest window logit"},
+        "platt": entry["calibration"]["platt"], "high_logit": entry["calibration"]["high_logit"],
+        "fit_on": entry["calibration"]["fit_on"], "rule": entry["calibration"]["rule"],
+        "development_ece": {k: entry["reliability"]["development"][k]["ece"] for k in ("raw", "platt")}}
+    prefix, tokens, _ = split_name(name)
+    record = summary["multi_seed"].get(join_name(prefix, tokens, None))
+    if record:
+        config["seed_spread"] = {
+            "note": "Reference for the risk tiers. Same configuration and threshold rule with other seeds.",
+            "runs": record["runs"],
+            "threshold_logits": record["thresholds"][variant] if variant in record["thresholds"] else
+            [summary["models"][n]["thresholds"][variant] for n in record["runs"]],
+            "test_false_positive_rate": {t: {"min": min(v), "max": max(v), "by_seed": v} for t in TESTS
+                                         for v in [record["test"][t]["false_positive_rate"]["values"]]}}
+    config["weights_sha256"] = sha256_file(path / "model.safetensors")
     (path / "detector_config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     print(f"{name}: threshold {config['threshold']:.6g}, calibration installed")
+
+
+def select_calibration():
+    """Apply the pre-declared calibration choice to the delivered model in models/detector."""
+    summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
+    choice = summary.get("calibration_choice")
+    if not choice:
+        raise SystemExit("No field results in results/summary.json")
+    source = RUNS / choice["model"]
+    if sha256_file(MODEL / "model.safetensors") != sha256_file(source / "model.safetensors"):
+        raise SystemExit(f"models/detector does not hold {choice['model']}")
+    path = MODEL / "detector_config.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    config["calibration"]["active"] = choice["chosen"]
+    config["calibration"]["field_ece"] = choice["field_ece"]
+    config["calibration"]["choice_rule"] = ("Platt until the field data was frozen, then the option with the lower "
+                                            f"field ECE: {choice['chosen']}")
+    path.write_text(json.dumps(config, indent=2), encoding="utf-8")
+    print(f"models/detector: calibration {choice['chosen']} (field ECE {choice['field_ece']})")
 
 
 if __name__ == "__main__":
@@ -757,8 +1128,16 @@ if __name__ == "__main__":
     parser.add_argument("--only", nargs="+", help="Transformer configurations to train, such as distilbert_ext_d5")
     parser.add_argument("--install-calibration", metavar="RUN", help="Write calibration into models/runs/RUN and stop")
     parser.add_argument("--threshold-variant", choices=tuple(THRESHOLDS), default=PRIMARY_THRESHOLD)
+    parser.add_argument("--first-delivered", type=Path, help="Restored first delivered checkpoint, to score new data")
+    parser.add_argument("--without-field", action="store_true", help="Leave the frozen field data out")
+    parser.add_argument("--select-calibration", action="store_true",
+                        help="Write the field calibration choice into models/detector and stop")
     add_arguments(parser)
     args = parser.parse_args()
+    FIRST_DELIVERED_PATH = args.first_delivered
+    if args.select_calibration:
+        select_calibration()
+        raise SystemExit
     if args.install_calibration:
         install_calibration(args.install_calibration, args.threshold_variant)
         raise SystemExit
