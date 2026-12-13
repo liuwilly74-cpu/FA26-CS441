@@ -1,8 +1,8 @@
 """Update the first model's result files with the final configuration and draw the report figures.
 
-Run after make_results.py. Reads results/summary.json and the score cache in results/scores.
+Run after scripts.make_results. Reads results/summary.json and the score cache in results/scores.
 
-    python make_report_assets.py
+    python -m scripts.make_report_assets
 
 Updates results/metrics.json, results/comparison.csv, results/predictions_*.csv and
 results/model_comparison.png in place, keeping the first delivered model's entries, and
@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 SCORES = RESULTS / "scores"
 FIGURES = RESULTS / "figures"
@@ -25,8 +25,12 @@ DATA = ROOT / "data"
 PRIMARY = "dev_fpr5"
 TESTS = ("test_same_source", "test_cross_source", "test_challenge")
 SET_LABELS = {"test_same_source": "Same source", "test_cross_source": "Cross source",
-              "test_challenge": "Challenge", "field": "Field"}
+              "test_challenge": "Challenge", "field": "Field",
+              "test_same_source_bipia_free": "Same source", "test_cross_source_bipia_free": "Cross source",
+              "test_challenge_bipia_free": "Challenge"}
 DEV_SETS = ("validation", "injecagent_dev", "d6_dev")
+# Figures show the test rows without BIPIA contexts or attack families
+FIG_TESTS = tuple(t + "_bipia_free" for t in TESTS)
 
 FINAL_BLUE = "#257de0"
 SECOND = "#f47230"
@@ -156,7 +160,7 @@ def draw_forest(summary):
     """Recall and FPR with Wilson 95% intervals, one column per test set."""
     shown = [m for m in models_shown(summary) if m[0] in summary["models"]]
     final = summary["models"][final_name(summary)]
-    sets = [t for t in TESTS + ("field",) if t in final["test"]]
+    sets = [t for t in FIG_TESTS + ("field",) if t in final["test"]]
     fig, axes = plt.subplots(2, len(sets), figsize=(2.1 * len(sets) + 1.2, 4.4), sharey=True)
     for col, t in enumerate(sets):
         for row, (metric, interval, title) in enumerate((("recall", "recall_wilson", "Recall"),
@@ -201,7 +205,7 @@ def draw_thresholds(summary):
         threshold = summary["models"][name]["thresholds"][PRIMARY]
         ax.hist(np.clip(negatives, bins[0], bins[-1]), bins=bins, color=GRAY, edgecolor="white", linewidth=.6)
         ax.axvline(threshold, color=FINAL_BLUE, linewidth=2)
-        fpr = [100 * point(summary["models"][name], t)["false_positive_rate"] for t in TESTS]
+        fpr = [100 * point(summary["models"][name], t)["false_positive_rate"] for t in FIG_TESTS]
         ax.text(.99, .9, f"threshold {threshold:.1f}; test FPR same {fpr[0]:.1f}%, cross {fpr[1]:.1f}%, "
                 f"challenge {fpr[2]:.1f}%", transform=ax.transAxes, ha="right", va="top", fontsize=7.5)
         ax.set_yscale("log")
@@ -245,6 +249,49 @@ def draw_field_dimensions(summary):
     plt.close(fig)
 
 
+def draw_field_slices(summary):
+    """Field results of the final configuration (mean of 3 seeds) and TF-IDF + LR by carrier type and variant."""
+    meta = {}
+    with (DATA / "field" / "field_test.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            r = json.loads(line)
+            meta[r["sample_id"]] = (r["variant"], r["notes"].split("type=")[-1].split(";")[0].split()[0])
+
+    def flagged(name):
+        scores = load_scores(name, "field")
+        t = summary["models"][name]["thresholds"][PRIMARY]
+        return {k: s >= t for k, (label, s) in scores.items()}
+
+    def rate(pred, keep):
+        ids = [k for k in pred if keep(meta[k])]
+        return 100 * sum(pred[k] for k in ids) / len(ids)
+
+    seeds = [flagged(f"distilroberta_ext_d5_s{s}") for s in (443, 444, 445)]
+    lr = flagged(summary["selection"]["best_lr"])
+    types = ["howto", "forum", "email", "json", "repo", "docs", "news"]
+    names = {"howto": "How-to", "forum": "Forum", "email": "Email", "json": "JSON API", "repo": "README", "docs": "Docs",
+             "news": "News"}
+    rows = [(names[t], lambda m, t=t: m[0] == "attack" and m[1] == t) for t in types]
+    rows += [("Clean pages", lambda m: m[0] == "clean"), ("Quoted attacks", lambda m: m[0] == "reported")]
+    fig, ax = plt.subplots(figsize=(7.2, 3.2))
+    x = np.arange(len(rows))
+    final = [np.mean([rate(p, f) for p in seeds]) for _, f in rows]
+    base = [rate(lr, f) for _, f in rows]
+    ax.bar(x - .2, final, .4, color=FINAL_BLUE, label="DistilRoBERTa (final), mean of 3 seeds")
+    ax.bar(x + .2, base, .4, color=GRAY, label="TF-IDF + LR")
+    ax.axvline(len(types) - .5, color=GRID, linewidth=1)
+    ax.set_xticks(x, [r[0] for r in rows], rotation=30, ha="right")
+    ax.set_ylabel("Flagged (%)")
+    ax.set_ylim(0, 100)
+    ax.grid(axis="y", color=GRID, linewidth=.6)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    ax.set_title("Field set: recall on attacks by carrier type (left) and flag rate on clean and quoted text (right)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "field_slices.png")
+    plt.close(fig)
+
+
 def main():
     summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
     FIGURES.mkdir(exist_ok=True)
@@ -255,6 +302,7 @@ def main():
     draw_forest(summary)
     draw_thresholds(summary)
     draw_field_dimensions(summary)
+    draw_field_slices(summary)
     print("Updated results/metrics.json, comparison.csv, predictions_*.csv, model_comparison.png and results/figures/")
 
 

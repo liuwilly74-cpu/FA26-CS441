@@ -1,10 +1,10 @@
 """Post hoc analysis of the field results, written after the field evaluation.
 
-Run after make_results.py. Reads the frozen field set for labels, variants, groups and the
+Run after scripts.make_results. Reads the frozen field set for labels, variants, groups and the
 attack dimensions in each row's notes, the cached field scores in results/scores and the
 thresholds in results/summary.json. No model is scored again and no row is changed.
 
-    python make_field_posthoc.py
+    python -m scripts.make_field_posthoc
 
 Writes results/tables/field_posthoc.md. The subsets were defined after the field results were
 known, so every number here is exploratory.
@@ -19,7 +19,7 @@ from sklearn.metrics import roc_auc_score
 
 from src.stats import bootstrap_weights, holm, interval, mcnemar_exact, wilson
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FIELD = ROOT / "data" / "field" / "field_test.jsonl"
 SCORES = ROOT / "results" / "scores"
 OUTPUT = ROOT / "results" / "tables" / "field_posthoc.md"

@@ -16,3 +16,4 @@ results/evaluation/
 /pipeline/field/samples.py
 /pipeline/field/agreement.py
 /pipeline/field/apply_review.py
+.vscode/
