@@ -10,3 +10,9 @@ results/evaluation/
 /data/hardneg/raw/
 .DS_Store
 /data/field/
+/pipeline/field/plan.py
+/pipeline/field/assemble.py
+/pipeline/field/diversity.py
+/pipeline/field/samples.py
+/pipeline/field/agreement.py
+/pipeline/field/apply_review.py
