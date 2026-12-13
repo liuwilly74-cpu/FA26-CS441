@@ -2,9 +2,30 @@
 
 CS 441 final project by Kiara Gao and Ziyang Liu.
 
-AI assistants and agents read web pages, emails, documents and tool results. Instructions hidden in that text can hijack them. This project is a local detector that scans an English passage before it reaches the model. It returns a label, a calibrated probability, a risk tier (Low, Review, High) and the most suspicious sentences.
+## Why
 
-The delivered model is DistilRoBERTa fine-tuned on the five-variant dataset, InjecAgent tool responses and counterfactual augmentation (D5). A web demo, a command line scanner and a local MCP server use the same checkpoint. Keyword rules, TF-IDF with logistic regression and a linear SVM are the baselines.
+AI agents now browse the web, read email, open documents and call tools for their users. Attackers use this by hiding instructions in that content, an attack called indirect prompt injection. An agent that follows such an instruction can leak private data and credentials, send emails or delete files without permission, or make payments and orders the user never asked for. The more access agents get, the more damage one hidden sentence can do.
+
+## What it does
+
+This detector is built to catch those attacks before they reach the model. It scans each piece of external text and returns a label, a calibrated probability, a risk tier and the most suspicious sentences. Low lets the text through, Review sends it to a person, and High blocks it.
+
+**Who uses it and how**
+- Agent developers scan every tool result and retrieved page before it enters the prompt.
+- Teams that run retrieval pipelines scan documents before they are indexed or shown to the model.
+- Any MCP client can call the `scan_text` tool on demand.
+- Anyone can paste suspicious text into the web demo.
+
+**Why this detector**
+- Runs fully locally. No text leaves the machine and there is no API cost.
+- Fast: about 0.3 s for a 16,000 character passage on an Apple M5 GPU and about 1 s on CPU.
+- Trained to tell an instruction aimed at the AI apart from the same words quoted in an article or addressed to a human reader.
+- Works in front of any model, so protection does not depend on the model resisting the attack.
+- Ships as a web demo, a command line scanner and an MCP server with the same model and threshold.
+
+## Model
+
+The delivered model is DistilRoBERTa fine-tuned on the five-variant dataset, InjecAgent tool responses and counterfactual augmentation (D5). Keyword rules, TF-IDF with logistic regression and a linear SVM are the baselines.
 
 All commands run from the repository root. On Windows, activate the environment with `.venv\Scripts\activate` and use `python` as shown.
 
@@ -132,7 +153,6 @@ Details, intervals and significance tests are in `results/tables/` and `results/
 - Quoted attacks are often flagged on real text.
 - The threshold depends on the seed and should be recalibrated on benign text from the target domain.
 - Test sets hold 40% attacks, so precision is lower at realistic attack rates.
-- Labels in the constructed data follow construction rules without human adjudication.
 
 ## Layout
 
