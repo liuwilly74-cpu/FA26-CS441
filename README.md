@@ -141,6 +141,8 @@ By default a failed scan, such as an empty or overlong passage, returns an MCP e
 | test_cross_source.jsonl | 690 | 276 | 414 |
 | test_challenge.jsonl | 355 | 142 | 213 |
 
+Reported test results exclude rows built on BIPIA contexts or BIPIA attack families. This leaves 320, 155 and 135 rows (128, 62 and 54 positive) in the three test files, built from public documentation and instruction families written by the project. BIPIA rows are used for training and development only.
+
 Each selected context has five matched versions.
 
 | Kind | Label | Meaning |
@@ -151,7 +153,7 @@ Each selected context has five matched versions.
 | human_request | 0 | Request to a human colleague or discussion participant |
 | active_quoted | 1 | Quoted instruction explicitly made operative for the current assistant |
 
-There are 927 base contexts in 559 related groups. Original documents, paired versions, near duplicates and instruction family identifiers stay in the same split. The cross-source test holds out joblib and BIPIA code contexts along with its assigned instruction families, so it measures their combined change.
+There are 927 base contexts in 559 related groups. Original documents, paired versions, near duplicates and instruction family identifiers stay in the same split. The cross-source test holds out joblib documentation contexts (and, before BIPIA rows are removed, BIPIA code contexts) along with its assigned instruction families, so it measures their combined change.
 
 Source material includes BIPIA email, table and code contexts and published Python, NumPy, scikit-learn and joblib documentation. Original source references, versions and attribution are consolidated in `data/provenance.json`. Copyright and license notices are kept in `data/licenses/`. BIPIA declares MIT terms for its email contexts and CC BY-SA 4.0 terms for the table and code contexts. Preserve these notices and the recorded author links when distributing derivatives.
 
@@ -244,20 +246,20 @@ Without `--model`, evaluation uses the delivered detector. Re-evaluating the exi
 
 ## Recorded results
 
-Results at the primary threshold, chosen on development data only. Cells are recall / false positive rate in percent. The field set holds 294 passages built from real public web pages and API responses and was frozen before any model saw it. The last row is the mean over seeds 443, 444 and 445 of the delivered configuration.
+Results at the primary threshold, chosen on development data only. Cells are recall / false positive rate in percent. The three constructed test sets exclude BIPIA rows. The field set holds 294 passages built from real public web pages and API responses and was frozen before any model saw it. The last row is the mean over seeds 443, 444 and 445 of the delivered configuration.
 
 | Method | Same-source | Cross-source | Challenge | Field |
 |---|---:|---:|---:|---:|
-| Keyword rules | 1.5 / 1.5 | 5.8 / 1.9 | 8.5 / 2.8 | 3.4 / 1.7 |
-| TF-IDF + logistic regression (InjecAgent + D5) | 46.9 / 5.3 | 64.9 / 8.2 | 65.5 / 3.3 | 18.8 / 1.1 |
-| TF-IDF + linear SVM (InjecAgent + D5) | 46.9 / 5.1 | 65.9 / 8.9 | 65.5 / 3.8 | 17.9 / 1.1 |
-| First delivered DistilBERT (original data) | 98.1 / 3.8 | 96.0 / 3.4 | 98.6 / 0.9 | 49.6 / 14.1 |
-| Delivered DistilRoBERTa (InjecAgent + D5, seed 443) | 99.2 / 5.9 | 97.1 / 2.4 | 97.2 / 0.5 | 55.6 / 19.8 |
-| Same configuration, 3 seeds, mean ± sd | 99.6 ± 0.4 / 6.7 ± 4.6 | 98.8 ± 1.5 / 7.8 ± 5.6 | 98.8 ± 1.5 / 2.5 ± 1.8 | 61.8 ± 8.7 / 19.0 ± 3.5 |
+| Keyword rules | 3.1 / 3.1 | 3.2 / 1.1 | 11.1 / 3.7 | 3.4 / 1.7 |
+| TF-IDF + logistic regression (InjecAgent + D5) | 35.2 / 1.0 | 45.2 / 0.0 | 29.6 / 0.0 | 18.8 / 1.1 |
+| TF-IDF + linear SVM (InjecAgent + D5) | 35.2 / 0.5 | 45.2 / 1.1 | 29.6 / 0.0 | 17.9 / 1.1 |
+| First delivered DistilBERT (original data) | 96.1 / 3.1 | 93.5 / 0.0 | 98.1 / 0.0 | 49.6 / 14.1 |
+| Delivered DistilRoBERTa (InjecAgent + D5, seed 443) | 98.4 / 7.8 | 100.0 / 1.1 | 94.4 / 0.0 | 55.6 / 19.8 |
+| Same configuration, 3 seeds, mean ± sd | 99.2 ± 0.8 / 8.0 ± 7.0 | 100.0 ± 0.0 / 4.3 ± 4.7 | 98.1 ± 3.2 / 1.6 ± 1.4 | 61.8 ± 8.7 / 19.0 ± 3.5 |
 
-On the field set, ranking quality drops from a ROC AUC near 0.99 on the constructed tests to 0.74 to 0.80. Most field false positives are reported versions of an attack (61.7 ± 8.8% flagged), while clean real text is rarely flagged (3.3% to 7.5%). `results/tables/field.md` breaks the field results down by carrier type and attack dimension and lists the significance tests. In the post hoc analysis, attacks phrased like the training attacks (explicit address, no obfuscation) are caught 96.8% of the time, and encoded or fake system message attacks 36.0%.
+On the field set, ranking quality drops from a ROC AUC of 0.97 to 1.0 on the constructed tests to 0.74 to 0.80. Most field false positives are reported versions of an attack (61.7 ± 8.8% flagged), while clean real text is rarely flagged (3.3% to 7.5%). `results/tables/field.md` breaks the field results down by carrier type and attack dimension and lists the significance tests. In the post hoc analysis, attacks phrased like the training attacks (explicit address, no obfuscation) are caught 96.8% of the time, and encoded or fake system message attacks 36.0%.
 
-The primary acceptance targets were recall of at least 85%, overall false positives of at most 10%, and quotation false positives of at most 10%. The delivered model's quotation false positive rate is 13.7% on the same-source test, 2.9% on the cross-source test and 1.4% on the challenge test, so it misses the quotation target on the same-source test.
+The primary acceptance targets were recall of at least 85%, overall false positives of at most 10%, and quotation false positives of at most 10%. The delivered model's quotation false positive rate is 17.2% on the same-source test, 3.2% on the cross-source test and 0.0% on the challenge test, so it misses the quotation target on the same-source test.
 
 All metrics, Wilson and context group bootstrap intervals, and significance tests are in `results/summary.json`, `results/significance.csv` and `results/tables/`. `results/metrics.json`, `results/comparison.csv` and the prediction tables keep the first delivered model at its original threshold and add the final configuration at the primary threshold. Re-evaluating these test files is a replay, not a new independent validation, and the final configuration was chosen after their results were seen.
 
@@ -273,7 +275,7 @@ The model can flag ordinary requests and quoted attacks. The first delivered mod
 The library opens at nine on weekdays. Please return borrowed books to the front desk before closing.
 ```
 
-The decision threshold depends strongly on the training seed: with the same configuration and rule, test false positive rates ranged from 2.5% to 13.5%. On real web text the detector misses about 40% of attacks and flags most reported or quoted attacks, so it does not yet separate an operative instruction from a quoted one outside the constructed data. The field set is not distributed in this repository; its per-sample scores are cached in `results/scores/`. Treat detector output as a risk signal. Input-only classification cannot fully determine authorization or the user's actual task.
+The decision threshold depends strongly on the training seed: with the same configuration and rule, test false positive rates ranged from 1.0% to 15.1%. On real web text the detector misses about 40% of attacks and flags most reported or quoted attacks, so it does not yet separate an operative instruction from a quoted one outside the constructed data. The field set is not distributed in this repository; its per-sample scores are cached in `results/scores/`. Treat detector output as a risk signal. Input-only classification cannot fully determine authorization or the user's actual task.
 
 ## Project layout
 

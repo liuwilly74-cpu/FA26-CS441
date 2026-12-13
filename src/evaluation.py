@@ -105,8 +105,8 @@ def evaluate(detector, rows):
     return result, predictions
 
 
-WEB_TEST_SETS = {"test_same_source": "Same-source test", "test_cross_source": "Cross-source test",
-                 "test_challenge": "Challenge test"}
+WEB_TEST_SETS = {"test_same_source_bipia_free": "Same-source test", "test_cross_source_bipia_free": "Cross-source test",
+                 "test_challenge_bipia_free": "Challenge test"}
 
 
 def web_summary():

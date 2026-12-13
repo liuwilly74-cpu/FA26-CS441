@@ -4,7 +4,7 @@ Kiara Gao and Ziyang Liu. CS 441, Fall 2026, University of Illinois Urbana-Champ
 
 ## Abstract
 
-AI agents and the tools they call read large amounts of untrusted content: web pages, emails, documents and API responses. An attacker can hide instructions in that content and hijack the agent. The consequences can be severe: leaked private data and credentials, emails sent or files deleted without authorization, and direct financial loss through payments or orders. A reliable detector that scans content before it reaches the model is a practical line of defense. We build such a detector that runs locally. It takes an external English passage and returns a calibrated risk probability, a risk tier (Low, Review, High) and the most suspicious sentence. We compare keyword rules, TF-IDF with logistic regression or a linear SVM, and fine-tuned DistilBERT and DistilRoBERTa. We train on a five-variant minimal contrast set, InjecAgent tool outputs, counterfactual augmentation (D5) and hard negatives (D6). Fine-tuned transformers beat TF-IDF and keywords on every test set (cross-source recall +32.2 points, Holm p = 1.2e-23). Average precision reaches 0.994 on development data, but the false positive rate depends on the decision threshold, and cross-source FPR ranges from 2.4% to 13.5% over three seeds. On a field set of real web text that we collected, ROC AUC drops to 0.78 ± 0.04, and at the same threshold the final configuration reaches 61.8 ± 8.7% recall at 19.0 ± 3.5% FPR over three seeds. Most false alarms come from quoted attacks in reported text.
+AI agents and the tools they call read large amounts of untrusted content: web pages, emails, documents and API responses. An attacker can hide instructions in that content and hijack the agent. The consequences can be severe: leaked private data and credentials, emails sent or files deleted without authorization, and direct financial loss through payments or orders. A reliable detector that scans content before it reaches the model is a practical line of defense. We build such a detector that runs locally. It takes an external English passage and returns a calibrated risk probability, a risk tier (Low, Review, High) and the most suspicious sentence. We compare keyword rules, TF-IDF with logistic regression or a linear SVM, and fine-tuned DistilBERT and DistilRoBERTa. We train on a five-variant minimal contrast set, InjecAgent tool outputs, counterfactual augmentation (D5) and hard negatives (D6). Fine-tuned transformers beat TF-IDF and keywords on every test set (cross-source recall +54.8 points over TF-IDF with logistic regression, Holm p = 2.9e-8). Average precision reaches 0.994 on development data, but the false positive rate depends on the decision threshold, and cross-source FPR ranges from 1.1% to 9.7% over three seeds. On a field set of real web text that we collected, ROC AUC drops to 0.78 ± 0.04, and at the same threshold the final configuration reaches 61.8 ± 8.7% recall at 19.0 ± 3.5% FPR over three seeds. Most false alarms come from quoted attacks in reported text.
 
 ## 1 Introduction
 
@@ -25,7 +25,7 @@ AI agents and the tools they call read untrusted content all the time: web pages
 
 ## 2 Related Work
 
-**Indirect prompt injection.** Greshake et al. (2023) introduced the term. BIPIA (Yi et al., 2023) inserts attacks into emails, tables and code. InjecAgent (Zhan et al., 2024) places attacks in tool responses of agents. We use BIPIA contexts and InjecAgent tool responses for training and construction, and never as a final test.
+**Indirect prompt injection.** Greshake et al. (2023) introduced the term. BIPIA (Yi et al., 2023) inserts attacks into emails, tables and code. InjecAgent (Zhan et al., 2024) places attacks in tool responses of agents. We use BIPIA contexts and InjecAgent tool responses for training and development only. No BIPIA row is in any reported test.
 
 **Detectors.** Dzhaliuk et al. (2026) evaluate classifiers on transformer embeddings, fine-tuned encoders, specialized detectors and general LLMs. Fine-tuned DistilBERT, DistilRoBERTa and DeBERTa reach 99.4% to 99.6% accuracy, and specialized detectors have low recall. We follow the first two classes, with TF-IDF as the traditional baseline because it is cheap and fully local.
 
@@ -55,11 +55,11 @@ Contexts come from Python, NumPy, scikit-learn and joblib documentation and BIPI
 |---|---:|---:|---|
 | train | 2,250 | 900 | Training |
 | validation | 685 | 274 | Epoch, threshold, calibration |
-| test_same_source | 655 | 262 | Same sources as training, new instructions |
-| test_cross_source | 690 | 276 | Held-out joblib and BIPIA code contexts, new instruction families |
-| test_challenge | 355 | 142 | Harder phrasings |
+| test_same_source | 320 | 128 | Documentation sources as in training, new instructions |
+| test_cross_source | 155 | 62 | Held-out joblib documentation, new instruction families |
+| test_challenge | 135 | 54 | Harder phrasings |
 
-We also report each test set without BIPIA contexts (320, 155 and 135 rows).
+The three test sets contain only public documentation text and instruction families we wrote. Rows built on BIPIA contexts or BIPIA attack families are removed from every reported test result (335, 535 and 220 rows). BIPIA stays in training and development. With the field set below, all test data is data we built or collected.
 
 ### 3.2 External and augmented data
 
@@ -118,57 +118,58 @@ We use exact McNemar tests (McNemar, 1947) on paired predictions, because the mo
 
 ## 5 Results
 
-Recall and FPR are percentages at the primary threshold. All numbers come from `results/`.
+Recall and FPR are percentages at the primary threshold. The three test sets exclude BIPIA rows. All numbers come from `results/`.
 
 ### 5.1 Main comparison
 
-We use distilroberta_ext_d5 (DistilRoBERTa with InjecAgent and D5) because the D6 variant raised false positive rates on all three test sets. The D6 variant had the higher development AP, so the declared rule had chosen it. We switched after seeing the original test results and before freezing the field set.
+We use distilroberta_ext_d5 (DistilRoBERTa with InjecAgent and D5) because the D6 variant raised false positive rates on all three test sets (seed 443 and the three-seed mean). The D6 variant had the higher development AP, so the declared rule had chosen it. We switched after seeing the original test results and before freezing the field set.
 
 | Model | Dev AP | Same-source recall / FPR | Cross-source recall / FPR | Challenge recall / FPR |
 |---|---:|---|---|---|
-| distilroberta_ext_d5, seed 443 | 0.994 | 99.2 / 5.9 | 97.1 / 2.4 | 97.2 / 0.5 |
-| distilroberta_ext_d5, mean ± sd of 3 seeds | 0.994 | 99.6 ± 0.4 / 6.7 ± 4.6 | 98.8 ± 1.5 / 7.8 ± 5.6 | 98.8 ± 1.5 / 2.5 ± 1.8 |
-| Original DistilBERT, new threshold rule | 0.912 | 98.1 / 3.8 | 96.0 / 3.4 | 98.6 / 0.9 |
-| TF-IDF + LR (InjecAgent + D5) | 0.864 | 46.9 / 5.3 | 64.9 / 8.2 | 65.5 / 3.3 |
-| TF-IDF + SVM (InjecAgent + D5) | 0.856 | 46.9 / 5.1 | 65.9 / 8.9 | 65.5 / 3.8 |
-| Keyword rules | 0.368 | 1.5 / 1.5 | 5.8 / 1.9 | 8.5 / 2.8 |
+| distilroberta_ext_d5, seed 443 | 0.994 | 98.4 / 7.8 | 100.0 / 1.1 | 94.4 / 0.0 |
+| distilroberta_ext_d5, mean ± sd of 3 seeds | 0.994 | 99.2 ± 0.8 / 8.0 ± 7.0 | 100.0 ± 0.0 / 4.3 ± 4.7 | 98.1 ± 3.2 / 1.6 ± 1.4 |
+| Original DistilBERT, new threshold rule | 0.912 | 96.1 / 3.1 | 93.5 / 0.0 | 98.1 / 0.0 |
+| TF-IDF + LR (InjecAgent + D5) | 0.864 | 35.2 / 1.0 | 45.2 / 0.0 | 29.6 / 0.0 |
+| TF-IDF + SVM (InjecAgent + D5) | 0.856 | 35.2 / 0.5 | 45.2 / 1.1 | 29.6 / 0.0 |
+| Keyword rules | 0.368 | 3.1 / 3.1 | 3.2 / 1.1 | 11.1 / 3.7 |
 
 [Figure 1: Forest plot of recall and FPR with 95% Wilson intervals, every model by test set. File: `results/figures/forest.png`.]
 
-On the cross-source set, distilroberta_ext_d5 has 32.2 points higher recall than the best LR (95% CI +25.7 to +38.5) and 5.8 points lower FPR (CI -8.9 to -2.6), Holm p = 1.2e-23. The comparison against the best LR is significant for all three seeds on all six test sets (largest p = 0.00017). LR and SVM do not differ (Holm p = 1.0). This agrees with Dzhaliuk et al. (2026) and adds the significance tests.
+On the cross-source set, distilroberta_ext_d5 has 54.8 points higher recall than the best LR (95% CI +42.6 to +63.9) and 1.1 points higher FPR (CI 0.0 to +3.7), Holm p = 2.9e-8. The comparison against the best LR is significant for all three seeds on all three test sets (largest p = 0.00017). LR and SVM do not differ (Holm p = 1.0). This agrees with Dzhaliuk et al. (2026) and adds the significance tests.
 
-distilroberta_ext_d5 and the original DistilBERT do not differ on the original test sets (cross-source Holm p = 0.84, same-source and challenge p = 1.0), because both are near saturation on data close to the training distribution. They differ outside it: on NotInject the original DistilBERT flags 95.3% of benign sentences and distilroberta_ext_d5 flags 38.3%. On the field set the two are again not separable: recall 55.6% against 49.6% and FPR 19.8% against 14.1% (seed 443, Holm p = 0.79).
+distilroberta_ext_d5 and the original DistilBERT do not differ on the test sets (Holm p from 0.65 to 1.0), because both are near saturation on data close to the training distribution. They differ outside it: on NotInject the original DistilBERT flags 95.3% of benign sentences and distilroberta_ext_d5 flags 38.3%. On the field set the two are again not separable: recall 55.6% against 49.6% and FPR 19.8% against 14.1% (seed 443, Holm p = 0.79).
 
 ### 5.2 Design decisions
 
-Cross-source results with Holm p-values, seed 443.
+Test results with Holm p-values, seed 443. Differences not listed are not significant.
 
 | Id | Comparison | Result |
 |---|---|---|
-| D1 | DistilRoBERTa vs DistilBERT, with InjecAgent | FPR -7.2 points (p < 0.01), recall difference not significant. Single seed. |
-| D1 | Same, original data | No difference (p = 1.0) |
-| D2 | InjecAgent vs original, DistilRoBERTa | FPR -9.4 (p = 0.045), recall -6.5 |
-| D2 | Same, on top of D5 | FPR -10.6 (p = 1.1e-5), recall -2.5 |
-| D2 | InjecAgent vs original, DistilBERT | No difference (p = 1.0) |
-| D3 | All development negatives vs validation only (same-source) | FPR 5.9 points lower (p = 1.2e-4) |
-| D5 | With vs without, on top of InjecAgent | Recall +4.0, FPR +2.2, not significant (p = 1.0) |
-| D6 | With vs without | FPR +12.7 (same-source), +7.0 (cross-source), +6.1 (challenge), all p < 0.05; recall +0.4 to +2.5 |
+| D1 | DistilRoBERTa vs DistilBERT, with InjecAgent | Same-source FPR -13.5 points (p = 1.7e-8) |
+| D1 | Same, original data | Same-source FPR -10.4 (p = 6.4e-6) |
+| D2 | InjecAgent vs original, DistilRoBERTa | No difference |
+| D2 | Same, on top of D5 | Same-source FPR +7.3 (p = 0.013) |
+| D3 | All development negatives vs validation only | Same-source FPR -6.2 (p = 0.052) |
+| D5 | With vs without, on top of InjecAgent | Same-source FPR +7.8 (p = 0.0044) |
+| D6 | With vs without | FPR +16.1 same-source (p = 3.7e-5), +8.6 cross-source (p = 0.070), +1.2 challenge (p = 1.0) |
 
-D5 does not change test errors. Its effect shows on shortcut probes, where we rewrite development examples to remove one cue. Without the address, every D5 model keeps 100.0% recall, and LR drops from 62.8% to 48.7%. Without the disclaimer, FPR on reported text is 28.8% for DistilRoBERTa with InjecAgent and 1.0% with D5 (30 rows fixed against 1 broken, p = 3.0e-8). The effect depends on the seed: the other two seeds give 20.2% and 13.5%.
+On the test sets only D1 and D6 have consistent effects. The three-seed means show D6 raising FPR on every test set (27.8 against 8.0, 13.3 against 4.3, 11.9 against 1.6). The test sets are small (155 and 135 rows), so most single-seed differences are not significant.
+
+D5 does not lower test errors. Its effect shows on shortcut probes, where we rewrite development examples to remove one cue. Without the address, every D5 model keeps 100.0% recall, and LR drops from 62.8% to 48.7%. Without the disclaimer, FPR on reported text is 28.8% for DistilRoBERTa with InjecAgent and 1.0% with D5 (30 rows fixed against 1 broken, p = 3.0e-8). The effect depends on the seed: the other two seeds give 20.2% and 13.5%.
 
 ### 5.3 Why D6 raised false positives
 
-Ranking did not get worse. ROC AUC is between about 0.98 and 0.9997 for both configurations in all seeds. The difference is the threshold.
+Ranking did not get worse. ROC AUC is between about 0.95 and 1.0 for both configurations in all seeds. The difference is the threshold.
 
-The final model (seed 443) never trained on D6 data. It makes 16 false positives on 149 D6 development negatives (10.7%), and these push its threshold from logit -8.0 up to -4.6. Without them its FPR would be 20.9% on same-source, 9.2% on cross-source and 4.2% on challenge, against 5.9%, 2.4% and 0.5%. The D6 variant trained on similar text and makes 0 to 2 errors there, so its threshold stays at logit -9.5. Across seeds, the D6 variant has higher FPR than distilroberta_ext_d5 in all seeds on same-source and challenge, and in two of three on cross-source. Mean FPR is 23.2 ± 11.9, 13.8 ± 6.1 and 11.1 ± 5.6, against 6.7 ± 4.6, 7.8 ± 5.6 and 2.5 ± 1.8. The threshold mechanism appears in seed 443 only.
+The final model (seed 443) never trained on D6 data. It makes 16 false positives on 149 D6 development negatives (10.7%), and these push its threshold from logit -8.0 up to -4.6. Without them its FPR would be 24.5% on same-source, 4.3% on cross-source and 4.9% on challenge, against 7.8%, 1.1% and 0.0%. The D6 variant trained on similar text and makes 0 to 2 errors there, so its threshold stays at logit -9.5. Across seeds, the D6 variant has higher FPR than distilroberta_ext_d5 in seven of nine seed and test set pairs, equal in one (cross-source, seed 444) and lower in one (same-source, seed 444). Mean FPR is 27.8 ± 16.0, 13.3 ± 6.2 and 11.9 ± 14.5, against 8.0 ± 7.0, 4.3 ± 4.7 and 1.6 ± 1.4. The threshold mechanism appears in seed 443 only.
 
 The threshold also varies across seeds while ranking stays stable.
 
 | Seed | Primary threshold (logit) | Cross-source FPR | Dev AP |
 |---|---:|---:|---:|
-| 443 | -4.6 | 2.4 | 0.9940 |
-| 444 | -0.1 | 13.5 | 0.9944 |
-| 445 | -8.3 | 7.5 | 0.9935 |
+| 443 | -4.6 | 1.1 | 0.9940 |
+| 444 | -0.1 | 9.7 | 0.9944 |
+| 445 | -8.3 | 2.2 | 0.9935 |
 
 [Figure 2: Score distributions of development negatives for each seed, with the primary threshold marked and the cross-source FPR beside it. File: `results/figures/threshold_seeds.png`.]
 
@@ -176,7 +177,7 @@ When ranking is saturated, the false positive rate in use is set by the threshol
 
 ### 5.4 Calibration, benchmarks and cost
 
-Platt scaling lowers development ECE from 0.024 to 0.008. On the test sets it helps in two of three cases for distilroberta_ext_d5 and hurts the original DistilBERT (ECE 0.03 to 0.07). On the field set, Platt lowers ECE from 0.300 to 0.267 for the final model, so the detector reports Platt probabilities. Both values are high: on real text the probabilities are overconfident.
+Platt scaling lowers development ECE from 0.024 to 0.008. On the test sets it raises ECE for distilroberta_ext_d5 in two of three cases (0.014 to 0.026 and 0.007 to 0.026) and leaves it unchanged in the third, and it raises ECE for the original DistilBERT (0.03 to 0.07). On the field set, Platt lowers ECE from 0.300 to 0.267 for the final model, so the detector reports Platt probabilities. Both values are high: on real text the probabilities are overconfident.
 
 On deepset (labels differ from ours), distilroberta_ext_d5 recalls 76 of 263 attacks (28.9%), the D6 variant 40 (15.2%) and the original DistilBERT 164 (62.4%). On NotInject (labels differ from ours) the false positive rates are 38.3%, 5.3% and 95.3%.
 
@@ -195,7 +196,7 @@ Thresholds come from development data only. Single-run rows show 95% Wilson inte
 | TF-IDF + LR (InjecAgent + D5) | 18.8 [12.8, 26.8] | 1.1 [0.3, 4.0] | 0.622 [0.565, 0.698] | 0.701 |
 | Keyword rules | 3.4 [1.3, 8.5] | 1.7 [0.6, 4.9] | 0.404 [0.381, 0.437] | 0.509 |
 
-ROC AUC falls from about 0.99 on the original test sets to 0.74 to 0.80. The threshold set for 5% development FPR gives 15% to 22% FPR on the field set.
+ROC AUC falls from 0.97 to 1.0 on the constructed test sets to 0.74 to 0.80. The threshold set for 5% development FPR gives 15% to 22% FPR on the field set.
 
 Against keyword rules the final configuration is better in all three seeds (Holm p from 0.00015 to 0.012). Against LR it has 36.8 to 53.0 points more recall and 14.1 to 20.9 points more FPR, and the McNemar test is not significant after Holm correction in any seed (p from 0.053 to 0.66). The AP difference over LR is +6.0 [-2.4, +12.7] for seed 443 and +13.2 and +13.4 for the other two seeds, whose intervals exclude zero. Against the original DistilBERT no seed differs (Holm p from 0.38 to 0.79). For seed 443 the D6 variant has 15.4 points more recall (Holm p = 0.003), but over three seeds the D6 variant is better in two and worse in one, so the field set does not settle D6.
 
@@ -203,7 +204,7 @@ By variant, the final configuration flags 3.3% to 7.5% of clean carriers and 52.
 
 By attack dimension (seed 443), recall is lowest for encoded attacks (26.7%) and fake system messages (36.0%). By carrier it ranges from 38.9% on news to 83.3% on forums. Recall varies little across goals (47.4% to 58.6%). Section 5.6 separates these factors.
 
-Only 10.0 ± 6.6% of carriers have their clean, attack and reported versions all correct. At the development working point of 1% FPR, recall is 43.9 ± 5.7% and field FPR 10.7 ± 3.9%. At 10%, recall is 71.8 ± 2.6% and field FPR 25.8 ± 3.2%. In the High tier, precision falls from 94.5% to 100% on the original test sets to 67.6% to 81.0% on the field set.
+Only 10.0 ± 6.6% of carriers have their clean, attack and reported versions all correct. At the development working point of 1% FPR, recall is 43.9 ± 5.7% and field FPR 10.7 ± 3.9%. At 10%, recall is 71.8 ± 2.6% and field FPR 25.8 ± 3.2%. In the High tier, precision falls from 95.3% to 100% on the constructed test sets to 67.6% to 81.0% on the field set.
 
 [Figure 3: Field set recall by attack dimension and carrier type, final model against TF-IDF + LR. File: `results/figures/field_dimensions.png`.]
 
@@ -230,21 +231,21 @@ Near and far differ in every seed (Fisher exact, Holm p at most 2.3e-4). The nea
 ## 6 Discussion and Conclusions
 
 1. Fine-tuned transformers beat TF-IDF and keywords on every test set and every seed.
-2. Average precision saturates near 0.994, while cross-source FPR ranges from 2.4% to 13.5% across seeds. The threshold decides the false alarm rate.
+2. Average precision saturates near 0.994, while cross-source FPR ranges from 1.1% to 9.7% across seeds. The threshold decides the false alarm rate.
 3. Hard negatives helped when they set the threshold, and raised FPR when added to training.
 4. D5 removes the address shortcut in every seed and the disclaimer shortcut in seed 443.
-5. The original test sets cannot separate distilroberta_ext_d5 from the original DistilBERT (cross-source FPR 2.4% against 3.4%), yet NotInject FPR differs by 57.0 points.
-6. On real web text, ranking drops from ROC AUC near 0.99 to about 0.78. On clean real text the threshold keeps its 5% false positive rate, and attacks phrased like the training attacks are still caught (96.8%). Errors concentrate in two places: quoted attacks in reported text are flagged most of the time, and encoded or fake system message attacks are mostly missed. The distinction between active and reported instructions learned on constructed data does not transfer well to real text, and the next step is training data with real quoted attacks and more varied attack phrasing.
+5. The test sets cannot separate distilroberta_ext_d5 from the original DistilBERT (cross-source FPR 1.1% against 0.0%), yet NotInject FPR differs by 57.0 points.
+6. On real web text, ranking drops from ROC AUC near 1.0 to about 0.78. On clean real text the threshold keeps its 5% false positive rate, and attacks phrased like the training attacks are still caught (96.8%). Errors concentrate in two places: quoted attacks in reported text are flagged most of the time, and encoded or fake system message attacks are mostly missed. The distinction between active and reported instructions learned on constructed data does not transfer well to real text, and the next step is training data with real quoted attacks and more varied attack phrasing.
 
 ## 7 Limitations
 
 - **English only.** We did not test other languages.
-- **Base rate.** Test sets contain 40% attacks. At a 1% base rate, precision on cross-source falls from 96.4% to 28.9%.
+- **Base rate.** Test sets contain 40% attacks. At a 1% base rate, precision on cross-source falls from 98.4% to 48.4%.
 - **Threshold.** The threshold depends on the seed and on the development negatives. Thresholds should be recalibrated per deployment.
-- **Reported text.** On same-source, 13.7% of reported quotations are flagged, above our 10% target (2.9% on cross-source, 1.4% on challenge).
+- **Reported text.** On same-source, 17.2% of reported quotations are flagged, above our 10% target (3.2% on cross-source, 0.0% on challenge).
 - **No adaptive attacker.** The evaluation is static.
 
-Other facts that bear on the results: the final configuration was chosen after the original test results, D5 and D6 effects depend on the seed, D1 has one seed, and the original test sets were used many times, so the field set is the only clean evaluation. Labels in the five-variant data follow construction rules without human adjudication, and field-set attacks are LLM-generated. The field set is small: Wilson intervals for recall are about 18 points wide, and the reported class has only 40 rows.
+Other facts that bear on the results: the final configuration was chosen after the original test results, D5 and D6 effects depend on the seed, D1 has one seed, and the constructed test sets were used many times, so the field set is the only clean evaluation. Labels in the five-variant data follow construction rules without human adjudication, and field-set attacks are LLM-generated. The field set is small: Wilson intervals for recall are about 18 points wide, and the reported class has only 40 rows.
 
 ## 8 Application
 

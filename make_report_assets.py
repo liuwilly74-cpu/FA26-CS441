@@ -25,8 +25,12 @@ DATA = ROOT / "data"
 PRIMARY = "dev_fpr5"
 TESTS = ("test_same_source", "test_cross_source", "test_challenge")
 SET_LABELS = {"test_same_source": "Same source", "test_cross_source": "Cross source",
-              "test_challenge": "Challenge", "field": "Field"}
+              "test_challenge": "Challenge", "field": "Field",
+              "test_same_source_bipia_free": "Same source", "test_cross_source_bipia_free": "Cross source",
+              "test_challenge_bipia_free": "Challenge"}
 DEV_SETS = ("validation", "injecagent_dev", "d6_dev")
+# Figures show the test rows without BIPIA contexts or attack families
+FIG_TESTS = tuple(t + "_bipia_free" for t in TESTS)
 
 FINAL_BLUE = "#257de0"
 SECOND = "#f47230"
@@ -156,7 +160,7 @@ def draw_forest(summary):
     """Recall and FPR with Wilson 95% intervals, one column per test set."""
     shown = [m for m in models_shown(summary) if m[0] in summary["models"]]
     final = summary["models"][final_name(summary)]
-    sets = [t for t in TESTS + ("field",) if t in final["test"]]
+    sets = [t for t in FIG_TESTS + ("field",) if t in final["test"]]
     fig, axes = plt.subplots(2, len(sets), figsize=(2.1 * len(sets) + 1.2, 4.4), sharey=True)
     for col, t in enumerate(sets):
         for row, (metric, interval, title) in enumerate((("recall", "recall_wilson", "Recall"),
@@ -201,7 +205,7 @@ def draw_thresholds(summary):
         threshold = summary["models"][name]["thresholds"][PRIMARY]
         ax.hist(np.clip(negatives, bins[0], bins[-1]), bins=bins, color=GRAY, edgecolor="white", linewidth=.6)
         ax.axvline(threshold, color=FINAL_BLUE, linewidth=2)
-        fpr = [100 * point(summary["models"][name], t)["false_positive_rate"] for t in TESTS]
+        fpr = [100 * point(summary["models"][name], t)["false_positive_rate"] for t in FIG_TESTS]
         ax.text(.99, .9, f"threshold {threshold:.1f}; test FPR same {fpr[0]:.1f}%, cross {fpr[1]:.1f}%, "
                 f"challenge {fpr[2]:.1f}%", transform=ax.transAxes, ha="right", va="top", fontsize=7.5)
         ax.set_yscale("log")
