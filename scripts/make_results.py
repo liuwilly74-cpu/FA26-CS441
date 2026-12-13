@@ -4,9 +4,9 @@ Per-sample scores are cached in results/scores/ and reused while the model and
 data are unchanged. Thresholds, calibration and model selection use development
 data only. Test and field data are only scored.
 
-    python make_results.py                      score, evaluate and write results
-    python make_results.py --train classical    first fit keyword, controls and the C search
-    python make_results.py --train transformers first fine-tune all transformer configurations
+    python -m scripts.make_results                      score, evaluate and write results
+    python -m scripts.make_results --train classical    first fit keyword, controls and the C search
+    python -m scripts.make_results --train transformers first fine-tune all transformer configurations
 """
 import argparse
 import csv
@@ -856,7 +856,7 @@ def reproduction_check(summary):
     with recorded.open(encoding="utf-8") as handle:
         for r in csv.DictReader(handle):
             if r["model"] not in names:
-                continue  # rows of the final configuration, added by make_report_assets.py
+                continue  # rows of the final configuration, added by scripts/make_report_assets.py
             name, variant = names[r["model"]]
             if name not in summary["models"]:
                 continue

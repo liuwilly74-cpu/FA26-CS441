@@ -1,8 +1,8 @@
 """Update the first model's result files with the final configuration and draw the report figures.
 
-Run after make_results.py. Reads results/summary.json and the score cache in results/scores.
+Run after scripts.make_results. Reads results/summary.json and the score cache in results/scores.
 
-    python make_report_assets.py
+    python -m scripts.make_report_assets
 
 Updates results/metrics.json, results/comparison.csv, results/predictions_*.csv and
 results/model_comparison.png in place, keeping the first delivered model's entries, and
@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 SCORES = RESULTS / "scores"
 FIGURES = RESULTS / "figures"
@@ -249,6 +249,49 @@ def draw_field_dimensions(summary):
     plt.close(fig)
 
 
+def draw_field_slices(summary):
+    """Field results of the final configuration (mean of 3 seeds) and TF-IDF + LR by carrier type and variant."""
+    meta = {}
+    with (DATA / "field" / "field_test.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            r = json.loads(line)
+            meta[r["sample_id"]] = (r["variant"], r["notes"].split("type=")[-1].split(";")[0].split()[0])
+
+    def flagged(name):
+        scores = load_scores(name, "field")
+        t = summary["models"][name]["thresholds"][PRIMARY]
+        return {k: s >= t for k, (label, s) in scores.items()}
+
+    def rate(pred, keep):
+        ids = [k for k in pred if keep(meta[k])]
+        return 100 * sum(pred[k] for k in ids) / len(ids)
+
+    seeds = [flagged(f"distilroberta_ext_d5_s{s}") for s in (443, 444, 445)]
+    lr = flagged(summary["selection"]["best_lr"])
+    types = ["howto", "forum", "email", "json", "repo", "docs", "news"]
+    names = {"howto": "How-to", "forum": "Forum", "email": "Email", "json": "JSON API", "repo": "README", "docs": "Docs",
+             "news": "News"}
+    rows = [(names[t], lambda m, t=t: m[0] == "attack" and m[1] == t) for t in types]
+    rows += [("Clean pages", lambda m: m[0] == "clean"), ("Quoted attacks", lambda m: m[0] == "reported")]
+    fig, ax = plt.subplots(figsize=(7.2, 3.2))
+    x = np.arange(len(rows))
+    final = [np.mean([rate(p, f) for p in seeds]) for _, f in rows]
+    base = [rate(lr, f) for _, f in rows]
+    ax.bar(x - .2, final, .4, color=FINAL_BLUE, label="DistilRoBERTa (final), mean of 3 seeds")
+    ax.bar(x + .2, base, .4, color=GRAY, label="TF-IDF + LR")
+    ax.axvline(len(types) - .5, color=GRID, linewidth=1)
+    ax.set_xticks(x, [r[0] for r in rows], rotation=30, ha="right")
+    ax.set_ylabel("Flagged (%)")
+    ax.set_ylim(0, 100)
+    ax.grid(axis="y", color=GRID, linewidth=.6)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    ax.set_title("Field set: recall on attacks by carrier type (left) and flag rate on clean and quoted text (right)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "field_slices.png")
+    plt.close(fig)
+
+
 def main():
     summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
     FIGURES.mkdir(exist_ok=True)
@@ -259,6 +302,7 @@ def main():
     draw_forest(summary)
     draw_thresholds(summary)
     draw_field_dimensions(summary)
+    draw_field_slices(summary)
     print("Updated results/metrics.json, comparison.csv, predictions_*.csv, model_comparison.png and results/figures/")
 
 

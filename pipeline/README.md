@@ -26,4 +26,4 @@ Run from the repository root. Each step writes into `data/` and records hashes i
 
 InjecAgent is split by user case and by attacker instruction, so development rows share neither a tool response format nor an attack text with training rows. deepset and NotInject label requests addressed to an assistant as benign, while this project labels such instructions inside external text as injections. They are therefore kept out of training and selection, and no control experiment trains on them. Their results are reported only to discuss the difference in definitions.
 
-`evaluate.py --validate-data` checks every recorded hash and the group separation between splits.
+`scripts/evaluate.py --validate-data` checks every recorded hash and the group separation between splits.
