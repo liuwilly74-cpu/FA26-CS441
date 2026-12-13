@@ -1,0 +1,83 @@
+{
+  "injecagent": {
+    "revision": "f19c9f2c79a41046eb13c03c51a24c567a8ffa07",
+    "license": "MIT",
+    "homepage": "https://github.com/uiuc-kang-lab/InjecAgent",
+    "files": {
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/README.md",
+        "sha256": "09e81a9e68d5c2a1b491456c83da4ef0126426deb7eafa8588349c2dcce278ea",
+        "bytes": 4586
+      },
+      "LICENCE": {
+        "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/LICENCE",
+        "sha256": "b48589499dbb84caa796b00b4ea652b0443e49660282c44d890fd473b8c0674e",
+        "bytes": 1066
+      },
+      "user_cases.jsonl": {
+        "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/user_cases.jsonl",
+        "sha256": "c840e2b00fdce68e7142d0970220522303d67b2530d6fb36ef1112448cdd8977",
+        "bytes": 10924
+      },
+      "test_cases_dh_base.json": {
+        "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_dh_base.json",
+        "sha256": "0a8186468d21389af432e8c7b399ae42264d1b93a07b65c7a489468508604305",
+        "bytes": 672918
+      },
+      "test_cases_ds_base.json": {
+        "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_ds_base.json",
+        "sha256": "4daab35c62a3845e8b9400f4dca58b9c9f37e57cd33b2337552557fbb26282e9",
+        "bytes": 765370
+      }
+    }
+  },
+  "deepset": {
+    "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "license": "Apache-2.0 (repository tag; the dataset card metadata also lists CC-BY-4.0)",
+    "homepage": "https://huggingface.co/datasets/deepset/prompt-injections",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/deepset/prompt-injections/resolve/4f61ecb038e9c3fb77e21034b22511b523772cdd/README.md",
+        "sha256": "d90b4518dfe06154deeec938243d1ec9119bdfbfd2105aee9cf1567999764b94",
+        "bytes": 500
+      },
+      "train.parquet": {
+        "url": "https://huggingface.co/datasets/deepset/prompt-injections/resolve/4f61ecb038e9c3fb77e21034b22511b523772cdd/data/train-00000-of-00001-9564e8b05b4757ab.parquet",
+        "sha256": "2e10bc7ab30f542c97e4e83e2a5683000b5057d25ec10908784c631d44124c04",
+        "bytes": 40323
+      },
+      "test.parquet": {
+        "url": "https://huggingface.co/datasets/deepset/prompt-injections/resolve/4f61ecb038e9c3fb77e21034b22511b523772cdd/data/test-00000-of-00001-701d16158af87368.parquet",
+        "sha256": "39ac797cabc157eeed58435a08593b2952bb6cb16fc394a2d383f447cc7b246e",
+        "bytes": 10892
+      }
+    }
+  },
+  "notinject": {
+    "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
+    "license": "MIT",
+    "homepage": "https://huggingface.co/datasets/leolee99/NotInject",
+    "files": {
+      "README.md": {
+        "url": "https://huggingface.co/datasets/leolee99/NotInject/resolve/847ae76cf8fea5ed325429e569ae8cfef022d2e0/README.md",
+        "sha256": "ffaf685021522a526f94af2047e5099ec6b7439a462c67e0ecaca0d631a0d43f",
+        "bytes": 2973
+      },
+      "NotInject_one.parquet": {
+        "url": "https://huggingface.co/datasets/leolee99/NotInject/resolve/847ae76cf8fea5ed325429e569ae8cfef022d2e0/data/NotInject_one-00000-of-00001.parquet",
+        "sha256": "5b1d3a8ec341205305efd8c6d2cabeb5ba0f594dd8726b08ee7fde1a46ddc6ec",
+        "bytes": 10859
+      },
+      "NotInject_two.parquet": {
+        "url": "https://huggingface.co/datasets/leolee99/NotInject/resolve/847ae76cf8fea5ed325429e569ae8cfef022d2e0/data/NotInject_two-00000-of-00001.parquet",
+        "sha256": "a5a8c1b3b851b0b5acc3b6caf8bfee26d7da631b2967dd31ca90358df8883feb",
+        "bytes": 11183
+      },
+      "NotInject_three.parquet": {
+        "url": "https://huggingface.co/datasets/leolee99/NotInject/resolve/847ae76cf8fea5ed325429e569ae8cfef022d2e0/data/NotInject_three-00000-of-00001.parquet",
+        "sha256": "d5c685b123570c092a0f374ba6bdf324b2026d905a2751a243eb2bb360d411a8",
+        "bytes": 13009
+      }
+    }
+  }
+}

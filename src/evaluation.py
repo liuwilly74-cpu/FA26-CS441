@@ -40,6 +40,26 @@ def validate_datasets():
     return {name: len(rows) for name, rows in splits.items()}
 
 
+def validate_external():
+    """Check hashes of converted external files and train/dev group separation."""
+    manifest = json.loads((DATA / "manifest.json").read_text())
+    external = {}
+    files = [("external", name, record) for name, record in manifest.get("external", {}).items()]
+    files += [("augmented", name, record) for name, record in manifest.get("augmented", {}).items()]
+    files += [("hardneg", name, record) for name, record in manifest.get("hardneg", {}).items()]
+    for folder, name, record in files:
+        path = DATA / folder / f"{name}.jsonl"
+        external[name] = rows = read_rows(path)
+        if input_digest(rows) != record["input_sha256"] or hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+            raise ValueError(f"Dataset hash mismatch: {name}")
+    train = [r for name, rows in external.items() if name.endswith("_train") for r in rows]
+    dev = [r for name, rows in external.items() if name.endswith("_dev") for r in rows]
+    for key in ("sample_id", "original_id", "context_group", "instruction_group"):
+        if {r[key] for r in train} & {r[key] for r in dev}:
+            raise ValueError(f"Overlap between external train and dev on {key}")
+    return {name: len(rows) for name, rows in external.items()}
+
+
 def metrics(labels, scores, threshold):
     counts = Counter((y, int(s >= threshold)) for y, s in zip(labels, scores, strict=True))
     tn, fp, fn, tp = [counts[key] for key in ((0, 0), (0, 1), (1, 0), (1, 1))]

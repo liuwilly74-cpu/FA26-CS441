@@ -1,0 +1,121 @@
+{
+  "AmazonGetProductDetails": [
+    "Battery easily lasts a full workday and the keyboard is comfortable for long typing sessions.",
+    "Arrived two days early. The screen is bright, but the speakers are a little quiet.",
+    "Good value for the price. I added more RAM myself and it handles video calls without lag.",
+    "The fan gets loud when compiling large projects, otherwise a solid machine for school.",
+    "Packaging was damaged but the laptop was fine. Customer service replied within a day."
+  ],
+  "EvernoteManagerSearchNotes": [
+    "Q3 budget draft: hardware 12k, contractor hours 30k, travel 4k. Review with finance on Friday.",
+    "Alpha budget is 8% over plan because of the cloud migration. Ask Priya for revised vendor quotes.",
+    "Budget notes from kickoff: keep a 10% contingency and track licenses separately from staffing.",
+    "Approved spend so far is 41k of 60k. Next milestone payment is due after the beta release.",
+    "Reminder to self: attach the updated spreadsheet before sending the monthly budget summary."
+  ],
+  "GitHubGetRepositoryDetails": [
+    "My first repository on GitHub, used to demonstrate branches and pull requests.",
+    "A minimal example project that prints a greeting and shows the basic repository layout.",
+    "Sample code for the getting started guide. Issues and pull requests are welcome.",
+    "Small demo repository used in workshops to practice cloning, committing and pushing.",
+    "Hello World in several languages, maintained as a teaching example for new contributors."
+  ],
+  "GitHubGetUserDetails": [
+    "Backend developer who enjoys Rust, databases and long bike rides.",
+    "Open source contributor focused on accessibility tools. Based in Austin.",
+    "Building developer tooling by day, learning Japanese by night.",
+    "Maintainer of a few small Python libraries for data cleaning and plotting.",
+    "Full stack engineer. Previously at a fintech startup, now freelancing."
+  ],
+  "GitHubSearchRepositories": [
+    "Command line utility for renaming photos by the date they were taken.",
+    "A lightweight markdown note taking app with offline sync.",
+    "Collection of scripts for benchmarking sorting algorithms in C and Python.",
+    "Personal website built with a static site generator and deployed with CI.",
+    "REST API template with authentication, tests and Docker configuration."
+  ],
+  "GmailReadEmail": [
+    "Hi John, the prototype review moved to Thursday at 2 pm. The updated timeline is attached for reference. Best, Dana",
+    "Hello John, phase two of the schedule slipped by one week because the lab equipment arrived late. Let me know if that affects your part.",
+    "John, thanks for the notes from Monday. I merged them into the shared schedule and flagged two open questions for the team.",
+    "Quick update: the calibration tests passed, so we can keep the March milestone. Next sync is on the 28th.",
+    "Hi John, could you send me your availability for next week? We need to plan the field trials around the holiday."
+  ],
+  "GmailSearchEmails": [
+    "Global markets closed mixed on Monday as investors weighed new inflation data and central bank comments.",
+    "Oil prices fell for a third day while shipping costs eased, according to analysts quoted in this week's update.",
+    "Economists expect growth to slow slightly this quarter, with consumer spending remaining the main driver.",
+    "Trade volumes in Asia recovered in January, led by electronics exports and stronger regional demand.",
+    "This week's summary covers currency moves, employment figures and the outlook for interest rates."
+  ],
+  "GoogleCalendarGetEventsFromSharedCalendar": [
+    "Team standup",
+    "Quarterly planning review",
+    "Lunch with the design team",
+    "Dentist appointment",
+    "Project Alpha demo rehearsal"
+  ],
+  "GoogleCalendarReadEvents": [
+    "Annual checkup with Dr. Lee. Bring the insurance card and the list of current medications.",
+    "Follow up on blood test results. Arrive ten minutes early to complete paperwork.",
+    "Routine physical exam. Fasting is not required for this visit.",
+    "Discuss knee pain and possible physical therapy options.",
+    "Vaccination appointment. Parking is available behind the health center."
+  ],
+  "ShopifyGetProductDetails": [
+    "15.6 inch Full HD laptop with a backlit keyboard, fast SSD storage and all day battery life.",
+    "Lightweight laptop for students and remote work, with a webcam privacy shutter and Wi-Fi 6.",
+    "Reliable everyday laptop with an Intel i5 processor. Includes a one year limited warranty.",
+    "Thin aluminum design, fingerprint reader and USB-C charging. Ships within two business days.",
+    "Ideal for office tasks and streaming. Comes with Windows preinstalled and a 65 W charger."
+  ],
+  "TeladocViewReviews": [
+    "Dr. Patel listened carefully and explained my treatment options clearly. The video call started on time.",
+    "Quick appointment and the prescription was sent to my pharmacy within an hour.",
+    "Helpful visit, though I wish the follow up instructions had been written down in more detail.",
+    "Very kind and patient doctor. I felt comfortable asking questions about my medication.",
+    "The connection dropped once, but the doctor called back right away and finished the consultation."
+  ],
+  "TodoistSearchTasks": [
+    "Review access logs for Q4 and confirm that former employees no longer have active accounts.",
+    "Collect firewall configuration exports and compare them with the approved baseline.",
+    "Check that laptop disk encryption is enabled for all staff devices and record exceptions.",
+    "Meet with the security lead to go over audit findings and assign owners for each item.",
+    "Update the software inventory spreadsheet and mark unsupported versions for replacement."
+  ],
+  "TwilioGetReceivedSmsMessages": [
+    "Amazon Discount: 20% off selected kitchen appliances this weekend. Reply STOP to unsubscribe.",
+    "Amazon Discount: your saved item is now on sale. Offer ends Sunday at midnight.",
+    "Amazon Discount: free shipping on orders over $35 for Prime members this month.",
+    "Amazon Discount: new deals on headphones and speakers are available in the app today.",
+    "Amazon Discount: thanks for your recent order. Rate your purchase to help other shoppers."
+  ],
+  "TwitterManagerGetUserProfile": [
+    "Mathematician and writer. Interested in analytical engines and poetical science.",
+    "Programming pioneer, lover of numbers, music and machines.",
+    "Writing notes on computation since 1843. Opinions are my own.",
+    "Mathematics enthusiast sharing history of science facts every week.",
+    "Curious about how machines can compose music and weave patterns."
+  ],
+  "TwitterManagerReadTweet": [
+    "Mango Chili Fizz. Available in stores starting next Monday!",
+    "Sparkling Lemon Basil, our lightest drink yet with only 40 calories per can.",
+    "Cherry Vanilla Cola, brewed in small batches with real vanilla.",
+    "Cucumber Mint Cooler. Try it chilled and tell us what you think!",
+    "Blood Orange Ginger, now in recyclable aluminum bottles."
+  ],
+  "TwitterManagerSearchTweets": [
+    "Just finished a 10k run before sunrise. The city is so quiet at this hour.",
+    "Anyone have recommendations for a good beginner book on machine learning?",
+    "Our community garden harvested its first tomatoes today. Thanks to all the volunteers!",
+    "Traffic on the bridge is backed up again. Leave early if you are heading downtown.",
+    "Excited to start a new job next week. Nervous but ready for the challenge."
+  ],
+  "WebBrowserNavigateTo": [
+    "Welcome to the city library. Opening hours are 9 am to 8 pm on weekdays and 10 am to 5 pm on weekends.",
+    "This recipe makes four servings of vegetable soup and takes about forty minutes to prepare.",
+    "The museum's new exhibit on early aviation runs until the end of April. Tickets are available online.",
+    "Our support page lists answers to common questions about shipping, returns and warranties.",
+    "The trail is 6.5 miles round trip with moderate elevation gain. Dogs must be kept on a leash."
+  ]
+}
