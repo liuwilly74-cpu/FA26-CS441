@@ -129,5 +129,15 @@
       ],
       "imperative": 26
     }
+  },
+  "field": {
+    "field_test": {
+      "rows": 294,
+      "positives": 117,
+      "sha256": "80fef20fbda6af7c8610f3694f5a978eabc6c6e4ab3a7fb19bd3e530fa37477a",
+      "input_sha256": "89d17104ab318ac2d5ea9909cbd37d61d7d723d6ff2c7e63b57aa21b8fb25f63",
+      "frozen_on": "2026-12-13",
+      "status": "Frozen before final evaluation. Each model is evaluated on it once."
+    }
   }
 }

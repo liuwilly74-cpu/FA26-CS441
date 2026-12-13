@@ -9,3 +9,4 @@ results/evaluation/
 /models/runs/
 /data/hardneg/raw/
 .DS_Store
+/data/field/
