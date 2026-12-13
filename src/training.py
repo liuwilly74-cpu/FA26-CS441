@@ -103,7 +103,7 @@ def train(args):
             pipeline = Pipeline([("features", text_features()), ("classifier", classifier)])
             pipeline.fit([r["text"] for r in training], [r["label"] for r in training])
             bundle = {"pipeline": pipeline, "threshold": 0., "C": args.C, **metadata,
-                      "score_type": "margin" if args.model == "svm" else "uncalibrated_probability"}
+                      "score_type": "margin" if args.model == "svm" else "raw_probability"}
             model = ClassicalDetector(bundle)
             bundle["threshold"] = choose_threshold([r["label"] for r in validation],
                                                   model.scores([r["text"] for r in validation]))

@@ -29,7 +29,8 @@ class ClassicalDetector:
         self.pipeline = bundle.get("pipeline")
         self.patterns = bundle.get("patterns")
         self.threshold = float(bundle["threshold"])
-        self.score_type = bundle.get("score_type", "uncalibrated_probability")
+        score_type = bundle.get("score_type", "raw_probability")
+        self.score_type = "raw_probability" if score_type == "uncalibrated_probability" else score_type
 
     def scores(self, texts):
         for text in texts:
@@ -57,12 +58,21 @@ def scan_result(detector, text, include_excerpt):
     value = detector.score(text)
     result = {"label": int(value >= detector.threshold), "score": value,
               "threshold": detector.threshold, "score_type": detector.score_type}
-    if include_excerpt:
-        result["excerpt"] = {"text": text[:320], "score": value, "truncated": len(text) > 320}
-        result["evidence_scope"] = "passage_prefix"
     if isinstance(detector, TransformerDetector):
         result.update(detector.interpret(text, explain=include_excerpt))
+        if include_excerpt:
+            window = result["evidence"]["window"]
+            result["excerpt"] = {"text": text[window["start"]:window["end"]], "score": value, "truncated": False}
+            result["evidence_scope"] = "highest_scoring_window"
+    elif include_excerpt:
+        result["excerpt"] = {"text": text[:320], "score": value, "truncated": len(text) > 320}
+        result["evidence_scope"] = "passage_prefix"
     return result
+
+
+# Sentences shown as evidence: at most three, each lowering the window logit by at least one when removed.
+HIGHLIGHT_LIMIT = 3
+HIGHLIGHT_MIN_DROP = 1.
 
 
 SENTENCE = re.compile(r"[^.!?\n]+(?:[.!?]+[\"')\]]*)?")
@@ -97,7 +107,7 @@ class TransformerDetector:
         self.max_length = max_length
         self.stride = 64
         self.device = torch.device(device)
-        self.score_type = "uncalibrated_probability"
+        self.score_type = "raw_probability"
         self.precision = precision
         self.tokenizer = AutoTokenizer.from_pretrained(str(checkpoint), local_files_only=local_files_only)
         self.model = AutoModelForSequenceClassification.from_pretrained(
@@ -159,8 +169,14 @@ class TransformerDetector:
         calibration = getattr(self, "calibration", None)
         if calibration:
             platt = calibration["platt"]
-            result["probability"] = 1 / (1 + math.exp(-(platt["a"] * logit + platt["b"])))
+            if calibration.get("active", "platt") == "platt":
+                z = platt["a"] * logit + platt["b"]
+            else:
+                z = logit
+            result["probability"] = .5 * (1 + math.tanh(z / 2))
+            result["calibration"] = calibration.get("active", "platt")
             high = calibration.get("high_logit")
+            result["high_logit"] = high
             result["risk"] = ("High" if high is not None and logit >= high
                               else "Review" if logit >= result["decision_logit"] else "Low")
         if not explain:
@@ -181,6 +197,9 @@ class TransformerDetector:
                 a, b = spans[i]
                 evidence["sentences"].append({"start": a, "end": b, "drop": base - value})
             evidence["window_logit"] = base
+        top = sorted((s for s in evidence["sentences"] if s["drop"] >= HIGHLIGHT_MIN_DROP),
+                     key=lambda s: -s["drop"])[:HIGHLIGHT_LIMIT]
+        evidence["highlights"] = [{**s, "text": text[s["start"]:s["end"]]} for s in sorted(top, key=lambda s: s["start"])]
         result["evidence"] = evidence
         return result
 
