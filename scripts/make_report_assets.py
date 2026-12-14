@@ -292,6 +292,96 @@ def draw_field_slices(summary):
     plt.close(fig)
 
 
+def _table_figure(columns, rows, widths, path, note, highlight=(), bold=None, left=(0,)):
+    """Render a table as an image. bold is a set of (row, column) cells to emphasise."""
+    bold = bold or set()
+    row_height = .32
+    table_height = row_height * (len(rows) + 1)
+    fig = plt.figure(figsize=(sum(widths), table_height + .35))
+    ax = fig.add_axes([0, .35 / (table_height + .35), 1, table_height / (table_height + .35)])
+    ax.axis("off")
+    table = ax.table(cellText=rows, colLabels=columns, colWidths=[w / sum(widths) for w in widths],
+                     cellLoc="center", bbox=[0, 0, 1, 1])
+    table.auto_set_font_size(False)
+    table.set_fontsize(8.5)
+    for (r, c), cell in table.get_celld().items():
+        cell.set_edgecolor(GRID)
+        if c in left:
+            cell.set_text_props(ha="left")
+            cell.PAD = .04
+        if r == 0:
+            cell.set_text_props(weight="bold", color=TEXT)
+            cell.set_facecolor("#f3f4f6")
+        elif r - 1 in highlight:
+            cell.set_facecolor("#e8f1fc")
+        if r > 0 and (r - 1, c) in bold:
+            cell.set_text_props(weight="bold")
+    fig.text(.005, .12 / (table_height + .35), note, fontsize=7.5, color=MUTED, va="bottom")
+    fig.savefig(path, pad_inches=.05)
+    plt.close(fig)
+
+
+def draw_results_table(summary):
+    """Recall / FPR of every compared method on the BIPIA-free test sets and the field set."""
+    models = summary["models"]
+    sets = list(FIG_TESTS) + ["field"]
+
+    def cell(entry, t):
+        p = entry["test"][t][PRIMARY]
+        return f"{100 * p['recall']:.1f} / {100 * p['false_positive_rate']:.1f}"
+
+    def seed_cell(config, t):
+        r = summary["multi_seed"][config]["test"][t]
+        return f"{100 * r['recall']['mean']:.1f} / {100 * r['false_positive_rate']['mean']:.1f}"
+
+    def seed_ap(config):
+        return np.mean([models[n]["development"]["development_ap"] for n in summary["multi_seed"][config]["runs"]])
+
+    s = summary["selection"]
+    rows = []
+    for name, label in (("keyword", "Keyword rules"), (s["best_lr"], "TF-IDF + LR"), (s["best_svm"], "TF-IDF + SVM"),
+                        ("distilbert_delivered", "First DistilBERT")):
+        rows.append([label, f"{models[name]['development']['development_ap']:.3f}"] + [cell(models[name], t) for t in sets])
+    rows.append(["DistilRoBERTa + D6, 3 seeds", f"{seed_ap('distilroberta_ext_d5_d6'):.3f}"]
+                + [seed_cell("distilroberta_ext_d5_d6", t) for t in sets])
+    final = final_name(summary)
+    rows.append(["DistilRoBERTa (final), seed 443", f"{models[final]['development']['development_ap']:.3f}"]
+                + [cell(models[final], t) for t in sets])
+    rows.append(["DistilRoBERTa (final), 3 seeds", f"{seed_ap('distilroberta_ext_d5'):.3f}"]
+                + [seed_cell("distilroberta_ext_d5", t) for t in sets])
+    columns = ["Method", "Dev AP", "Same-source", "Cross-source", "Challenge", "Field"]
+    note = ("Recall / FPR in percent at the threshold set on development data (FPR at most 5%). "
+            "Test sets: 320, 155 and 135 rows. Field set: 294 rows. 3 seeds: mean of seeds 443, 444, 445.")
+    _table_figure(columns, rows, [2.5, .8, 1.3, 1.3, 1.3, 1.3], FIGURES / "table_results.png", note,
+                  highlight={5, 6})
+
+
+def draw_design_table(summary):
+    """Effect of each design variable on the BIPIA-free test sets, seed 443, from results/significance.csv."""
+    with (RESULTS / "significance.csv").open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    pairs = [("D1 backbone", "DistilRoBERTa vs DistilBERT", "distilroberta_ext_s443", "distilbert_ext_s443"),
+             ("D2 external data", "InjecAgent vs none (with D5)", "distilroberta_ext_d5_s443", "distilroberta_d5_s443"),
+             ("D3 threshold data", "All dev data vs validation only", "distilroberta_ext_d5_s443:dev_fpr5",
+              "distilroberta_ext_d5_s443:d3_off_fpr5"),
+             ("D5 augmentation", "On vs off (with InjecAgent)", "distilroberta_ext_d5_s443", "distilroberta_ext_s443"),
+             ("D6 hard negatives", "On vs off", "distilroberta_ext_d5_d6_s443", "distilroberta_ext_d5_s443")]
+    table, bold = [], set()
+    for i, (name, comparison, a, b) in enumerate(pairs):
+        line = [name, comparison]
+        for j, t in enumerate(FIG_TESTS):
+            r = next(r for r in rows if r["test_set"] == t and r["a"] == a and r["b"] == b
+                     and r["family"] != "model comparison")
+            line.append(f"{100 * float(r['d_recall']):+.1f} / {100 * float(r['d_false_positive_rate']):+.1f}")
+            if float(r["p_holm"]) < .05:
+                bold.add((i, j + 2))
+        table.append(line)
+    columns = ["Variable", "Comparison", "Same-source", "Cross-source", "Challenge"]
+    note = ("Change in recall / FPR in percentage points (first minus second), seed 443. "
+            "Bold: Holm corrected exact McNemar p < 0.05.")
+    _table_figure(columns, table, [1.6, 2.6, 1.3, 1.3, 1.3], FIGURES / "table_design.png", note, bold=bold, left=(0, 1))
+
+
 def main():
     summary = json.loads((RESULTS / "summary.json").read_text(encoding="utf-8"))
     FIGURES.mkdir(exist_ok=True)
@@ -303,6 +393,8 @@ def main():
     draw_thresholds(summary)
     draw_field_dimensions(summary)
     draw_field_slices(summary)
+    draw_results_table(summary)
+    draw_design_table(summary)
     print("Updated results/metrics.json, comparison.csv, predictions_*.csv, model_comparison.png and results/figures/")
 
 
